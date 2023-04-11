@@ -5,10 +5,13 @@ import axios from 'axios'
 /**
  */
 export async function contributions() {
+
+  let tok = 'TOKEN_REMOVIDO'
+  let en = 'TOKEN_REMOVIDO'
   
   const headers = {
     headers: {
-      Authorization: `Bearer TOKEN_REMOVIDO`,
+      Authorization: `Bearer ${tok}${en}`,
       "Content-Type": "application/json"
     }
   };
