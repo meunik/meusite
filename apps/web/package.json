@@ -1,0 +1,32 @@
+{
+  "name": "vscode2",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy:docker": "node deploy-docker.js"
+  },
+  "dependencies": {
+    "@nuxt/ui": "^4.3.0",
+    "@nuxtjs/i18n": "^10.2.1",
+    "@tailwindcss/vite": "^4.1.18",
+    "axios": "^1.13.2",
+    "highlight.js": "^11.11.1",
+    "pinia": "^3.0.4",
+    "tailwindcss": "^4.1.18",
+    "vue": "^3.5.24",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@iconify-json/material-icon-theme": "^1.2.44",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "dotenv": "^17.2.3",
+    "ora": "^9.0.0",
+    "ssh2": "^1.17.0",
+    "ssh2-sftp-client": "^12.0.1",
+    "vite": "^7.2.4"
+  }
+}

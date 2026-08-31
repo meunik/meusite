@@ -1,0 +1,30 @@
+{
+  "name": "portifolio2",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Portfólio pessoal (monorepo): web Vue/Vite + api NestJS + MongoDB",
+  "author": "Marcos Paulo",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run start:dev -w apps/api",
+    "build": "npm run build -w apps/web && npm run build -w apps/api",
+    "build:web": "npm run build -w apps/web",
+    "build:api": "npm run build -w apps/api",
+    "seed": "npm run seed -w apps/api",
+    "test": "npm run test -w apps/api",
+    "docker:up": "docker compose --env-file .env -f docker/compose.yml up --build",
+    "docker:down": "docker compose --env-file .env -f docker/compose.yml down",
+    "docker:seed": "docker compose --env-file .env -f docker/compose.yml exec api node dist/seed.js",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "dotenv": "^16.4.5",
+    "ora": "^8.1.0",
+    "ssh2": "^1.16.0",
+    "ssh2-sftp-client": "^11.0.0"
+  }
+}
