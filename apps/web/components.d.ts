@@ -23,6 +23,7 @@ declare module 'vue' {
     AbaPesquisaConteudo: typeof import('./src/components/abas/AbaPesquisaConteudo.vue')['default']
     AbaPessoais: typeof import('./src/components/curriculo/editor/abas/AbaPessoais.vue')['default']
     AbaProjetos: typeof import('./src/components/curriculo/editor/abas/AbaProjetos.vue')['default']
+    AbaReadme: typeof import('./src/components/curriculo/editor/abas/AbaReadme.vue')['default']
     AbaUsuarioConteudo: typeof import('./src/components/abas/AbaUsuarioConteudo.vue')['default']
     AlterarSenhaConteudo: typeof import('./src/components/auth/AlterarSenhaConteudo.vue')['default']
     BemVindo: typeof import('./src/components/bemVindo/BemVindo.vue')['default']

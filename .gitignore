@@ -50,3 +50,6 @@ docker/mongo/*.key
 
 # Documentação de trabalho interna — fora do versionamento
 .ai/
+
+# Imagens enviadas pela API (uploads de foto do currículo)
+apps/api/uploads/

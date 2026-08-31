@@ -89,6 +89,13 @@ Leitura (`GET`) é pública. Escrita exige JWT **e** papel de admin.
 | PUT | `/:id` | admin |
 | DELETE | `/:id` | admin |
 
+### Upload — `/api/upload`
+| POST | `/` (multipart, campo `file`) | admin — imagens até 5 MB; retorna `{ url: "/uploads/…" }` |
+
+Arquivos enviados são servidos estaticamente em `/uploads/<arquivo>` (fora do
+prefixo `/api`). Gravados em `apps/api/uploads/` (git-ignorado; no Docker, volume
+`api_uploads`).
+
 ## Scripts
 
 | Comando | Efeito |

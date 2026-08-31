@@ -4,6 +4,7 @@ import { useCurriculo } from '@/composables/useApi'
 import { useAuthStore } from '@/stores/auth'
 import axios from 'axios'
 import AbaPessoais from './abas/AbaPessoais.vue'
+import AbaReadme from './abas/AbaReadme.vue'
 import AbaLinks from './abas/AbaLinks.vue'
 import AbaHabilidades from './abas/AbaHabilidades.vue'
 import AbaExperiencia from './abas/AbaExperiencia.vue'
@@ -22,17 +23,29 @@ const dados = ref(null)
 const salvando = ref(false)
 const modalResetarAberto = ref(false)
 
+// Garante que todos os campos editáveis existam, mesmo se a API devolver
+// um currículo parcial (evita erro ao editar / dar push em array undefined).
+const normalizar = (c) => {
+  const d = JSON.parse(JSON.stringify(c || {}))
+  d.informacoesPessoais = d.informacoesPessoais || {}
+  d.readme = d.readme ?? ''
+  for (const chave of ['links', 'habilidades', 'experiencia', 'formacao', 'projetos', 'idiomas']) {
+    if (!Array.isArray(d[chave])) d[chave] = []
+  }
+  return d
+}
+
 // Carregar dados do currículo
 onMounted(() => {
   if (curriculo.value) {
-    dados.value = JSON.parse(JSON.stringify(curriculo.value))
+    dados.value = normalizar(curriculo.value)
   }
 })
 
 // Watch para atualizar dados quando curriculo carregar
 watch(curriculo, (novoValor) => {
   if (novoValor && !dados.value) {
-    dados.value = JSON.parse(JSON.stringify(novoValor))
+    dados.value = normalizar(novoValor)
   }
 })
 
@@ -40,6 +53,7 @@ const abaSelecionada = ref('pessoais')
 
 const abas = [
   { id: 'pessoais', titulo: 'Pessoais', icone: 'line-md:edit' },
+  { id: 'readme', titulo: 'README', icone: 'line-md:document-code' },
   { id: 'links', titulo: 'Links', icone: 'line-md:link' },
   { id: 'habilidades', titulo: 'Habilidades', icone: 'line-md:briefcase-check-filled' },
   { id: 'experiencia', titulo: 'Experiência', icone: 'line-md:lightbulb-filled' },
@@ -104,8 +118,8 @@ const resetarParaPadrao = () => {
 
 const confirmarResetar = () => {
   if (curriculo.value) {
-    dados.value = JSON.parse(JSON.stringify(curriculo.value))
-    
+    dados.value = normalizar(curriculo.value)
+
     toast.add({
       title: 'Dados resetados',
       description: 'Clique em "Salvar" para confirmar as alterações',
@@ -327,12 +341,17 @@ const removerIdioma = (index) => {
     <!-- Conteúdo das abas -->
     <div class="flex-1 overflow-y-auto p-6">
       <div class="max-w-3xl mx-auto">
-        <AbaPessoais 
-          v-show="abaSelecionada === 'pessoais'" 
-          :dados="dados.informacoesPessoais" 
+        <AbaPessoais
+          v-show="abaSelecionada === 'pessoais'"
+          :dados="dados.informacoesPessoais"
         />
-        
-        <AbaLinks 
+
+        <AbaReadme
+          v-show="abaSelecionada === 'readme'"
+          :dados="dados"
+        />
+
+        <AbaLinks
           v-show="abaSelecionada === 'links'" 
           :links="dados.links"
           @adicionar="adicionarLink"

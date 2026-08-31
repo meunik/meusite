@@ -97,6 +97,8 @@ export interface ConfiguracoesCurriculo {
 }
 
 export interface Curriculo extends CamposMongo {
+  /** Texto livre em Markdown exibido no bloco "README". */
+  readme?: string
   informacoesPessoais: InformacoesPessoais
   links: Link[]
   habilidades: CategoriaHabilidade[]

@@ -11,7 +11,7 @@ defineProps({
 
 <template>
 <div class="flex flex-col gap-8 border-b border-borda-destaque pb-4">
-  <div v-if="dados.informacoesPessoais?.foto && dados.configuracoes?.mostrarFoto" class="shrink-0">
+  <div v-if="dados.informacoesPessoais?.foto" class="shrink-0">
     <img
       :src="dados.informacoesPessoais.foto"
       :alt="dados.informacoesPessoais.nome"

@@ -1,6 +1,10 @@
-import { IsObject, IsArray, IsOptional } from 'class-validator';
+import { IsObject, IsArray, IsOptional, IsString } from 'class-validator';
 
 export class AtualizarCurriculoDto {
+  @IsOptional()
+  @IsString()
+  readme?: string;
+
   @IsOptional()
   @IsObject()
   informacoesPessoais?: any;

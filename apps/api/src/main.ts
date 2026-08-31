@@ -1,8 +1,13 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
+import { mkdirSync } from 'fs';
+import { join } from 'path';
 import { AppModule } from './app.module';
 
 async function bootstrap() {
+  // Diretório onde as imagens enviadas são gravadas (servido em /uploads).
+  mkdirSync(join(process.cwd(), 'uploads'), { recursive: true });
+
   const app = await NestFactory.create(AppModule);
 
   // Configuração de CORS para múltiplas origens

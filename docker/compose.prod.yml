@@ -27,6 +27,8 @@ services:
       JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRATION: ${JWT_EXPIRATION:-7d}
       CORS_ORIGIN: ${CORS_ORIGIN}
+    volumes:
+      - api_uploads:/app/uploads
     depends_on:
       - mongodb
     networks:
@@ -47,6 +49,8 @@ services:
 
 volumes:
   mongodb_data:
+    driver: local
+  api_uploads:
     driver: local
 
 networks:

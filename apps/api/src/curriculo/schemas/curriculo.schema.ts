@@ -123,6 +123,9 @@ class Configuracoes {
 
 @Schema({ timestamps: true })
 export class Curriculo extends Document {
+  @Prop({ type: String, default: '' })
+  readme: string;
+
   @Prop({ type: Object })
   informacoesPessoais: InformacoesPessoais;
 
