@@ -55,7 +55,7 @@ onMounted(() => {
     </div>
 
     <!-- Footer -->
-    <div class="pt-0 pb-0.5 border-t border-borda-principal text-center text-xs text-texto-secundario">
+    <div v-if="curriculo.configuracoes?.atualizacao" class="pt-0 pb-0.5 border-t border-borda-principal text-center text-xs text-texto-secundario">
       <p>Currículo atualizado em {{ curriculo.configuracoes.atualizacao }}</p>
     </div>
   </div>

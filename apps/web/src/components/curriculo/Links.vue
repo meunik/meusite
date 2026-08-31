@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-<div v-if="dados.links.length > 0" class="flex flex-col text-texto-secundario">
+<div v-if="dados.links?.length > 0" class="flex flex-col text-texto-secundario">
   <template v-for="(link, index) in dados.links" :key="index">
     <a v-if="link.url" :href="link.url" class="flex items-center gap-2">
       <UIcon :name="link.icone" class="text-[18px]" />

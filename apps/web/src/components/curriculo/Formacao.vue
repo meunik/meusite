@@ -8,7 +8,7 @@ defineProps({
 </script>
 
 <template>
-<div v-if="dados.formacao.length > 0" class="flex flex-col gap-2">
+<div v-if="dados.formacao?.length > 0" class="flex flex-col gap-2">
   <h3 class="flex flex-wrap items-center gap-1 text-[12px] font-light text-texto-principal">
     <span>meunik</span>
     <span class="text-texto-destaque">/</span>

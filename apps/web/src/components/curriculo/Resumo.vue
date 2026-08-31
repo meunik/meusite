@@ -10,7 +10,7 @@ defineProps({
 </script>
 
 <template>
-<div v-if="dados.experiencia.length > 0" class="flex flex-col gap-2 border-b border-borda-destaque pb-4">
+<div v-if="dados.experiencia?.length > 0" class="flex flex-col gap-2 border-b border-borda-destaque pb-4">
   <h3 class="flex flex-wrap items-center gap-1 text-[12px] font-light text-texto-principal">
     <span>meunik</span>
     <span class="text-texto-destaque">/</span>
@@ -18,7 +18,7 @@ defineProps({
     <span class="text-texto-destaque">.txt</span>
   </h3>
   <div class="bg-secundario rounded overflow-hidden p-4">
-    <MarkdownViewer :conteudo="dados.informacoesPessoais.resumo" />
+    <MarkdownViewer :conteudo="dados.informacoesPessoais?.resumo || ''" />
   </div>
   <!-- <p class="m-0 bg-secundario p-4 rounded">
     Tenho 4 anos de experiência em desenvolvedor web. Atualmente trabalho no Complexo Regulador do Município do Rio de Janeiro, no qual atuo como Full Stack no desenvolvimento de sistemas para auxiliar a área da saúde do Município do Rio de Janeiro. Já trabalhei e trabalho com as tecnologias: 
