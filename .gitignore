@@ -47,3 +47,6 @@ vscodeServer.bak/
 # Certificados/chaves gerados localmente
 docker/mongo/*.pem
 docker/mongo/*.key
+
+# Documentação de trabalho interna — fora do versionamento
+.ai/
