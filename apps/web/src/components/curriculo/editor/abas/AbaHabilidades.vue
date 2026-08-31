@@ -1,22 +1,19 @@
-<script setup>
-const props = defineProps({
-  habilidades: {
-    type: Array,
-    required: true
-  }
-})
+<script setup lang="ts">
+import type { CategoriaHabilidade } from '@/types/dominio'
 
-const emit = defineEmits([
-  'adicionarCategoria', 
-  'removerCategoria', 
-  'adicionarItem', 
-  'removerItem'
-])
+defineProps<{ habilidades: CategoriaHabilidade[] }>()
+
+const emit = defineEmits<{
+  adicionarCategoria: []
+  removerCategoria: [index: number]
+  adicionarItem: [catIndex: number]
+  removerItem: [catIndex: number, itemIndex: number]
+}>()
 
 const adicionarCategoria = () => emit('adicionarCategoria')
-const removerCategoria = (index) => emit('removerCategoria', index)
-const adicionarItem = (catIndex) => emit('adicionarItem', catIndex)
-const removerItem = (catIndex, itemIndex) => emit('removerItem', catIndex, itemIndex)
+const removerCategoria = (index: number) => emit('removerCategoria', index)
+const adicionarItem = (catIndex: number) => emit('adicionarItem', catIndex)
+const removerItem = (catIndex: number, itemIndex: number) => emit('removerItem', catIndex, itemIndex)
 </script>
 
 <template>
@@ -44,12 +41,10 @@ const removerItem = (catIndex, itemIndex) => emit('removerItem', catIndex, itemI
             </a>
           </span>
           <span class="flex-1 flex items-center px-1 font-light text-texto-principal">Stack</span>
-          <button 
-            @click="removerItem(catIdx, itemIdx)" 
-            class="px-2 py-1.5 bg-red-900/30 text-red-400 rounded text-xs hover:bg-red-900/50 opacity-0"
-          >
+          <!-- Espaçador invisível para alinhar a coluna de ações -->
+          <span class="px-2 py-1.5 text-xs opacity-0" aria-hidden="true">
             <UIcon name="lucide:trash-2" class="text-[16px]" />
-          </button>
+          </span>
         </div>
         <div v-for="(item, itemIdx) in cat.itens" :key="itemIdx" class="flex gap-2">
           <div class="flex gap-2 items-center flex-1">

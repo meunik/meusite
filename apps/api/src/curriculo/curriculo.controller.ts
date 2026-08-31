@@ -1,4 +1,4 @@
-import { Controller, Get, Put, Body, UseGuards, Request } from '@nestjs/common';
+import { Controller, Get, Put, Body, UseGuards } from '@nestjs/common';
 import { CurriculoService } from './curriculo.service';
 import { AtualizarCurriculoDto } from './dto/curriculo.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
@@ -17,7 +17,7 @@ export class CurriculoController {
   @Admin()
   @UseGuards(JwtAuthGuard, AdminGuard)
   @Put()
-  async atualizar(@Body() atualizarCurriculoDto: AtualizarCurriculoDto, @Request() req) {
+  async atualizar(@Body() atualizarCurriculoDto: AtualizarCurriculoDto) {
     return this.curriculoService.atualizar(atualizarCurriculoDto);
   }
 }

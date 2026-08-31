@@ -1,22 +1,19 @@
-<script setup>
-const props = defineProps({
-  projetos: {
-    type: Array,
-    required: true
-  }
-})
+<script setup lang="ts">
+import type { Projeto } from '@/types/dominio'
 
-const emit = defineEmits([
-  'adicionar', 
-  'remover', 
-  'adicionarTecnologia', 
-  'removerTecnologia'
-])
+defineProps<{ projetos: Projeto[] }>()
+
+const emit = defineEmits<{
+  adicionar: []
+  remover: [index: number]
+  adicionarTecnologia: [projIndex: number]
+  removerTecnologia: [projIndex: number, techIndex: number]
+}>()
 
 const adicionarProjeto = () => emit('adicionar')
-const removerProjeto = (index) => emit('remover', index)
-const adicionarTecnologia = (projIndex) => emit('adicionarTecnologia', projIndex)
-const removerTecnologia = (projIndex, techIndex) => emit('removerTecnologia', projIndex, techIndex)
+const removerProjeto = (index: number) => emit('remover', index)
+const adicionarTecnologia = (projIndex: number) => emit('adicionarTecnologia', projIndex)
+const removerTecnologia = (projIndex: number, techIndex: number) => emit('removerTecnologia', projIndex, techIndex)
 </script>
 
 <template>

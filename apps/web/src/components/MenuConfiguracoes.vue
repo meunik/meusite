@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { onMounted, onUnmounted, nextTick } from 'vue'
 import { useTemas } from '@/composables/useTemas'
 

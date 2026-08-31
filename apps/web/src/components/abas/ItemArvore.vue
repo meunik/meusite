@@ -1,39 +1,30 @@
-<script setup>
+<script setup lang="ts">
 import { computed } from 'vue'
 import { obterIconeArquivo } from '@/utils/icones'
+import type { ItemArvore } from '@/types/dominio'
 
-const props = defineProps({
-  item: {
-    type: Object,
-    required: true
-  },
-  nivel: {
-    type: Number,
-    default: 0
-  },
-  abaAtivaId: {
-    type: Number,
-    default: null
-  },
-  abas: {
-    type: Array,
-    default: () => []
-  },
-  itemSelecionado: {
-    type: Object,
-    default: null
-  },
-  ocultarArquivoAtivo: {
-    type: Boolean,
-    default: false
-  },
-  carregandoRepositorios: {
-    type: Boolean,
-    default: false
-  }
+const props = withDefaults(defineProps<{
+  item: ItemArvore
+  nivel?: number
+  abaAtivaId?: number | null
+  abas?: Array<Record<string, any>>
+  itemSelecionado?: ItemArvore | null
+  ocultarArquivoAtivo?: boolean
+  carregandoRepositorios?: boolean
+}>(), {
+  nivel: 0,
+  abaAtivaId: null,
+  abas: () => [],
+  itemSelecionado: null,
+  ocultarArquivoAtivo: false,
+  carregandoRepositorios: false,
 })
 
-const emit = defineEmits(['alternarPasta', 'abrirArquivo', 'selecionarItem'])
+const emit = defineEmits<{
+  alternarPasta: [item: ItemArvore]
+  abrirArquivo: [item: ItemArvore]
+  selecionarItem: [item: ItemArvore]
+}>()
 
 const iconeArquivo = computed(() => {
   if (props.item.tipo === 'pasta') return null

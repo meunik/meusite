@@ -1,15 +1,15 @@
-<script setup>
-const props = defineProps({
-  formacoes: {
-    type: Array,
-    required: true
-  }
-})
+<script setup lang="ts">
+import type { Formacao } from '@/types/dominio'
 
-const emit = defineEmits(['adicionar', 'remover'])
+defineProps<{ formacoes: Formacao[] }>()
+
+const emit = defineEmits<{
+  adicionar: []
+  remover: [index: number]
+}>()
 
 const adicionarFormacao = () => emit('adicionar')
-const removerFormacao = (index) => emit('remover', index)
+const removerFormacao = (index: number) => emit('remover', index)
 </script>
 
 <template>

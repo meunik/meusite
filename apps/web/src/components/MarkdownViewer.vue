@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { computed, onMounted, nextTick, watch } from 'vue'
 import hljs from 'highlight.js/lib/core'
 import javascript from 'highlight.js/lib/languages/javascript'
@@ -86,7 +86,7 @@ const linhas = computed(() => {
 
 const aplicarHighlight = () => {
   nextTick(() => {
-    document.querySelectorAll('pre code').forEach((block) => {
+    document.querySelectorAll<HTMLElement>('pre code').forEach((block) => {
       if (!block.dataset.highlighted) {
         hljs.highlightElement(block)
         block.dataset.highlighted = 'yes'

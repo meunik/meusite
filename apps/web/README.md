@@ -28,8 +28,12 @@ Parte do monorepo `portifolio2` (veja o [README da raiz](../../README.md)).
 ```bash
 npm install            # na raiz do monorepo
 npm run dev:web        # Vite em http://localhost:5173  (= npm run dev -w apps/web)
-npm run build:web      # build de produção -> apps/web/dist
+npm run typecheck      # vue-tsc --noEmit
+npm run build:web      # roda o typecheck e depois o build -> apps/web/dist
 ```
+
+Código em **TypeScript** (`tsconfig.json`, `strict: false` como ponto de
+partida). Tipos de domínio da API em `src/types/dominio.ts`.
 
 A URL da API vem de `VITE_API_URL` (`apps/web/.env`, padrão `http://localhost:9101/api`).
 Suba a API com `npm run dev:api` ou o stack inteiro com `npm run docker:up`.
@@ -78,11 +82,6 @@ Sistema de busca integrado no estilo VS Code
 #### **Configurações**
 Menu de configurações com seletor de temas e preferências
 
-<!-- ### 🌍 **Internacionalização (i18n)**
-Suporte para múltiplos idiomas:
-- 🇧🇷 Português (pt-BR)
-- 🇺🇸 English (en-US) -->
-
 ### 📱 **Design Responsivo**
 Interface totalmente adaptável para:
 - 💻 Desktop
@@ -103,9 +102,6 @@ Interface totalmente adaptável para:
 
 ### **Gerenciamento de Estado**
 - **[Pinia](https://pinia.vuejs.org/)** - State management pattern + biblioteca
-
-<!-- ### **Internacionalização**
-- **[Vue I18n](https://vue-i18n.intlify.dev/)** - Suporte a múltiplos idiomas -->
 
 ### **Syntax Highlighting**
 - **[Highlight.js](https://highlightjs.org/)** - Destaque de sintaxe para código
@@ -136,7 +132,6 @@ vscode2/
 │   │   ├── useRedimensionar.js # Redimensionamento de painéis
 │   │   └── useTemas.js       # Sistema de temas
 │   ├── data/                 # Dados JSON (currículo, setup)
-│   ├── i18n/                 # Arquivos de tradução
 │   ├── router/               # Configuração de rotas
 │   ├── stores/               # Stores Pinia
 │   └── utils/                # Utilitários

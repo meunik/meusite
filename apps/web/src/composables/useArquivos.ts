@@ -1,11 +1,12 @@
 import { ref, watch } from 'vue'
 import { useGithubStore } from '@/stores/github'
+import type { ItemArvore } from '@/types/dominio'
 
 let proximoId = 1
 
-const itemSelecionado = ref(null)
+const itemSelecionado = ref<ItemArvore | null>(null)
 const ocultarArquivoAtivo = ref(false)
-const estruturaArquivos = ref([
+const estruturaArquivos = ref<ItemArvore[]>([
   {
     id: proximoId++,
     nome: 'Curriculo.md',
@@ -48,9 +49,9 @@ const estruturaArquivos = ref([
       },
       {
         id: proximoId++,
-        nome: 'main.js',
+        nome: 'main.ts',
         tipo: 'arquivo',
-        caminho: 'src/main.js',
+        caminho: 'src/main.ts',
         tipoEditor: 'texto',
         conteudo: 'import { createApp } from "vue"\nimport App from "./App.vue"\n\ncreateApp(App).mount("#app")'
       },
@@ -113,9 +114,9 @@ const estruturaArquivos = ref([
         filhos: [
           {
             id: proximoId++,
-            nome: 'useAbas.js',
+            nome: 'useAbas.ts',
             tipo: 'arquivo',
-            caminho: 'src/composables/useAbas.js',
+            caminho: 'src/composables/useAbas.ts',
             tipoEditor: 'texto',
             conteudo: 'export function useAbas() {\n  // implementação\n}'
           },
@@ -123,7 +124,7 @@ const estruturaArquivos = ref([
             id: proximoId++,
             nome: 'TesteDeNomeGrandeDeArquivo.js',
             tipo: 'arquivo',
-            caminho: 'src/composables/useEditorAbas.js',
+            caminho: 'src/composables/useEditorAbas.ts',
             tipoEditor: 'texto',
             conteudo: 'export function useEditorAbas() {\n  // implementação\n}'
           }
@@ -174,7 +175,7 @@ const estruturaArquivos = ref([
   }
 ])
 
-function encontrarItemPorCaminho(caminho, itens = estruturaArquivos.value) {
+function encontrarItemPorCaminho(caminho: string, itens: ItemArvore[] = estruturaArquivos.value): ItemArvore | null {
   for (const item of itens) {
     if (item.caminho === caminho) return item
     if (item.tipo === 'pasta' && item.filhos) {

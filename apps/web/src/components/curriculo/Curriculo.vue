@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useCurriculo } from '@/composables/useApi'
 import InfoPessoais from '@/components/curriculo/InfoPessoais.vue'

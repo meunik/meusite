@@ -1,6 +1,7 @@
+import type { RouteRecordRaw } from 'vue-router'
 import Vscode from '@/components/Vscode.vue'
 
-export const routes = [
+export const routes: RouteRecordRaw[] = [
   {
     path: '/c',
     redirect: '/curriculo'

@@ -5,13 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vue-tsc --noEmit && vite build",
+    "build:fast": "vite build",
     "preview": "vite preview",
-    "deploy:docker": "node deploy-docker.js"
+    "typecheck": "vue-tsc --noEmit"
   },
   "dependencies": {
     "@nuxt/ui": "^4.3.0",
-    "@nuxtjs/i18n": "^10.2.1",
     "@tailwindcss/vite": "^4.1.18",
     "axios": "^1.13.2",
     "highlight.js": "^11.11.1",
@@ -22,11 +22,10 @@
   },
   "devDependencies": {
     "@iconify-json/material-icon-theme": "^1.2.44",
+    "@types/node": "^20.14.0",
     "@vitejs/plugin-vue": "^6.0.1",
-    "dotenv": "^17.2.3",
-    "ora": "^9.0.0",
-    "ssh2": "^1.17.0",
-    "ssh2-sftp-client": "^12.0.1",
-    "vite": "^7.2.4"
+    "typescript": "^5.6.3",
+    "vite": "^7.2.4",
+    "vue-tsc": "^2.1.10"
   }
 }

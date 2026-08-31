@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 import { useEditorAbas } from '@/composables/useEditorAbas'
 import { useServers } from '@/composables/useApi'

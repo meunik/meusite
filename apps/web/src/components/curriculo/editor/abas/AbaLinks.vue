@@ -1,15 +1,15 @@
-<script setup>
-const props = defineProps({
-  links: {
-    type: Array,
-    required: true
-  }
-})
+<script setup lang="ts">
+import type { Link } from '@/types/dominio'
 
-const emit = defineEmits(['adicionar', 'remover'])
+defineProps<{ links: Link[] }>()
+
+const emit = defineEmits<{
+  adicionar: []
+  remover: [index: number]
+}>()
 
 const adicionarLink = () => emit('adicionar')
-const removerLink = (index) => emit('remover', index)
+const removerLink = (index: number) => emit('remover', index)
 </script>
 
 <template>

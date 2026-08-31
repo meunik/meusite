@@ -1,14 +1,9 @@
-<script setup>
-import { RouterLink, RouterView } from 'vue-router'
-
-import * as locales from '@nuxt/ui/locale'
-import { useI18n } from 'vue-i18n'
-
-const { locale } = useI18n()
+<script setup lang="ts">
+import { RouterView } from 'vue-router'
 </script>
 
 <template>
-  <UApp :locale="locales[locale]">
+  <UApp>
     <RouterView />
   </UApp>
 </template>

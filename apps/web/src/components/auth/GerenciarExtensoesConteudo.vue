@@ -1,4 +1,7 @@
-<script setup>
+<script setup lang="ts">
+// "Extensões" na UI = recurso "servers" da API (GET/POST/PUT/DELETE /api/servers).
+// São atalhos para serviços do portfólio. O vocabulário da UI foi unificado em
+// "extensão" (issue 015); a rota/schema do backend seguem como `server`.
 import { ref, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { usePermissoes } from '@/composables/usePermissoes'
@@ -46,7 +49,7 @@ const carregarServidores = async () => {
     })
     servidores.value = response.data.sort((a, b) => a.posicao - b.posicao)
   } catch (err) {
-    erro.value = 'Erro ao carregar servidores: ' + (err.response?.data?.message || err.message)
+    erro.value = 'Erro ao carregar extensões: ' + (err.response?.data?.message || err.message)
   } finally {
     carregando.value = false
   }
@@ -108,14 +111,14 @@ const salvarServidor = async () => {
           'Authorization': `Bearer ${authStore.token}`
         }
       })
-      sucesso.value = 'Servidor atualizado com sucesso!'
+      sucesso.value = 'Extensão atualizada com sucesso!'
     } else {
       await axios.post(`${API_URL}/servers`, formulario.value, {
         headers: {
           'Authorization': `Bearer ${authStore.token}`
         }
       })
-      sucesso.value = 'Servidor criado com sucesso!'
+      sucesso.value = 'Extensão criada com sucesso!'
     }
 
     setTimeout(() => {
@@ -145,7 +148,7 @@ const confirmarExclusao = async () => {
         'Authorization': `Bearer ${authStore.token}`
       }
     })
-    sucesso.value = 'Servidor excluído com sucesso!'
+    sucesso.value = 'Extensão excluída com sucesso!'
     fecharModalExclusao()
     
     setTimeout(() => {
@@ -153,7 +156,7 @@ const confirmarExclusao = async () => {
       carregarServidores()
     }, 1500)
   } catch (err) {
-    erro.value = 'Erro ao excluir servidor: ' + (err.response?.data?.message || err.message)
+    erro.value = 'Erro ao excluir extensão: ' + (err.response?.data?.message || err.message)
     fecharModalExclusao()
   }
 }
@@ -175,8 +178,8 @@ onMounted(() => {
       <!-- Header -->
       <div class="flex items-center justify-between px-6 py-4 border-b border-borda-principal">
         <div>
-          <h1 class="text-xl font-semibold text-texto-principal">Gerenciar Extensões (Servidores)</h1>
-          <p class="text-sm text-texto-secundario mt-1">Gerencie os servidores/extensões disponíveis</p>
+          <h1 class="text-xl font-semibold text-texto-principal">Gerenciar Extensões</h1>
+          <p class="text-sm text-texto-secundario mt-1">Gerencie as extensões (atalhos para serviços) disponíveis</p>
         </div>
         <button
         @click="abrirModalCriar"
@@ -184,7 +187,7 @@ onMounted(() => {
         :disabled="!authStore.eAdmin"
       >
         <UIcon name="line-md:plus" class="w-4 h-4" />
-        <span>Novo Servidor</span>
+        <span>Nova Extensão</span>
       </button>
     </div>
 
@@ -198,13 +201,13 @@ onMounted(() => {
 
     <!-- Loading -->
     <div v-if="carregando" class="flex-1 flex items-center justify-center">
-      <div class="text-texto-secundario">Carregando servidores...</div>
+      <div class="text-texto-secundario">Carregando extensões...</div>
     </div>
 
-    <!-- Lista de Servidores -->
+    <!-- Lista de extensões -->
     <div v-else class="flex-1 overflow-auto px-6 py-4 sm-scrollbar">
       <div v-if="servidores.length === 0" class="text-center text-texto-secundario py-8">
-        Nenhum servidor cadastrado
+        Nenhuma extensão cadastrada
       </div>
 
       <div v-else class="overflow-x-auto">
@@ -278,7 +281,7 @@ onMounted(() => {
     <!-- Modal Criar/Editar -->
     <ModalDinamico
       :aberto="modalAberto"
-      :titulo="modoEdicao ? 'Editar Servidor' : 'Novo Servidor'"
+      :titulo="modoEdicao ? 'Editar Extensão' : 'Nova Extensão'"
       largura="600px"
       @fechar="fecharModal"
     >
@@ -297,7 +300,7 @@ onMounted(() => {
             type="text"
             :disabled="modoEdicao"
             class="w-full px-3 py-2 bg-input border border-borda-principal rounded outline-none transition-all focus:border-borda-destaque disabled:opacity-50"
-            placeholder="servidor-exemplo"
+            placeholder="extensao-exemplo"
           />
         </div>
 
@@ -307,7 +310,7 @@ onMounted(() => {
             v-model="formulario.hostname"
             type="text"
             class="w-full px-3 py-2 bg-input border border-borda-principal rounded outline-none transition-all focus:border-borda-destaque"
-            placeholder="Exemplo Servidor"
+            placeholder="Exemplo"
           />
         </div>
 
@@ -317,7 +320,7 @@ onMounted(() => {
             v-model="formulario.nome"
             type="text"
             class="w-full px-3 py-2 bg-input border border-borda-principal rounded outline-none transition-all focus:border-borda-destaque"
-            placeholder="Servidor Exemplo"
+            placeholder="Minha Extensão"
           />
         </div>
 
@@ -410,7 +413,7 @@ onMounted(() => {
       @fechar="fecharModalExclusao"
     >
       <div class="flex flex-col gap-4">
-        <p class="text-texto-principal">Tem certeza que deseja excluir o servidor <strong>{{ servidorParaExcluir?.nome }}</strong>?</p>
+        <p class="text-texto-principal">Tem certeza que deseja excluir a extensão <strong>{{ servidorParaExcluir?.nome }}</strong>?</p>
         <p class="text-sm text-texto-secundario">Esta ação não pode ser desfeita.</p>
       </div>
 

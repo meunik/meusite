@@ -1,26 +1,23 @@
-<script setup>
-const props = defineProps({
-  experiencias: {
-    type: Array,
-    required: true
-  }
-})
+<script setup lang="ts">
+import type { Experiencia } from '@/types/dominio'
 
-const emit = defineEmits([
-  'adicionar', 
-  'remover', 
-  'adicionarRealizacao', 
-  'removerRealizacao',
-  'adicionarStack',
-  'removerStack'
-])
+defineProps<{ experiencias: Experiencia[] }>()
+
+const emit = defineEmits<{
+  adicionar: []
+  remover: [index: number]
+  adicionarRealizacao: [expIndex: number]
+  removerRealizacao: [expIndex: number, realIndex: number]
+  adicionarStack: [expIndex: number]
+  removerStack: [expIndex: number, stackIndex: number]
+}>()
 
 const adicionarExperiencia = () => emit('adicionar')
-const removerExperiencia = (index) => emit('remover', index)
-const adicionarRealizacao = (expIndex) => emit('adicionarRealizacao', expIndex)
-const removerRealizacao = (expIndex, realIndex) => emit('removerRealizacao', expIndex, realIndex)
-const adicionarStack = (expIndex) => emit('adicionarStack', expIndex)
-const removerStack = (expIndex, stackIndex) => emit('removerStack', expIndex, stackIndex)
+const removerExperiencia = (index: number) => emit('remover', index)
+const adicionarRealizacao = (expIndex: number) => emit('adicionarRealizacao', expIndex)
+const removerRealizacao = (expIndex: number, realIndex: number) => emit('removerRealizacao', expIndex, realIndex)
+const adicionarStack = (expIndex: number) => emit('adicionarStack', expIndex)
+const removerStack = (expIndex: number, stackIndex: number) => emit('removerStack', expIndex, stackIndex)
 </script>
 
 <template>

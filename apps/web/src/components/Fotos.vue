@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import IframeViewer from '@/components/IframeViewer.vue'
 </script>
 

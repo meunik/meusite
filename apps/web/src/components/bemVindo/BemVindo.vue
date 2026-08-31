@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed } from 'vue'
 import { obterIconeArquivo } from '@/utils/icones'
 import { useEditorAbas } from '@/composables/useEditorAbas'

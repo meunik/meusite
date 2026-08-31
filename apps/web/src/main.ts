@@ -11,7 +11,6 @@ import App from './App.vue'
 
 import ui from '@nuxt/ui/vue-plugin'
 import router from '@/router'
-import i18n from '@/i18n/i18n'
 import { useAuthStore } from '@/stores/auth'
 import axios from 'axios'
 
@@ -59,7 +58,6 @@ axios.interceptors.response.use(
 
 // Configurar o router
 app.use(router)
-app.use(i18n)
 app.use(ui)
 
 // Montar a aplicação

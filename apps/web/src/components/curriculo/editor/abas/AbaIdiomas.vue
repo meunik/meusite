@@ -1,15 +1,15 @@
-<script setup>
-const props = defineProps({
-  idiomas: {
-    type: Array,
-    required: true
-  }
-})
+<script setup lang="ts">
+import type { Idioma } from '@/types/dominio'
 
-const emit = defineEmits(['adicionar', 'remover'])
+defineProps<{ idiomas: Idioma[] }>()
+
+const emit = defineEmits<{
+  adicionar: []
+  remover: [index: number]
+}>()
 
 const adicionarIdioma = () => emit('adicionar')
-const removerIdioma = (index) => emit('remover', index)
+const removerIdioma = (index: number) => emit('remover', index)
 </script>
 
 <template>

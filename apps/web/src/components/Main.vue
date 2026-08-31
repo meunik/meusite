@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import PainelLateral from '@/components/PainelLateral.vue'
 import EditorAbas from '@/components/EditorAbas.vue'
 import EditorConteudo from '@/components/EditorConteudo.vue'

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useEditorAbas } from '@/composables/useEditorAbas'
 import Icon from '@/assets/icons/Icon.vue'
 

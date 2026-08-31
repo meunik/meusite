@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { ref, computed, onMounted, watch } from 'vue'
 import { useCurriculo } from '@/composables/useApi'
 import { useAuthStore } from '@/stores/auth'

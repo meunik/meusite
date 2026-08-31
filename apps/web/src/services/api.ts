@@ -1,7 +1,7 @@
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:9101/api';
 
 class ApiService {
-  async request(endpoint, options = {}) {
+  async request(endpoint: string, options: RequestInit = {}) {
     try {
       const response = await fetch(`${API_URL}${endpoint}`, {
         headers: {

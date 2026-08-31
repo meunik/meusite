@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import Links from '@/components/curriculo/Links.vue'
 
 defineProps({

@@ -1,4 +1,4 @@
-<script setup>
+<script setup lang="ts">
 import { useAbas } from '@/composables/useAbas'
 import { useRedimensionar } from '@/composables/useRedimensionar'
 import { computed, ref, onMounted, onUnmounted } from 'vue'
