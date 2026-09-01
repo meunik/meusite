@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { useCurriculo } from '@/composables/useApi'
+import ModalImpressaoCurriculo from '@/components/curriculo/impressao/ModalImpressaoCurriculo.vue'
 import InfoPessoais from '@/components/curriculo/InfoPessoais.vue'
 import Habilidades from '@/components/curriculo/Habilidades.vue'
 import Experiencia from '@/components/curriculo/Experiencia.vue'
@@ -13,6 +14,7 @@ import ErrorMessage from '@/components/common/ErrorMessage.vue'
 
 const { curriculo, loading, error } = useCurriculo()
 const dados = ref(null)
+const modalImpressao = ref(false)
 
 onMounted(() => {
   if (curriculo.value) {
@@ -33,10 +35,21 @@ onMounted(() => {
 
   <div v-else-if="curriculo" class="h-full w-full overflow-y-auto bg-principal text-texto-principal">
     <div class="border-b border-borda-destaque text-end py-2 px-3">
-      <button class="text-xs px-2 py-1 rounded bg-blue-900/30 text-blue-400">
+      <button
+        class="text-xs px-2 py-1 rounded bg-blue-900/30 text-blue-400 hover:bg-blue-900/50 transition-colors inline-flex items-center gap-1"
+        title="Imprimir / exportar currículo em PDF"
+        @click="modalImpressao = true"
+      >
         <UIcon name="line-md:file-document-filled" class="text-[18px]" />
+        <span>Imprimir</span>
       </button>
     </div>
+
+    <ModalImpressaoCurriculo
+      :aberto="modalImpressao"
+      :dados="curriculo"
+      @fechar="modalImpressao = false"
+    />
 
     <div class="flex flex-wrap sm:flex-nowrap gap-4 w-full p-4">
       <div class="flex flex-col gap-4 w-full sm:w-4/12">

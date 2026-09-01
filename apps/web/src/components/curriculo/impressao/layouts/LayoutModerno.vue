@@ -1,0 +1,108 @@
+<script setup lang="ts">
+import type { Curriculo } from '@/types/dominio'
+import { formatarCurriculo, mdInline } from '@/composables/useCurriculoImpressao'
+
+const props = defineProps<{ dados: Curriculo }>()
+const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.dados)
+</script>
+
+<template>
+  <div class="mo">
+    <header class="mo-faixa">
+      <h1 class="mo-nome">{{ nomeCompleto }}</h1>
+      <p v-if="cargo" class="mo-sub">{{ cargo }}</p>
+      <p class="mo-contato">{{ [...contato, ...web].join('   ·   ') }}</p>
+    </header>
+
+    <div class="mo-corpo">
+      <section v-if="resumo" class="mo-sec">
+        <h2>Perfil</h2>
+        <p class="mo-p" v-html="mdInline(resumo)"></p>
+      </section>
+
+      <section v-if="dados.habilidades?.length" class="mo-sec">
+        <h2>Competências</h2>
+        <div class="mo-hab-grid">
+          <div v-for="cat in dados.habilidades" :key="cat.categoria">
+            <p class="mo-hab-cat">{{ cat.categoria }}</p>
+            <p class="mo-p">{{ (cat.itens || []).map((i) => i.nome).join(' · ') }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section v-if="dados.experiencia?.length" class="mo-sec">
+        <h2>Experiência</h2>
+        <div v-for="(exp, i) in dados.experiencia" :key="i" class="mo-exp">
+          <div class="mo-exp-topo">
+            <span class="mo-exp-cargo">{{ exp.cargo }}</span>
+            <span class="mo-exp-periodo">{{ exp.periodo }}</span>
+          </div>
+          <p class="mo-exp-emp">{{ exp.empresa }}</p>
+          <ul v-if="exp.realizacoes?.length" class="mo-lista">
+            <li v-for="(r, j) in exp.realizacoes" :key="j" v-html="mdInline(r)"></li>
+          </ul>
+          <p v-if="exp.stacks?.length" class="mo-stack">
+            {{ exp.stacks.map((s) => s.replace(/^.*[:/]/, '')).join(' · ') }}
+          </p>
+        </div>
+      </section>
+
+      <div class="mo-grid">
+        <section v-if="dados.formacao?.length" class="mo-sec">
+          <h2>Formação</h2>
+          <p v-for="(f, i) in dados.formacao" :key="i" class="mo-p">
+            <strong>{{ f.curso }}</strong><br />{{ f.instituicao }}<br /><span class="mo-meta">{{ f.periodo }}</span>
+          </p>
+        </section>
+        <section v-if="dados.idiomas?.length || dados.projetos?.length" class="mo-sec">
+          <h2>{{ dados.projetos?.length ? 'Projetos & Idiomas' : 'Idiomas' }}</h2>
+          <p v-for="(pr, i) in dados.projetos" :key="i" class="mo-p">
+            <strong>{{ pr.nome }}</strong> — {{ pr.tecnologias?.join(' · ') }}
+          </p>
+          <p v-if="dados.idiomas?.length" class="mo-p">
+            {{ dados.idiomas.map((idi) => `${idi.idioma} (${idi.nivel})`).join(' · ') }}
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.mo {
+  font-family: 'Segoe UI', 'Calibri', system-ui, sans-serif;
+  color: #1a1a1a;
+  font-size: 9pt;
+  line-height: 1.42;
+}
+.mo-faixa {
+  background: #12406b;
+  color: #fff;
+  padding: 16pt 14mm;
+  margin: -14mm -14mm 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+.mo-nome { font-size: 20pt; font-weight: 700; margin: 0; }
+.mo-sub { font-size: 10.5pt; margin: 2pt 0 0; color: #d6e4f0; }
+.mo-contato { font-size: 8.3pt; margin: 5pt 0 0; color: #bcd3e6; }
+.mo-corpo { padding-top: 12pt; }
+.mo-sec { margin-bottom: 10pt; }
+.mo-sec h2 {
+  font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6pt;
+  color: #12406b; margin: 0 0 4pt;
+}
+.mo-p { margin: 0 0 3pt; }
+.mo-hab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 16pt; }
+.mo-hab-cat { font-weight: 700; margin: 0; }
+.mo-exp { margin-bottom: 7pt; break-inside: avoid; }
+.mo-exp-topo { display: flex; justify-content: space-between; gap: 8pt; }
+.mo-exp-cargo { font-weight: 700; }
+.mo-exp-periodo { color: #52606d; font-size: 8pt; white-space: nowrap; }
+.mo-exp-emp { color: #12406b; margin: 0 0 2pt; }
+.mo-lista { margin: 2pt 0 0; padding-left: 12pt; }
+.mo-lista li { margin-bottom: 2pt; }
+.mo-stack { font-style: italic; color: #52606d; font-size: 8.2pt; margin: 3pt 0 0; }
+.mo-meta { color: #52606d; }
+.mo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14pt; }
+</style>
