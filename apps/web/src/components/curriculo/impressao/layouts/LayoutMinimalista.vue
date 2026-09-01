@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Curriculo } from '@/types/dominio'
 import { formatarCurriculo, mdInline } from '@/composables/useCurriculoImpressao'
+import BlocoMarkdown from '../BlocoMarkdown.vue'
 
 const props = defineProps<{ dados: Curriculo }>()
-const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.dados)
+const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 </script>
 
 <template>
@@ -14,10 +15,9 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
       <p class="mi-contato">{{ [...contato, ...web].join('   ·   ') }}</p>
     </header>
 
-    <section v-if="resumo" class="mi-sec">
-      <p class="mi-resumo" v-html="mdInline(resumo)"></p>
+    <section v-if="dados.readme" class="mi-sec mi-readme">
+      <BlocoMarkdown :texto="dados.readme" />
     </section>
-
     <section v-if="dados.experiencia?.length" class="mi-sec">
       <h2>Experiência</h2>
       <div v-for="(exp, i) in dados.experiencia" :key="i" class="mi-exp">
@@ -77,6 +77,8 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
   color: #555; margin: 0 0 5pt;
 }
 .mi-resumo { margin: 13pt 0 0; text-align: justify; }
+.mi-readme { margin-top: 13pt; }
+.mi-readme :deep(h3) { font-size: 11pt; font-weight: 400; font-style: italic; }
 .mi-p { margin: 0 0 3pt; }
 .mi-hab { margin: 0 0 3pt; }
 .mi-hab-cat { font-weight: 700; }

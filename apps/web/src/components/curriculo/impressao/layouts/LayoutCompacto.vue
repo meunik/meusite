@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Curriculo } from '@/types/dominio'
 import { formatarCurriculo, mdInline } from '@/composables/useCurriculoImpressao'
+import BlocoMarkdown from '../BlocoMarkdown.vue'
 
 const props = defineProps<{ dados: Curriculo }>()
-const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.dados)
+const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 </script>
 
 <template>
@@ -16,11 +17,9 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
       <p class="cp-contato">{{ [...contato, ...web].join('\n') }}</p>
     </header>
 
-    <section v-if="resumo" class="cp-sec">
-      <h2>Resumo</h2>
-      <p class="cp-p" v-html="mdInline(resumo)"></p>
+    <section v-if="dados.readme" class="cp-sec cp-readme">
+      <BlocoMarkdown :texto="dados.readme" />
     </section>
-
     <section v-if="dados.habilidades?.length" class="cp-sec">
       <h2>Competências</h2>
       <div class="cp-hab-grid">
@@ -74,6 +73,9 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
 .cp-contato { white-space: pre-line; text-align: right; font-size: 7.6pt; color: #4a4a4a; margin: 0; }
 .cp-sec { margin-top: 7pt; }
 .cp-sec h2 { font-size: 8.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4pt; color: #2b2b2b; margin: 0 0 2.5pt; }
+.cp-readme { margin-top: 5pt; }
+.cp-readme :deep(h3) { font-size: 9.5pt; }
+.cp-readme :deep(p), .cp-readme :deep(li) { margin-bottom: 1pt; }
 .cp-p { margin: 0 0 1.5pt; }
 .cp-hab-grid { column-count: 2; column-gap: 14pt; }
 .cp-exp { margin-bottom: 4.5pt; break-inside: avoid; }

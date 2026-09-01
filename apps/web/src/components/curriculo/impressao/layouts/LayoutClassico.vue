@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Curriculo } from '@/types/dominio'
 import { formatarCurriculo, mdInline } from '@/composables/useCurriculoImpressao'
+import BlocoMarkdown from '../BlocoMarkdown.vue'
 
 const props = defineProps<{ dados: Curriculo }>()
-const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.dados)
+const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 </script>
 
 <template>
@@ -14,11 +15,9 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
       <p class="cl-contato">{{ [...contato, ...web].join('  ·  ') }}</p>
     </header>
 
-    <section v-if="resumo" class="cl-sec">
-      <h2>Resumo Profissional</h2>
-      <p class="cl-p" v-html="mdInline(resumo)"></p>
+    <section v-if="dados.readme" class="cl-sec cl-readme">
+      <BlocoMarkdown :texto="dados.readme" />
     </section>
-
     <section v-if="dados.habilidades?.length" class="cl-sec">
       <h2>Competências Técnicas</h2>
       <p v-for="cat in dados.habilidades" :key="cat.categoria" class="cl-p cl-hab">
@@ -88,6 +87,7 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
   border-bottom: 0.75pt solid #b8c4cf;
 }
 .cl-p { margin: 0 0 3pt; }
+.cl-readme { margin-top: 8pt; }
 .cl-hab { margin-bottom: 1.5pt; }
 .cl-exp { margin-bottom: 7pt; break-inside: avoid; }
 .cl-exp-cargo { font-weight: 700; margin: 0; }

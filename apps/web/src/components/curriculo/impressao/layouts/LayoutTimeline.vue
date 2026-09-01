@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Curriculo } from '@/types/dominio'
 import { formatarCurriculo, mdInline } from '@/composables/useCurriculoImpressao'
+import BlocoMarkdown from '../BlocoMarkdown.vue'
 
 const props = defineProps<{ dados: Curriculo }>()
-const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.dados)
+const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 </script>
 
 <template>
@@ -14,11 +15,9 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
       <p class="tl-contato">{{ [...contato, ...web].join('  ·  ') }}</p>
     </header>
 
-    <section v-if="resumo" class="tl-sec">
-      <h2>Resumo</h2>
-      <p class="tl-p" v-html="mdInline(resumo)"></p>
+    <section v-if="dados.readme" class="tl-sec tl-readme">
+      <BlocoMarkdown :texto="dados.readme" />
     </section>
-
     <section v-if="dados.experiencia?.length" class="tl-sec">
       <h2>Trajetória</h2>
       <div class="tl-linha">
@@ -75,6 +74,8 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
 }
 .tl-p { margin: 0 0 3pt; }
 .tl-hab { margin-bottom: 2pt; }
+.tl-readme { margin-top: 8pt; }
+.tl-readme :deep(h3) { font-size: 10.5pt; color: #0f766e; }
 .tl-linha { position: relative; padding-left: 16pt; }
 .tl-linha::before { content: ''; position: absolute; left: 3.5pt; top: 3pt; bottom: 3pt; width: 1.2pt; background: #c7d2cf; }
 .tl-item { position: relative; margin-bottom: 8pt; break-inside: avoid; }

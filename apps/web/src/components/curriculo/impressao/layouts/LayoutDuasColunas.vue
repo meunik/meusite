@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Curriculo } from '@/types/dominio'
 import { formatarCurriculo, mdInline } from '@/composables/useCurriculoImpressao'
+import BlocoMarkdown from '../BlocoMarkdown.vue'
 
 const props = defineProps<{ dados: Curriculo }>()
-const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.dados)
+const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 </script>
 
 <template>
@@ -42,11 +43,9 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
     </aside>
 
     <main class="dc-main">
-      <section v-if="resumo" class="dc-sec">
-        <h2>Resumo Profissional</h2>
-        <p class="dc-p" v-html="mdInline(resumo)"></p>
+      <section v-if="dados.readme" class="dc-sec dc-readme">
+        <BlocoMarkdown :texto="dados.readme" />
       </section>
-
       <section v-if="dados.experiencia?.length" class="dc-sec">
         <h2>Experiência Profissional</h2>
         <div v-for="(exp, i) in dados.experiencia" :key="i" class="dc-exp">
@@ -101,6 +100,8 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
 .dc-hab-cat { font-weight: 700; margin: 0; }
 .dc-main { padding: 14pt 0 0 14pt; }
 .dc-sec { margin-bottom: 10pt; }
+.dc-readme { margin-bottom: 8pt; }
+.dc-readme :deep(h3) { font-size: 10.5pt; }
 .dc-sec h2 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4pt; color: #1a1a1a; margin: 0 0 4pt; border-bottom: 1pt solid #1a1a1a; padding-bottom: 2pt; }
 .dc-p { margin: 0 0 3pt; }
 .dc-exp { margin-bottom: 7pt; break-inside: avoid; }

@@ -71,3 +71,54 @@ export function mdInline(texto: string | undefined | null): string {
     .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>')
 }
 
+/** Markdown de bloco mínimo: títulos (#), listas (-/*), parágrafos, links e ênfase. */
+export function mdBlock(md: string | undefined | null): string {
+  if (!md) return ''
+  const inline = (s: string) =>
+    mdInline(s).replace(
+      /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+      '<a href="$2" rel="noopener">$1</a>',
+    )
+
+  const linhas = md.replace(/\r\n/g, '\n').split('\n')
+  let html = ''
+  let lista: string[] = []
+  let paragrafo: string[] = []
+  const fechaLista = () => {
+    if (lista.length) {
+      html += '<ul>' + lista.map((li) => `<li>${inline(li)}</li>`).join('') + '</ul>'
+      lista = []
+    }
+  }
+  const fechaParag = () => {
+    if (paragrafo.length) {
+      html += `<p>${inline(paragrafo.join(' '))}</p>`
+      paragrafo = []
+    }
+  }
+
+  for (const bruta of linhas) {
+    const l = bruta.trim()
+    const tit = l.match(/^(#{1,4})\s+(.*)$/)
+    const item = l.match(/^[-*]\s+(.*)$/)
+    if (tit) {
+      fechaLista()
+      fechaParag()
+      const n = Math.min(tit[1].length + 2, 6)
+      html += `<h${n}>${inline(tit[2])}</h${n}>`
+    } else if (item) {
+      fechaParag()
+      lista.push(item[1])
+    } else if (l === '') {
+      fechaLista()
+      fechaParag()
+    } else {
+      fechaLista()
+      paragrafo.push(l)
+    }
+  }
+  fechaLista()
+  fechaParag()
+  return html
+}
+

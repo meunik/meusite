@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Curriculo } from '@/types/dominio'
 import { formatarCurriculo, mdInline } from '@/composables/useCurriculoImpressao'
+import BlocoMarkdown from '../BlocoMarkdown.vue'
 
 const props = defineProps<{ dados: Curriculo }>()
-const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.dados)
+const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 </script>
 
 <template>
@@ -15,11 +16,9 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
     </header>
 
     <div class="mo-corpo">
-      <section v-if="resumo" class="mo-sec">
-        <h2>Perfil</h2>
-        <p class="mo-p" v-html="mdInline(resumo)"></p>
+      <section v-if="dados.readme" class="mo-sec mo-readme">
+        <BlocoMarkdown :texto="dados.readme" />
       </section>
-
       <section v-if="dados.habilidades?.length" class="mo-sec">
         <h2>Competências</h2>
         <div class="mo-hab-grid">
@@ -93,6 +92,7 @@ const { nomeCompleto, cargo, resumo, contato, web } = formatarCurriculo(props.da
   color: #12406b; margin: 0 0 4pt;
 }
 .mo-p { margin: 0 0 3pt; }
+.mo-readme :deep(h3) { font-size: 11pt; color: #12406b; }
 .mo-hab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4pt 16pt; }
 .mo-hab-cat { font-weight: 700; margin: 0; }
 .mo-exp { margin-bottom: 7pt; break-inside: avoid; }
