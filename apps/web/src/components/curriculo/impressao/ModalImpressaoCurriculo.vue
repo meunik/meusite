@@ -144,7 +144,7 @@ onBeforeUnmount(() => {
 .mip-modal {
   display: flex;
   flex-direction: column;
-  width: min(1180px, 96vw);
+  width: min(1240px, 96vw);
   max-height: 94vh;
   background: var(--secundario, #1e1e1e);
   color: var(--texto-principal, #ddd);
@@ -216,34 +216,35 @@ onBeforeUnmount(() => {
 }
 .mip-conteudo {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 380px minmax(0, 1fr) 380px;
+  gap: 14px;
   align-items: start;
+  justify-items: center;
 }
 
-/* pré-visualização grande */
+/* pré-visualização GRANDE do layout selecionado (um de cada lado dos cards) */
 .mip-lado {
-  display: flex;
-  justify-content: center;
+  width: 380px;
+  height: calc(1123px * 380 / 794); /* altura do A4 já escalado (~537px) */
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
 }
 .mip-grande {
   width: 794px;
-  transform: scale(calc(360 / 794));
-  transform-origin: top center;
+  transform: scale(calc(380 / 794));
+  transform-origin: top left;
   pointer-events: none;
-  /* reserva a altura do resultado escalado (297mm ≈ 1123px * 360/794) */
-  height: calc(1123px * (360 / 794));
-}
-.mip-grande > :deep(.folha) {
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
 }
 
-/* cartões (coluna do meio) */
+/* cartões (coluna central, compacta) */
 .mip-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
   align-content: start;
+  width: 100%;
 }
 .mip-card {
   display: flex;
@@ -270,10 +271,11 @@ onBeforeUnmount(() => {
   border-radius: 3px;
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.15);
+  container-type: inline-size;
 }
 .mip-mini {
   width: 794px;
-  transform: scale(calc(128 / 794));
+  transform: scale(calc(100cqw / 794));
   transform-origin: top left;
   pointer-events: none;
 }
@@ -306,7 +308,7 @@ onBeforeUnmount(() => {
 }
 
 /* mobile: só os cartões */
-@media (max-width: 899px) {
+@media (max-width: 1080px) {
   .mip-conteudo {
     grid-template-columns: 1fr;
   }
