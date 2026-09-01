@@ -19,25 +19,26 @@ const mapa: Record<string, any> = {
   minimalista: LayoutMinimalista,
 }
 
-// Altura de UMA folha A4 em px @96dpi (297mm ≈ 1122.5).
-const A4_PX = 1123
+// Área de conteúdo útil de uma folha A4 @96dpi: 297mm − 2×9mm de margem ≈ 1054px.
+// Um teto um tico menor evita qualquer transbordo para uma 2ª página.
+const AREA_UTIL_PX = 1050
 const escala = ref(1)
 const conteudoEl = ref<HTMLElement | null>(null)
 
-/**
- * Mede a altura natural do conteúdo (escala 1). Se passa de uma página, calcula
- * um único fator de escala para caber. A folha inteira (padding incluso) é
- * escalada junto, e `width`/`height` crescem por 1/e para que, depois de
- * escalado, o conteúdo preencha a folha (faixas/barras full-bleed até a borda).
- */
+/** Mede a altura natural do conteúdo (zoom 1). Se passar da área útil, calcula
+ *  um único fator de zoom para caber. O `zoom` encolhe conteúdo E margens juntos
+ *  (margens de cima e de baixo continuam iguais), sem sobra na lateral. */
 async function ajustar() {
   escala.value = 1
   await nextTick()
   const el = conteudoEl.value
   if (!el) return
   const raiz = (el.firstElementChild as HTMLElement | null) ?? el
-  const natural = raiz.scrollHeight
-  escala.value = natural <= A4_PX ? 1 : Math.max(0.5, A4_PX / natural)
+  // `offsetHeight` = altura de layout do próprio bloco; não é afetada por
+  // transform/zoom de ancestrais (cada preview escala diferente) nem inflada
+  // por pseudo-elementos decorativos posicionados fora do fluxo.
+  const natural = raiz.offsetHeight
+  escala.value = natural <= AREA_UTIL_PX ? 1 : Math.max(0.45, AREA_UTIL_PX / natural)
 }
 
 onMounted(() => {
@@ -75,12 +76,10 @@ onBeforeUnmount(() => {
 }
 .folha-conteudo {
   box-sizing: border-box;
-  padding: 12mm;
+  /* margem de cima = margem de baixo (o padding inferior fecha a folha) */
+  padding: 9mm 12mm;
   background: #fff;
-  transform: scale(var(--e, 1));
-  transform-origin: top left;
-  width: calc(100% / var(--e, 1));
-  height: calc(100% / var(--e, 1));
+  zoom: var(--e, 1);
 }
 :deep(*) {
   box-sizing: border-box;

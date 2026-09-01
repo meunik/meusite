@@ -77,9 +77,9 @@ const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 .mo-faixa {
   background: #12406b;
   color: #fff;
-  padding: 12pt 12mm;
-  /* sangra de ponta a ponta no topo (o padding da folha é 12mm) */
-  margin: -12mm -12mm 0;
+  padding: 9mm 12mm 11pt;
+  /* sangra de ponta a ponta (padding da folha: 9mm topo, 12mm lados) */
+  margin: -9mm -12mm 0;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }

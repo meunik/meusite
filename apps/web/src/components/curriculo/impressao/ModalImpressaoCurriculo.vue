@@ -244,10 +244,13 @@ onBeforeUnmount(() => {
   border-radius: 4px;
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.15);
+  container-type: inline-size;
 }
+/* a folha tem largura fixa de A4 (793.7px); o container-query encaixa ela na
+   largura real do card, seja qual for o número de colunas / breakpoint */
 .mip-folha {
   width: 793.7px;
-  transform: scale(calc(184 / 793.7));
+  transform: scale(calc(100cqw / 793.7px));
   transform-origin: top left;
   pointer-events: none;
 }
@@ -290,24 +293,34 @@ onBeforeUnmount(() => {
   border-radius: 4px;
   background: #fff;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+  container-type: inline-size;
 }
 .mip-grande {
   width: 794px;
-  transform: scale(calc(420 / 794));
+  transform: scale(calc(100cqw / 794px));
   transform-origin: top left;
   pointer-events: none;
 }
 
-/* mobile / telas estreitas: só os modelos */
-@media (max-width: 900px) {
+/* sem espaço para a pré-visualização grande → só os modelos, ainda 3 colunas (2 fileiras) */
+@media (max-width: 1120px) {
   .mip-conteudo {
     grid-template-columns: 1fr;
   }
   .mip-lado {
     display: none;
   }
+}
+
+/* celular → 1 modelo por linha (card com largura contida p/ não virar página gigante) */
+@media (max-width: 620px) {
   .mip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .mip-card {
+    width: 100%;
+    max-width: 340px;
   }
 }
 </style>

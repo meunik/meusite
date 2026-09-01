@@ -79,7 +79,6 @@ const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
   grid-template-columns: 34% 1fr;
   align-items: stretch;
   min-height: 100%;
-  height: 100%;
   font-family: 'Calibri', 'Carlito', 'Segoe UI', system-ui, sans-serif;
   color: #1a1a1a;
   font-size: 9pt;
@@ -92,12 +91,13 @@ const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
   margin-left: -12mm;
   padding-left: 12mm;
 }
-/* faixa de fundo que sangra até as 4 bordas da folha */
+/* faixa de fundo que sangra até as 4 bordas da folha; folga generosa (o `zoom`
+   pode encolher isto, e o .folha com overflow:hidden corta o excesso) */
 .dc-lado::before {
   content: '';
   position: absolute;
-  top: -12mm;
-  bottom: -12mm;
+  top: -40mm;
+  height: 420mm;
   left: 0;
   right: 0;
   background: #eef2f6;
