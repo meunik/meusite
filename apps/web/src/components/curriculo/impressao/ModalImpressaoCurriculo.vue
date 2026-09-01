@@ -212,10 +212,10 @@ onBeforeUnmount(() => {
   align-items: start;
 }
 
-/* ---- ESQUERDA: modelos (1ª versão) ---- */
+/* ---- ESQUERDA: modelos — sempre 3 colunas (2 fileiras) ---- */
 .mip-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 .mip-card {
@@ -298,13 +298,16 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-/* mobile / telas estreitas: só os modelos (como na 1ª versão) */
+/* mobile / telas estreitas: só os modelos */
 @media (max-width: 900px) {
   .mip-conteudo {
     grid-template-columns: 1fr;
   }
   .mip-lado {
     display: none;
+  }
+  .mip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

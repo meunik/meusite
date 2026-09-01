@@ -19,38 +19,29 @@ const mapa: Record<string, any> = {
   minimalista: LayoutMinimalista,
 }
 
-// Altura útil de uma folha A4 (297mm − 2×14mm de margem) em px @96dpi, com folga.
-const ALTURA_UTIL_PX = 1000
+// Altura de UMA folha A4 em px @96dpi (297mm ≈ 1122.5).
+const A4_PX = 1123
 const escala = ref(1)
 const conteudoEl = ref<HTMLElement | null>(null)
 
-/** Reduz a escala (e alarga proporcionalmente) até o conteúdo caber em UMA página. */
+/**
+ * Mede a altura natural do conteúdo (escala 1). Se passa de uma página, calcula
+ * um único fator de escala para caber. A folha inteira (padding incluso) é
+ * escalada junto, e `width`/`height` crescem por 1/e para que, depois de
+ * escalado, o conteúdo preencha a folha (faixas/barras full-bleed até a borda).
+ */
 async function ajustar() {
   escala.value = 1
   await nextTick()
   const el = conteudoEl.value
   if (!el) return
-
-  let e = 1
-  for (let i = 0; i < 4; i++) {
-    // altura renderizada com a escala/largura atuais
-    const alturaEfetiva = el.scrollHeight * e
-    if (alturaEfetiva <= ALTURA_UTIL_PX) break
-    const novo = Math.max(0.5, (e * ALTURA_UTIL_PX) / alturaEfetiva)
-    if (Math.abs(novo - e) < 0.005) {
-      e = novo
-      break
-    }
-    e = novo
-    escala.value = e
-    await nextTick()
-  }
-  escala.value = e
+  const raiz = (el.firstElementChild as HTMLElement | null) ?? el
+  const natural = raiz.scrollHeight
+  escala.value = natural <= A4_PX ? 1 : Math.max(0.5, A4_PX / natural)
 }
 
 onMounted(() => {
   ajustar()
-  // refaz quando as fontes carregarem (muda a métrica do texto)
   const fonts = (document as any).fonts
   if (fonts?.ready?.then) fonts.ready.then(() => ajustar())
 })
@@ -68,11 +59,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="folha">
-    <div
-      ref="conteudoEl"
-      class="folha-conteudo"
-      :style="{ transform: `scale(${escala})`, width: `${100 / escala}%` }"
-    >
+    <div ref="conteudoEl" class="folha-conteudo" :style="{ '--e': escala }">
       <component :is="mapa[props.layout] || LayoutClassico" :dados="dados" />
     </div>
   </div>
@@ -83,24 +70,19 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
   width: 210mm;
   height: 297mm;
-  padding: 14mm;
   background: #fff;
   overflow: hidden;
 }
 .folha-conteudo {
+  box-sizing: border-box;
+  padding: 12mm;
+  background: #fff;
+  transform: scale(var(--e, 1));
   transform-origin: top left;
+  width: calc(100% / var(--e, 1));
+  height: calc(100% / var(--e, 1));
 }
 :deep(*) {
   box-sizing: border-box;
-}
-
-@media print {
-  .folha {
-    width: 210mm;
-    height: 297mm;
-    padding: 14mm;
-    background: #fff;
-    overflow: hidden;
-  }
 }
 </style>

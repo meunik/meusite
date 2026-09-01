@@ -69,31 +69,31 @@ const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 .cl {
   font-family: 'Calibri', 'Carlito', 'Segoe UI', system-ui, -apple-system, sans-serif;
   color: #1a1a1a;
-  font-size: 9.3pt;
-  line-height: 1.42;
+  font-size: 9.5pt;
+  line-height: 1.3;
 }
-.cl-cab { margin-bottom: 6pt; }
-.cl-nome { font-size: 20pt; font-weight: 700; margin: 0; }
-.cl-sub { font-size: 11pt; margin: 2pt 0 0; }
-.cl-contato { font-size: 8.6pt; color: #4a4a4a; margin: 3pt 0 0; }
-.cl-sec { margin-top: 11pt; }
+.cl-cab { margin-bottom: 4pt; }
+.cl-nome { font-size: 19pt; font-weight: 700; margin: 0; }
+.cl-sub { font-size: 10.5pt; margin: 1pt 0 0; }
+.cl-contato { font-size: 8.6pt; color: #4a4a4a; margin: 2pt 0 0; }
+.cl-sec { margin-top: 7pt; }
 .cl-sec h2 {
-  font-size: 10.3pt;
+  font-size: 10pt;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4pt;
-  margin: 0 0 4pt;
-  padding-bottom: 2pt;
+  margin: 0 0 3pt;
+  padding-bottom: 1.5pt;
   border-bottom: 0.75pt solid #b8c4cf;
 }
-.cl-p { margin: 0 0 3pt; }
-.cl-readme { margin-top: 8pt; }
-.cl-hab { margin-bottom: 1.5pt; }
-.cl-exp { margin-bottom: 7pt; break-inside: avoid; }
+.cl-p { margin: 0 0 2pt; }
+.cl-readme { margin-top: 6pt; }
+.cl-hab { margin-bottom: 1pt; }
+.cl-exp { margin-bottom: 4.5pt; break-inside: avoid; }
 .cl-exp-cargo { font-weight: 700; margin: 0; }
-.cl-exp-meta { color: #4a4a4a; font-size: 8.5pt; margin: 0 0 2pt; }
-.cl-lista { margin: 2pt 0 0; padding: 0; list-style: none; }
-.cl-lista li { position: relative; padding-left: 12pt; margin-bottom: 2pt; }
+.cl-exp-meta { color: #4a4a4a; font-size: 8.4pt; margin: 0 0 1pt; }
+.cl-lista { margin: 1pt 0 0; padding: 0; list-style: none; }
+.cl-lista li { position: relative; padding-left: 11pt; margin-bottom: 1pt; }
 .cl-lista li::before { content: '▪'; position: absolute; left: 0; color: #4a4a4a; }
-.cl-stack { font-style: italic; color: #4a4a4a; font-size: 8.6pt; margin: 3pt 0 0; }
+.cl-stack { font-style: italic; color: #4a4a4a; font-size: 8.4pt; margin: 2pt 0 0; }
 </style>

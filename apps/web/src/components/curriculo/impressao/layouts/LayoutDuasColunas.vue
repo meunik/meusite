@@ -77,38 +77,57 @@ const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 .dc {
   display: grid;
   grid-template-columns: 34% 1fr;
+  align-items: stretch;
   min-height: 100%;
+  height: 100%;
   font-family: 'Calibri', 'Carlito', 'Segoe UI', system-ui, sans-serif;
   color: #1a1a1a;
-  font-size: 8.7pt;
-  line-height: 1.4;
+  font-size: 9pt;
+  line-height: 1.3;
 }
 .dc-lado {
+  position: relative;
+  padding: 0 10pt 0 0;
+  /* conteúdo encosta na borda esquerda da folha (padding da folha = 12mm) */
+  margin-left: -12mm;
+  padding-left: 12mm;
+}
+/* faixa de fundo que sangra até as 4 bordas da folha */
+.dc-lado::before {
+  content: '';
+  position: absolute;
+  top: -12mm;
+  bottom: -12mm;
+  left: 0;
+  right: 0;
   background: #eef2f6;
-  padding: 14pt 12pt;
-  margin: -14mm 0 -14mm -14mm;
+  z-index: 0;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-.dc-nome { font-size: 16pt; font-weight: 700; margin: 0; line-height: 1.15; }
-.dc-sub { font-size: 8.8pt; color: #12406b; margin: 3pt 0 0; }
-.dc-bloco { margin-top: 12pt; }
-.dc-bloco h2 { font-size: 8.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5pt; color: #12406b; margin: 0 0 3pt; border-bottom: 0.75pt solid #c3d0dc; padding-bottom: 2pt; }
-.dc-item { margin: 0 0 1.5pt; word-break: break-word; }
+.dc-lado > * {
+  position: relative;
+  z-index: 1;
+}
+.dc-nome { font-size: 15pt; font-weight: 700; margin: 0; line-height: 1.12; }
+.dc-sub { font-size: 8.8pt; color: #12406b; margin: 2pt 0 0; }
+.dc-bloco { margin-top: 9pt; }
+.dc-bloco h2 { font-size: 8.4pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5pt; color: #12406b; margin: 0 0 2pt; border-bottom: 0.75pt solid #c3d0dc; padding-bottom: 1.5pt; }
+.dc-item { margin: 0 0 1pt; word-break: break-word; }
 .dc-meta { color: #5a6b7a; }
-.dc-hab { margin-bottom: 4pt; }
+.dc-hab { margin-bottom: 3pt; }
 .dc-hab-cat { font-weight: 700; margin: 0; }
-.dc-main { padding: 14pt 0 0 14pt; }
-.dc-sec { margin-bottom: 10pt; }
-.dc-readme { margin-bottom: 8pt; }
+.dc-main { padding: 0 0 0 14pt; }
+.dc-sec { margin-bottom: 7pt; }
+.dc-readme { margin-bottom: 6pt; }
 .dc-readme :deep(h3) { font-size: 10.5pt; }
-.dc-sec h2 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4pt; color: #1a1a1a; margin: 0 0 4pt; border-bottom: 1pt solid #1a1a1a; padding-bottom: 2pt; }
-.dc-p { margin: 0 0 3pt; }
-.dc-exp { margin-bottom: 7pt; break-inside: avoid; }
+.dc-sec h2 { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4pt; color: #1a1a1a; margin: 0 0 3pt; border-bottom: 1pt solid #1a1a1a; padding-bottom: 1.5pt; }
+.dc-p { margin: 0 0 2pt; }
+.dc-exp { margin-bottom: 5pt; break-inside: avoid; }
 .dc-exp-cargo { font-weight: 700; margin: 0; }
 .dc-exp-emp { color: #12406b; margin: 0; }
-.dc-exp-meta { color: #5a6b7a; font-size: 8pt; margin: 0 0 2pt; }
-.dc-lista { margin: 2pt 0 0; padding-left: 12pt; }
-.dc-lista li { margin-bottom: 2pt; }
-.dc-stack { font-style: italic; color: #5a6b7a; font-size: 8pt; margin: 3pt 0 0; }
+.dc-exp-meta { color: #5a6b7a; font-size: 8pt; margin: 0 0 1pt; }
+.dc-lista { margin: 1pt 0 0; padding-left: 11pt; }
+.dc-lista li { margin-bottom: 1pt; }
+.dc-stack { font-style: italic; color: #5a6b7a; font-size: 8pt; margin: 2pt 0 0; }
 </style>

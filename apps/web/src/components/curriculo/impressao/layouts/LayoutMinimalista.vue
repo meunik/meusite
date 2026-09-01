@@ -65,31 +65,31 @@ const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
   font-family: 'Georgia', 'Times New Roman', 'Cambria', serif;
   color: #262626;
   font-size: 9.5pt;
-  line-height: 1.5;
+  line-height: 1.34;
 }
-.mi-cab { text-align: center; padding-bottom: 8pt; border-bottom: 0.5pt solid #262626; }
-.mi-nome { font-size: 21pt; font-weight: 400; letter-spacing: 0.5pt; margin: 0; }
-.mi-sub { font-size: 10pt; font-style: italic; color: #555; margin: 3pt 0 0; }
-.mi-contato { font-size: 8.4pt; color: #555; margin: 5pt 0 0; }
-.mi-sec { margin-top: 13pt; }
+.mi-cab { text-align: center; padding-bottom: 6pt; border-bottom: 0.5pt solid #262626; }
+.mi-nome { font-size: 20pt; font-weight: 400; letter-spacing: 0.5pt; margin: 0; }
+.mi-sub { font-size: 10pt; font-style: italic; color: #555; margin: 2pt 0 0; }
+.mi-contato { font-size: 8.4pt; color: #555; margin: 4pt 0 0; }
+.mi-sec { margin-top: 8pt; }
 .mi-sec h2 {
   font-size: 9pt; font-weight: 400; font-style: italic; letter-spacing: 1pt;
-  color: #555; margin: 0 0 5pt;
+  color: #555; margin: 0 0 3pt;
 }
-.mi-resumo { margin: 13pt 0 0; text-align: justify; }
-.mi-readme { margin-top: 13pt; }
+.mi-resumo { margin: 8pt 0 0; text-align: justify; }
+.mi-readme { margin-top: 8pt; }
 .mi-readme :deep(h3) { font-size: 11pt; font-weight: 400; font-style: italic; }
-.mi-p { margin: 0 0 3pt; }
-.mi-hab { margin: 0 0 3pt; }
+.mi-p { margin: 0 0 2pt; }
+.mi-hab { margin: 0 0 2pt; }
 .mi-hab-cat { font-weight: 700; }
-.mi-exp { margin-bottom: 9pt; break-inside: avoid; }
+.mi-exp { margin-bottom: 6pt; break-inside: avoid; }
 .mi-exp-cab { display: flex; justify-content: space-between; gap: 8pt; align-items: baseline; }
 .mi-exp-cargo { font-weight: 700; }
 .mi-exp-per { font-size: 8.4pt; color: #555; white-space: nowrap; }
-.mi-exp-emp { font-style: italic; color: #555; margin: 0 0 2pt; }
-.mi-lista { margin: 3pt 0 0; padding-left: 14pt; }
-.mi-lista li { margin-bottom: 2pt; }
-.mi-stack { font-size: 8.4pt; color: #555; margin: 3pt 0 0; }
+.mi-exp-emp { font-style: italic; color: #555; margin: 0 0 1pt; }
+.mi-lista { margin: 2pt 0 0; padding-left: 13pt; }
+.mi-lista li { margin-bottom: 1pt; }
+.mi-stack { font-size: 8.4pt; color: #555; margin: 2pt 0 0; }
 .mi-meta { color: #555; }
 .mi-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16pt; }
 </style>

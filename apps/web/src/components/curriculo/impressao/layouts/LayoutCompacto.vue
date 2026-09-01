@@ -64,8 +64,8 @@ const { nomeCompleto, cargo, contato, web } = formatarCurriculo(props.dados)
 .cp {
   font-family: 'Calibri', 'Carlito', 'Segoe UI', system-ui, sans-serif;
   color: #1a1a1a;
-  font-size: 8.4pt;
-  line-height: 1.32;
+  font-size: 8.8pt;
+  line-height: 1.28;
 }
 .cp-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 12pt; border-bottom: 1.5pt solid #1a1a1a; padding-bottom: 4pt; }
 .cp-nome { font-size: 15pt; font-weight: 700; margin: 0; }

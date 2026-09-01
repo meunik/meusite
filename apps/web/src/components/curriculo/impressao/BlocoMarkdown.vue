@@ -12,22 +12,22 @@ const props = defineProps<{ texto?: string | null }>()
 .md :deep(h3) {
   font-size: 11pt;
   font-weight: 700;
-  margin: 0 0 3pt;
+  margin: 0 0 2pt;
 }
 .md :deep(h4) {
   font-size: 9.5pt;
   font-weight: 700;
-  margin: 4pt 0 2pt;
+  margin: 3pt 0 1pt;
 }
 .md :deep(p) {
-  margin: 0 0 3pt;
+  margin: 0 0 2pt;
 }
 .md :deep(ul) {
-  margin: 2pt 0 3pt;
-  padding-left: 13pt;
+  margin: 1pt 0 2pt;
+  padding-left: 12pt;
 }
 .md :deep(li) {
-  margin-bottom: 1.5pt;
+  margin-bottom: 1pt;
 }
 .md :deep(a) {
   color: inherit;
