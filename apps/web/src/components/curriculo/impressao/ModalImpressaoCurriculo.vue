@@ -35,12 +35,11 @@ const imprimir = async () => {
   if (!props.dados) return
   imprimindo.value = true
   document.body.classList.add('imprimindo-curriculo')
+  // fecha o modal ANTES de abrir a impressão (senão ele aparece por cima)
+  emit('fechar')
   await nextTick()
   // dá tempo do FolhaImpressao medir e aplicar o ajuste de 1 página
-  setTimeout(() => {
-    window.print()
-    emit('fechar')
-  }, 320)
+  setTimeout(() => window.print(), 320)
 }
 
 const aoTecla = (e: KeyboardEvent) => {
@@ -67,15 +66,8 @@ onBeforeUnmount(() => {
 
         <div class="mip-body">
           <div v-if="dados" class="mip-conteudo">
-            <!-- pré-visualização grande (esquerda) — só desktop -->
-            <div class="mip-lado" aria-hidden="true">
-              <div class="mip-grande">
-                <FolhaImpressao :layout="escolhido" :dados="dados" />
-              </div>
-            </div>
-
-            <!-- cartões -->
-            <div class="mip-cards">
+            <!-- ESQUERDA: os 6 modelos (idênticos à 1ª versão) -->
+            <div class="mip-grid">
               <button
                 v-for="l in LAYOUTS_IMPRESSAO"
                 :key="l.id"
@@ -86,7 +78,7 @@ onBeforeUnmount(() => {
                 @dblclick="imprimir"
               >
                 <div class="mip-thumb">
-                  <div class="mip-mini">
+                  <div class="mip-folha">
                     <FolhaImpressao :layout="l.id" :dados="dados" />
                   </div>
                 </div>
@@ -100,7 +92,7 @@ onBeforeUnmount(() => {
               </button>
             </div>
 
-            <!-- pré-visualização grande (direita) — só desktop -->
+            <!-- DIREITA: pré-visualização grande do modelo selecionado (só desktop) -->
             <div class="mip-lado" aria-hidden="true">
               <div class="mip-grande">
                 <FolhaImpressao :layout="escolhido" :dados="dados" />
@@ -144,7 +136,7 @@ onBeforeUnmount(() => {
 .mip-modal {
   display: flex;
   flex-direction: column;
-  width: min(1240px, 96vw);
+  width: min(1180px, 96vw);
   max-height: 94vh;
   background: var(--secundario, #1e1e1e);
   color: var(--texto-principal, #ddd);
@@ -207,55 +199,36 @@ onBeforeUnmount(() => {
   cursor: not-allowed;
 }
 
-/* corpo ocupa o máximo possível */
 .mip-body {
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 10px;
+  padding: 12px;
 }
 .mip-conteudo {
   display: grid;
-  grid-template-columns: 380px minmax(0, 1fr) 380px;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: 16px;
   align-items: start;
-  justify-items: center;
 }
 
-/* pré-visualização GRANDE do layout selecionado (um de cada lado dos cards) */
-.mip-lado {
-  width: 380px;
-  height: calc(1123px * 380 / 794); /* altura do A4 já escalado (~537px) */
-  overflow: hidden;
-  border-radius: 4px;
-  background: #fff;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
-}
-.mip-grande {
-  width: 794px;
-  transform: scale(calc(380 / 794));
-  transform-origin: top left;
-  pointer-events: none;
-}
-
-/* cartões (coluna central, compacta) */
-.mip-cards {
+/* ---- ESQUERDA: modelos (1ª versão) ---- */
+.mip-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  align-content: start;
-  width: 100%;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
 }
 .mip-card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 6px;
+  gap: 8px;
+  padding: 8px;
   background: transparent;
   border: 1px solid var(--borda-principal, #333);
   border-radius: 8px;
   cursor: pointer;
   text-align: left;
+  transition: border-color 0.15s, background 0.15s;
 }
 .mip-card:hover {
   background: var(--hover, rgba(255, 255, 255, 0.04));
@@ -268,14 +241,13 @@ onBeforeUnmount(() => {
   width: 100%;
   aspect-ratio: 210 / 297;
   overflow: hidden;
-  border-radius: 3px;
+  border-radius: 4px;
   background: #fff;
   border: 1px solid rgba(0, 0, 0, 0.15);
-  container-type: inline-size;
 }
-.mip-mini {
-  width: 794px;
-  transform: scale(calc(100cqw / 794));
+.mip-folha {
+  width: 793.7px;
+  transform: scale(calc(184 / 793.7));
   transform-origin: top left;
   pointer-events: none;
 }
@@ -285,38 +257,54 @@ onBeforeUnmount(() => {
   gap: 2px;
 }
 .mip-nome {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
+  color: var(--texto-principal, #ddd);
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 .mip-tag {
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.4px;
-  padding: 1px 4px;
+  letter-spacing: 0.5px;
+  padding: 1px 5px;
   border-radius: 4px;
   background: rgba(59, 130, 246, 0.2);
   color: #60a5fa;
 }
 .mip-desc {
-  font-size: 10px;
+  font-size: 11px;
   color: var(--texto-secundario, #9aa);
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
-/* mobile: só os cartões */
-@media (max-width: 1080px) {
+/* ---- DIREITA: pré-visualização grande ---- */
+.mip-lado {
+  position: sticky;
+  top: 0;
+  width: 420px;
+  height: calc(1123px * 420 / 794); /* A4 já escalado ≈ 594px */
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+.mip-grande {
+  width: 794px;
+  transform: scale(calc(420 / 794));
+  transform-origin: top left;
+  pointer-events: none;
+}
+
+/* mobile / telas estreitas: só os modelos (como na 1ª versão) */
+@media (max-width: 900px) {
   .mip-conteudo {
     grid-template-columns: 1fr;
   }
   .mip-lado {
     display: none;
-  }
-  .mip-cards {
-    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
   }
 }
 </style>
@@ -336,7 +324,8 @@ onBeforeUnmount(() => {
   body.imprimindo-curriculo {
     background: #fff !important;
   }
-  body.imprimindo-curriculo > #app {
+  body.imprimindo-curriculo > #app,
+  body.imprimindo-curriculo .mip-overlay {
     display: none !important;
   }
   body.imprimindo-curriculo .curriculo-print-root {
