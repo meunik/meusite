@@ -7,7 +7,6 @@ import Experiencia from '@/components/curriculo/Experiencia.vue'
 import Formacao from '@/components/curriculo/Formacao.vue'
 import Projetos from '@/components/curriculo/Projetos.vue'
 import Idiomas from '@/components/curriculo/Idiomas.vue'
-import Resumo from '@/components/curriculo/Resumo.vue'
 import CurriculoReadme from '@/components/curriculo/CurriculoReadme.vue'
 import LoadingMessage from '@/components/common/LoadingMessage.vue'
 import ErrorMessage from '@/components/common/ErrorMessage.vue'
@@ -47,7 +46,6 @@ onMounted(() => {
       </div>
       <div class="flex flex-col gap-4 w-full sm:w-8/12">
         <CurriculoReadme :dados="curriculo" />
-        <Resumo :dados="curriculo" />
         <Experiencia :dados="curriculo" />
         <!-- <Projetos :dados="curriculo" />
         <Idiomas :dados="curriculo" /> -->
