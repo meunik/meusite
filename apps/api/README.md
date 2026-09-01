@@ -104,6 +104,7 @@ prefixo `/api`). Gravados em `apps/api/uploads/` (git-ignorado; no Docker, volum
 | `npm run build` | `nest build` (builder tsc, sem webpack) → `dist/` |
 | `npm run start:prod` | `node dist/main` |
 | `npm run seed` / `seed:prod` | admin inicial (ts-node / dist) |
+| `npm run seed:curriculo` | popula/substitui o currículo a partir de `scripts/curriculo.seed.json` |
 | `npm run smoke` / `npm test` | smoke tests de integração (API precisa estar no ar) — `smoke/run-all.js`, exit code coerente |
 | `npm run smoke:menu` | menu interativo dos mesmos testes |
 
