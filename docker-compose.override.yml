@@ -1,0 +1,20 @@
+# O `docker compose` junta este arquivo ao docker-compose.yml sozinho. Aqui a porta 9001 mostra o código como está agora.
+# O deploy não passa por aqui: ele lê só o docker-compose.yml.
+services:
+  meusite:
+    build:
+      context: .
+      target: dev
+    image: meusite:dev
+    ports: !override
+      - "9001:5180"
+    environment:
+      # Pasta do Windows dentro do container não avisa quando muda: o Vite precisa ir olhar.
+      CHOKIDAR_USEPOLLING: "1"
+      CHOKIDAR_INTERVAL: "400"
+    volumes:
+      - ./src:/app/src:ro
+      - ./public:/app/public:ro
+      - ./ferramentas:/app/ferramentas:ro
+      - ./index.html:/app/index.html:ro
+      - ./vite.config.ts:/app/vite.config.ts:ro

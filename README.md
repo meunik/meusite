@@ -27,7 +27,8 @@ Ele instala exatamente o que está no `package-lock.json`, sem alterá-lo. As ve
 | Conferir os padrões do projeto | `npm run padroes` |
 | Construir em `dist/` | `npm run build` |
 | Ver o que foi construído, em `http://localhost:4173` | `npm run preview` |
-| Subir no Docker, em `http://localhost:9001` | `docker compose up -d --build` |
+| Subir no Docker, em `http://localhost:9001`, atualizando a cada arquivo salvo | `docker compose up -d --build` |
+| Subir no Docker igual à produção | `docker compose -f docker-compose.yml up -d --build` |
 | Publicar em `https://marcospaulo.dev` | `npm run deploy` |
 
 Qualquer servidor de arquivos serve o `dist/`. Ele espera ficar na raiz do endereço, não numa subpasta.
