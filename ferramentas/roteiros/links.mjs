@@ -14,15 +14,15 @@ export default async (pagina) => {
   conferir('abrir inexistente é ignorado', (await visitar('abrir=naoexiste,setup,__proto__')) === 'marcos-code,setup', await r.janelas())
   conferir('semchat', (await visitar('semchat=1&abrir=setup')) === 'setup')
   conferir('max', await visitar('abrir=setup&max=1') && (await r.janela('setup')).maximizada)
-  await visitar('tema=light&papel=aurora&so=macos'); const visual = await html()
-  conferir('tema, papel e so', visual.tema === 'light' && visual.papel === 'aurora' && visual.so === 'macos', visual)
-  await visitar('tema=x&papel=../a&so=constructor'); const padrao = await html()
-  conferir('valores inválidos caem no padrão, e o link anterior não ficou guardado', padrao.tema === 'seilaColor' && padrao.papel === 'aurora' && ['windows', 'macos', 'linux'].includes(padrao.so), padrao)
+  await visitar('tema=light&fundo=liquidGlass&papel=aurora&so=macos'); const visual = await html()
+  conferir('tema, fundo, papel e so', visual.tema === 'light' && visual.fundo === 'liquidGlass' && visual.papel === 'aurora' && visual.so === 'macos', visual)
+  await visitar('tema=x&fundo=x&papel=../a&so=constructor'); const padrao = await html()
+  conferir('valores inválidos caem no padrão, e o link anterior não ficou guardado', padrao.tema === 'seilaColor' && padrao.fundo === 'solido' && padrao.papel === 'aurora' && ['windows', 'macos', 'linux'].includes(padrao.so), padrao)
   await visitar('abrir=vscode&vscode.arquivo=Setup.json')
   conferir('vscode.arquivo', (await r.ordem('Arquivos abertos')).includes('Setup.json'), await r.ordem('Arquivos abertos'))
   await visitar('abrir=impressao&impressao.layout=minimalista&impressao.ocultar=projetos,idiomas')
   conferir('impressao.layout e ocultar', /Minimalista, sem Projetos/.test(await texto('impressao')), (await texto('impressao')).slice(-200))
-  for (const [aba, titulo] of [['tema', 'Tema'], ['papel', 'Papel de parede'], ['sistema', 'Sistema']]) {
+  for (const [aba, titulo] of [['tema', 'Cores do tema'], ['fundo', 'Fundo das janelas'], ['papel', 'Papel de parede'], ['sistema', 'Sistema']]) {
     await visitar(`abrir=configuracoes&configuracoes.aba=${aba}`); await r.esperar(400)
     conferir(`configuracoes.aba=${aba}`, await avaliar((nome) => { const alvo = [...document.querySelectorAll('[data-app=configuracoes] h2')].find((e) => e.innerText.trim() === nome); const { top } = alvo.getBoundingClientRect(); return top > 0 && top < innerHeight - 60 }, titulo))
   }

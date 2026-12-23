@@ -2,10 +2,10 @@
 import { computed } from 'vue'
 import PapelDeParede from '@/componentes/sistema/PapelDeParede.vue'
 import { temas } from '@/sistema/temas'
-import type { DefinicaoDePele, IdPapel, IdTema } from '@/tipos/sistema'
+import type { DefinicaoDePele, IdFundo, IdPapel, IdTema } from '@/tipos/sistema'
 
-/** A área de trabalho em miniatura: papel, barras e uma janela, com as cores do tema e a forma da pele. */
-const { tema, pele } = defineProps<{ tema: IdTema; papel: IdPapel; pele: DefinicaoDePele }>()
+/** A área de trabalho em miniatura: papel, barras e uma janela, com as cores do tema, o material do fundo e a forma da pele. */
+const { tema, pele } = defineProps<{ tema: IdTema; fundo: IdFundo; papel: IdPapel; pele: DefinicaoDePele }>()
 
 const CORES = { fechar: 'bg-controle-fechar', minimizar: 'bg-controle-minimizar', maximizar: 'bg-controle-maximizar' }
 
@@ -20,8 +20,8 @@ const cantos = computed(() => (pele.janela.formato === 'retangular' ? 'rounded-p
 </script>
 
 <template>
-  <!-- `data-tema` aqui dentro: a miniatura usa as cores de verdade do tema que ela mostra. -->
-  <span class="absolute inset-0 flex flex-col" :data-tema="tema" :data-tema-tipo="tipo" aria-hidden="true">
+  <!-- `data-tema` e `data-fundo` aqui dentro: a miniatura usa as cores e o material de verdade do que ela mostra. -->
+  <span class="absolute inset-0 flex flex-col" :data-tema="tema" :data-tema-tipo="tipo" :data-fundo="fundo" aria-hidden="true">
     <PapelDeParede :id="papel" miniatura />
     <span v-if="pele.barraSuperior" class="relative h-2 bg-barra vidro-barra" />
     <span class="relative flex min-h-0 flex-1" :class="aoLado ? 'flex-row' : 'flex-col-reverse'">

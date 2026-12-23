@@ -1,3 +1,4 @@
+import { ehFundo } from '@/sistema/fundos'
 import { ehPapel } from '@/sistema/papeis'
 import { ehPele } from '@/sistema/peles'
 import { ehTema } from '@/sistema/temas'
@@ -13,12 +14,13 @@ function se<T>(nome: string, conferir: (valor: unknown) => valor is T): T | unde
 /** '1' mostra os componentes de base; um id de aplicação, só ela. */
 export const alvo = busca.get('vitrine') ?? '1'
 
-/** Os parâmetros da página que fazem sentido na vitrine: tema, papel e pele. */
+/** Os parâmetros da página que fazem sentido na vitrine: tema, fundo, papel e pele. */
 export const parametrosDaVitrine: ParametrosDaPagina = {
   abrir: [], args: {}, comandos: [], maximizar: false, semChat: true, semBloqueio: true,
   rapido: busca.get('rapido') === '1',
   githubFalha: busca.get('github') === 'falha',
   tema: se('tema', ehTema),
+  fundo: se('fundo', ehFundo),
   papel: se('papel', ehPapel),
   so: se('so', ehPele)
 }

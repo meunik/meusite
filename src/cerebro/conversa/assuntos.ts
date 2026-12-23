@@ -26,6 +26,7 @@ export interface Feito {
   resposta: Pick<Resposta, 'fala' | 'acoes'>
   /** O tema de antes da resposta, para "volta pro de antes". */
   tema: string
+  fundo: string
 }
 
 const de = (familia: Familia, entidades: string[], mostrado = entidades): Assunto => ({ familia, entidades, mostrado })
@@ -49,9 +50,10 @@ function doSetup({ itens = [], aparelhos = [] }: Parametros): Assunto {
 }
 
 /** Janelas e tema mudam pelas ações, e não pela chamada: "ativa" só vira nome depois de executar. */
-function dasAcoes({ resposta, tema }: Feito): Assunto[] {
+function dasAcoes({ resposta, tema, fundo }: Feito): Assunto[] {
   return resposta.acoes.flatMap((acao) => {
     if (acao.tipo === 'tema') return [de('tema', [acao.id], [tema])]
+    if (acao.tipo === 'fundo') return [de('tema', [acao.id], [fundo])]
     if (acao.tipo === 'abrir') return [de('janela', [acao.app])]
     return 'alvo' in acao && acao.alvo !== 'todas' ? [de('janela', [acao.alvo])] : []
   })
@@ -112,6 +114,7 @@ export function assuntosDe({ ferramenta, parametros: p }: ChamadaInterna, feito:
     case 'abrir_app':
     case 'controlar_janela':
     case 'trocar_tema':
+    case 'trocar_fundo':
       return dasAcoes(feito)
     default:
       return SEM_ASSUNTO.includes(ferramenta) ? [] : daFala(feito)

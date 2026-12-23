@@ -13,7 +13,7 @@ export { memoriaVazia }
 const SEM_RESPOSTA = ['sem_informacao', 'nao_entendi', 'saudar', 'comando_desconhecido', 'agradecer', 'app_inexistente']
 /** Famílias em que se escolhe um item pela posição. */
 const EM_LISTA: Familia[] = ['emprego', 'projeto', 'aplicacao']
-const NADA_FEITO: Feito = { resposta: { fala: [], acoes: [] }, tema: '' }
+const NADA_FEITO: Feito = { resposta: { fala: [], acoes: [] }, tema: '', fundo: '' }
 
 function juntar(anterior: Lembrada | undefined, assunto: Assunto, chamada: Chamada, turno: number): Lembrada {
   const nova: Lembrada = { entidades: assunto.entidades, mostrado: assunto.mostrado, chamada, turno, dito: assunto.dito ?? [] }

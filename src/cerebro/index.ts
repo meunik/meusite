@@ -41,7 +41,8 @@ export async function responder(textoVisitante: unknown, contextoDoChat?: Contex
     const contexto = { ...contextoDoChat }
     const { pergunta, chamadas } = escolher(String(textoVisitante ?? ''), contexto)
     const resposta = executar(chamadas, { ...(await esperarRepositorios(chamadas, contexto)), pergunta })
-    const feito = { resposta, tema: completarContexto(contexto).tema }
+    const { tema, fundo } = completarContexto(contexto)
+    const feito = { resposta, tema, fundo }
     return { ...resposta, memoria: lembrar(resposta.memoria, resposta.chamadas, contexto.agora ?? Date.now(), feito) }
   } catch (erro) {
     console.error('cerebro.responder', erro)

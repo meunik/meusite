@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { it } from 'vitest'
 import { DADOS } from '@/dados'
 import { FERRAMENTAS } from '@/cerebro/catalogo'
+import { fundos } from '@/sistema/fundos'
 import { temas } from '@/sistema/temas'
 import { FERRAMENTAS_DE_CONVERSA } from '@/cerebro/catalogo/conversa'
 import { Cerebro, abrir, app, c, cv, falar, hab, janelas, semHtml, semRotulo } from './apoio'
@@ -48,9 +49,39 @@ it('CA-25 tema que não existe', async () => {
 })
 
 it('cada tema do site atende pelo nome', async () => {
-  const pedidos = [['coloca o tema liquid glass', 'liquidGlass'], ['muda pro solarized light', 'solarized'], ['quero o tema dracula', 'dracula'], ['muda pro tema light', 'light']]
+  const pedidos = [['muda pro solarized light', 'solarized'], ['quero o tema dracula', 'dracula'], ['muda pro tema light', 'light']]
   for (const [frase, id] of pedidos) {
     assert.deepEqual(semRotulo((await falar(frase, { tema: 'seilaColor', temas: [...temas] })).acoes), [{ tipo: 'tema', id }], frase)
+  }
+})
+
+it('o fundo troca sozinho, sem mexer na cor', async () => {
+  const pedidos: [frase: string, id: string, emUso: string][] = [
+    ['coloca o tema liquid glass', 'liquidGlass', 'solido'], ['ativa o liquid glass', 'liquidGlass', 'solido'], ['liquid glass', 'liquidGlass', 'solido'],
+    ['/tema liquid glass', 'liquidGlass', 'solido'], ['deixa as janelas transparentes', 'liquidGlass', 'solido'], ['coloca um fundo de vidro', 'liquidGlass', 'solido'],
+    ['tira o liquid glass', 'solido', 'liquidGlass'], ['tira o efeito de vidro', 'solido', 'liquidGlass'], ['volta pro fundo sólido', 'solido', 'liquidGlass']
+  ]
+  for (const [frase, id, fundo] of pedidos) {
+    assert.deepEqual(semRotulo((await falar(frase, { tema: 'dracula', temas: [...temas], fundo, fundos: [...fundos] })).acoes), [{ tipo: 'fundo', id }], frase)
+  }
+  assert.equal((await falar('ativa o liquid glass', { fundo: 'liquidGlass' })).acoes.length, 0)
+})
+
+it('cor e fundo no mesmo pedido', async () => {
+  for (const [frase, id] of [['coloca o tema dracula com liquid glass', 'dracula'], ['muda pro tema claro com fundo de vidro', 'light']]) {
+    const { acoes } = await falar(frase, { tema: 'seilaColor', temas: [...temas] })
+    assert.deepEqual(semRotulo(acoes), [{ tipo: 'tema', id }, { tipo: 'fundo', id: 'liquidGlass' }], frase)
+  }
+})
+
+it('"volta pro de antes" também desfaz o fundo', async () => {
+  const { memoria } = await falar('ativa o liquid glass', { fundo: 'solido' })
+  assert.deepEqual(semRotulo((await falar('volta pro de antes', { fundo: 'liquidGlass', memoria })).acoes), [{ tipo: 'fundo', id: 'solido' }])
+})
+
+it('vidro e sólido em outro assunto não trocam o fundo', async () => {
+  for (const frase of ['ele tem conhecimento sólido em php?', 'o gabinete dele é de vidro?', 'ele usa liquid glass?', 'o que é liquid glass?']) {
+    assert.deepEqual((await falar(frase)).acoes, [], frase)
   }
 })
 

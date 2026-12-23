@@ -4,7 +4,7 @@ import { chamada } from './chamadas'
 import { lerImpressao, lerModeloPedido } from './impressao'
 import { aparelhosCitados, itensDoSetup } from './setup/citados'
 import { lerSetup } from './setup/setup'
-import { ehTema, lerTema } from './tema'
+import { ehTema, lerAparencia } from './tema'
 import { semVazias, tem, tirar } from '../texto/clausulas'
 import { VERBOS } from '../texto/dividir'
 import { contem, semAcento } from '../texto/normalizar'
@@ -55,7 +55,7 @@ export function lerAcao(c: Clausula, contexto: ContextoCompleto): ChamadaInterna
   }
 
   if (contem(c.frase, 'papel de parede') || tem(c, ['wallpaper', 'plano de fundo'])) return [chamada('abrir_app', { app: 'configuracoes' })]
-  if (ehTema(c, contexto)) return [chamada('trocar_tema', lerTema(c, contexto))]
+  if (ehTema(c, contexto)) return lerAparencia(c, contexto)
 
   const querCurriculo = apps.includes('curriculo')
   const querPapel = tem(c, PEDIDO.imprimir) || (querCurriculo && tem(c, ['baixa', 'baixar', 'salvar', 'salva']))

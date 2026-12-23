@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url'
 
 /** Onde cada regra não vale, e por quê. caminho relativo à raiz do projeto, com barra normal. */
 const EXCECOES = [
-  { regra: 'cor', onde: /^src\/estilos\/temas\//, motivo: 'é onde as cores são definidas' },
+  { regra: 'cor', onde: /^src\/estilos\/(temas|fundos)\//, motivo: 'é onde as cores são definidas' },
   { regra: 'cor', onde: /^src\/icones\/desenhos\//, motivo: 'desenho próprio tem as suas cores' },
   { regra: 'cor', onde: /^src\/dados\/json\//, motivo: 'dado, não estilo' },
   { regra: 'cor', onde: /^src\/aplicacoes\/impressao\/folha\/folha\.css$/, motivo: 'a folha A4 é papel branco em qualquer tema' },

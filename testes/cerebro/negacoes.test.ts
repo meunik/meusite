@@ -8,7 +8,7 @@ const NEGACAO =
   /["'`(}][^"'`]*\b(não (consta|aparece|está na lista|é o que consta|tenho|registra|informam?|existem?|trazem|reconheci|achei)|Não (achei|encontrei|consta|aparece|é o que consta|tenho|existem?|reconheci)|Não\. Pelo)/
 
 /** Passam por `presenca`: negam um nome dito pelo visitante. */
-const PELA_PRESENCA = ['executores/acoes', 'executores/impressao', 'fala/experiencia', 'fala/habilidade', 'situacoes/falaDaPagina']
+const PELA_PRESENCA = ['executores/aparencia', 'executores/impressao', 'fala/experiencia', 'fala/habilidade', 'situacoes/falaDaPagina']
 
 /** Não negam um nome: falam de data, de um campo vazio ou do que a página faz. */
 const SEM_NOME: Record<string, string> = {

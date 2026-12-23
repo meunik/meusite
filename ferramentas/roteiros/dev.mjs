@@ -63,6 +63,7 @@ export default async (pagina) => {
   conferir('Configurações abre pelo VSCode', (await janela('configuracoes'))?.ativa)
   const opcao = async (nome) => { await r.clicarNoTexto('[data-app=configuracoes] [role=radio]', nome); await esperar(700) }
   await opcao('Light'); conferir('tema claro na hora', (await html('tema')) === 'light', await html('tema'))
+  await opcao('Liquid Glass'); conferir('fundo na hora, com a mesma cor', (await html('fundo')) === 'liquidGlass' && (await html('tema')) === 'light', await html('fundo'))
   await opcao('Montanhas'); conferir('papel na hora', (await html('papel')) === 'montanhas', await html('papel'))
   await capturar('05-claro-montanhas.png')
   const so = await html('so')
@@ -80,7 +81,7 @@ export default async (pagina) => {
   conferir('recarregar: volta bloqueada', (await html('bloqueio')) === 'bloqueada', await html('bloqueio'))
   await simularGithub(pagina)
   await r.destravar(' ')
-  conferir('recarregar: tema, papel e sistema', iguais([await html('tema'), await html('papel'), await html('so')], ['light', 'montanhas', outra.toLowerCase()]), [await html('tema'), await html('papel'), await html('so')])
+  conferir('recarregar: tema, fundo, papel e sistema', iguais([await html('tema'), await html('fundo'), await html('papel'), await html('so')], ['light', 'liquidGlass', 'montanhas', outra.toLowerCase()]), [await html('tema'), await html('papel'), await html('so')])
   conferir('recarregar: ordem da barra', iguais(await ordem(BARRA), barraNova), await ordem(BARRA))
   conferir('recarregar: ordem dos ícones', iguais(await ordem(AREA), area), await ordem(AREA))
   await clicar(daBarra('vscode')); await assentar(); await esperar(600)

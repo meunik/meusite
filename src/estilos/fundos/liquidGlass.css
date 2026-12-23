@@ -1,0 +1,70 @@
+/* Liquid Glass: janelas, barras e menus de vidro, com o papel de parede aparecendo por trás.
+   Não traz cor própria: a tinta do vidro é `--papel-1` (nos claros, `--papel-2`), a cor de fundo do tema em uso, e o destaque continua o dele.
+   Aqui só entram variáveis que dependem de outras, nunca delas mesmas (o CSS anularia a volta).
+
+   Em `--vidro`, o primeiro `brightness` devolve parte da luz que o segundo tira; juntos, eles põem um teto no que está
+   atrás, e o texto se lê até sobre uma página branca. Ganho maior no primeiro estoura um canal antes do outro e muda a cor.
+   O `saturate` vem por último: aviva a cor de trás sem mexer na luz. No tema claro é o espelho: `invert` nas pontas troca o teto por um piso.
+   `testes/estilos/contraste.test.ts` confere cada tema com o pior fundo possível. */
+[data-fundo="liquidGlass"] {
+  /* Fundos */
+  --janela-bg: color-mix(in srgb, var(--papel-1) 46%, transparent);
+  --janela-barra-bg: rgb(255 255 255 / .07);
+  --janela-barra-bg-inativa: rgb(255 255 255 / .02);
+  --bg-menu: color-mix(in srgb, var(--papel-1) 52%, transparent);
+  --bg-barra: color-mix(in srgb, var(--papel-1) 42%, transparent);
+  --bg-principal: color-mix(in srgb, var(--papel-1) 14%, transparent);
+  --bg-secundario: rgb(255 255 255 / .04);
+  --bg-terciario: rgb(255 255 255 / .06);
+  --bg-navbar: rgb(255 255 255 / .04);
+  --bg-cartao: rgb(255 255 255 / .05);
+  --bg-campo: rgb(255 255 255 / .09);
+  --bg-input: color-mix(in srgb, var(--papel-1) 34%, transparent);
+  --bg-header: color-mix(in srgb, var(--papel-1) 28%, transparent);
+  --bg-footer: color-mix(in srgb, var(--papel-1) 28%, transparent);
+  --aba-bg: color-mix(in srgb, var(--papel-1) 18%, transparent);
+  --aba-bg-ativa: rgb(255 255 255 / .05);
+  --term-bg: color-mix(in srgb, var(--papel-1) 20%, transparent);
+  --borda-secundaria: rgb(255 255 255 / .16);
+
+  /* Sobre vidro o fundo varia: o texto fraco e o destaque ficam um passo mais fortes */
+  --texto-secundario: color-mix(in srgb, var(--texto-titulo) 80%, var(--papel-1));
+  --aba-texto: var(--texto-secundario);
+  --term-suave: var(--texto-secundario);
+  --cod-comentario: var(--texto-secundario);
+  --texto-destaque: var(--destaque-claro);
+  --icone-ativo: var(--destaque-claro);
+
+  /* Material */
+  --vidro: blur(26px) brightness(2.6) brightness(.27) saturate(2.6);
+  --vidro-barra: blur(26px) saturate(1.5) brightness(1.15);
+  --brilho: inset 0 1px 1px rgb(255 255 255 / .42), inset 1px 0 1px rgb(255 255 255 / .12), inset 0 -1px 1px rgb(255 255 255 / .16), inset 0 0 18px rgb(255 255 255 / .08);
+  --raio-botao: 999px;
+}
+
+[data-fundo="liquidGlass"][data-tema-tipo="claro"] {
+  --janela-bg: color-mix(in srgb, var(--papel-2) 58%, transparent);
+  --janela-barra-bg: rgb(255 255 255 / .34);
+  --janela-barra-bg-inativa: rgb(255 255 255 / .14);
+  --bg-menu: color-mix(in srgb, var(--papel-2) 62%, transparent);
+  --bg-secundario: rgb(255 255 255 / .26);
+  --bg-terciario: rgb(255 255 255 / .2);
+  --bg-navbar: rgb(255 255 255 / .26);
+  --bg-cartao: rgb(255 255 255 / .36);
+  --bg-campo: rgb(255 255 255 / .46);
+  --bg-input: rgb(255 255 255 / .5);
+  --bg-header: rgb(255 255 255 / .3);
+  --bg-footer: rgb(255 255 255 / .3);
+  --bg-principal: rgb(255 255 255 / .24);
+  --aba-bg: rgb(255 255 255 / .1);
+  --aba-bg-ativa: rgb(255 255 255 / .4);
+  --term-bg: rgb(255 255 255 / .3);
+  --borda-secundaria: rgb(0 0 0 / .14);
+
+  --texto-destaque: var(--destaque-escuro);
+  --icone-ativo: var(--destaque-escuro);
+
+  --vidro: blur(26px) invert(1) brightness(3) brightness(.13) invert(1) saturate(3.4);
+  --vidro-barra: blur(26px) saturate(1.6);
+  --brilho: inset 0 1px 1px rgb(255 255 255 / .95), inset 1px 0 1px rgb(255 255 255 / .6), inset 0 -1px 1px rgb(255 255 255 / .5), inset 0 0 18px rgb(255 255 255 / .35), 0 0 2px rgb(0 0 0 / .14);
+}

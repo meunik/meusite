@@ -1,5 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
+import { fundos } from '@/sistema/fundos'
+import { temas } from '@/sistema/temas'
+import type { IdFundo, IdTema, TipoDeTema } from '@/tipos/sistema'
 
 /** Leitura dos `.css` de `src/estilos/` e contas de contraste (WCAG 2.1). */
 export interface Cor { r: number; g: number; b: number; a: number }
@@ -10,10 +13,24 @@ export function lerEstilo(nome: string): string {
   return readFileSync(caminho, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
 }
 
-export function lerTokens(tema: string): Tokens {
-  const declaracoes = lerEstilo(`temas/${tema}.css`).matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)
-  return new Map([...declaracoes].map(([, nome, valor]) => [nome, valor.trim()]))
+function declaracoes(css: string): [string, string][] {
+  return [...css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, nome, valor]) => [nome, valor.trim()])
 }
+
+/** As variáveis que um fundo põe por cima das do tema; o bloco `[data-tema-tipo="claro"]` só vale nos claros. */
+export function lerFundo(fundo: IdFundo, tipo: TipoDeTema): Tokens {
+  const blocos = [...lerEstilo(`fundos/${fundo}.css`).matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+  return new Map(blocos.filter(([, seletor]) => tipo === 'claro' || !seletor.includes('claro')).flatMap(([, , corpo]) => declaracoes(corpo)))
+}
+
+/** O tema com o fundo aplicado, como a página vê. */
+export function lerTokens(tema: IdTema, fundo: IdFundo = 'solido'): Tokens {
+  const tipo = temas.find(({ id }) => id === tema)?.tipo ?? 'escuro'
+  return new Map([...declaracoes(lerEstilo(`temas/${tema}.css`)), ...lerFundo(fundo, tipo)])
+}
+
+/** Todo tema com todo fundo. */
+export const combinacoes = temas.flatMap((tema) => fundos.map((fundo) => ({ tema: tema.id, tipo: tema.tipo, fundo: fundo.id, nome: `${tema.nome} + ${fundo.nome}` })))
 
 function valorDe(tokens: Tokens, nome: string): string {
   const valor = tokens.get(nome)
@@ -58,13 +75,17 @@ export function sobrepor(cima: Cor, baixo: Cor): Cor {
 
 const VIDROS = ['--janela-bg', '--bg-menu']
 
-/** O que pode estar atrás do vidro: na barra, só o papel; na janela e no menu, do preto ao branco, já escurecidos. */
+/** O tom que sai do `--vidro` quando atrás dele há um cinza: faz as contas do filtro na ordem, com o corte em 0 e 1. */
+function passarPeloVidro(tokens: Tokens, tom: number): number {
+  const passos = [...valorDe(tokens, '--vidro').matchAll(/(brightness|invert)\(([\d.]+)\)/g)]
+  return 255 * passos.reduce((luz, [, nome, valor]) => (nome === 'invert' ? 1 - luz : Math.min(1, luz * Number(valor))), tom / 255)
+}
+
+/** O que pode estar atrás do vidro: na barra, só o papel; na janela e no menu, do preto ao branco, já filtrados. */
 function atrasDoVidro(tokens: Tokens, naBarra: boolean): Cor[] {
   const [papel1, papel2, cor] = ['--papel-1', '--papel-2', '--papel-cor'].map((nome) => lerCor(`var(${nome})`, tokens))
   if (naBarra) return [papel1, papel2, sobrepor({ ...cor, a: 0.5 }, papel2)]
-  const brilhos = [...valorDe(tokens, '--vidro').matchAll(/brightness\(([\d.]+)\)/g)].map(([, valor]) => Number(valor))
-  const branco = brilhos.reduce((tom, brilho) => Math.min(255, tom * brilho), 255)
-  return [0, branco].map((tom) => ({ r: tom, g: tom, b: tom, a: 1 }))
+  return [0, 255].map((tom) => passarPeloVidro(tokens, tom)).map((tom) => ({ r: tom, g: tom, b: tom, a: 1 }))
 }
 
 /**

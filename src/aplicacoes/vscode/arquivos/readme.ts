@@ -13,7 +13,7 @@ const DESCRICOES = new Map([
   ['setup', 'as peças do PC e os periféricos.'],
   ['fotos', 'a galeria de fotos.'],
   ['aplicacoes', `${DADOS.aplicacoes.map((a) => a.nome).join(', ')}.`],
-  ['configuracoes', 'tema, papel de parede e sistema.']
+  ['configuracoes', 'tema, fundo das janelas, papel de parede e sistema.']
 ])
 
 /** `README.md`: só cita aplicação que está registrada. */

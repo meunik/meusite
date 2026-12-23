@@ -6,7 +6,7 @@ import { usePele } from '@/composables/usePele'
 import { usePreferenciasStore } from '@/stores/preferencias'
 import type { ArgsApp } from '@/tipos/sistema'
 import MiniaturaDaTela from './componentes/MiniaturaDaTela.vue'
-import { ehAba, opcoesDePapel, opcoesDeSistema, opcoesDeTema, peleDaOpcao } from './opcoes'
+import { ehAba, opcoesDeFundo, opcoesDePapel, opcoesDeSistema, opcoesDeTema, peleDaOpcao } from './opcoes'
 
 const { args } = defineProps<{ args: ArgsApp }>()
 
@@ -14,6 +14,9 @@ const preferencias = usePreferenciasStore()
 const pele = usePele()
 const raiz = useTemplateRef<HTMLElement>('raiz')
 const aba = computed(() => (ehAba(args.aba) ? args.aba : null))
+
+/** A tela como está agora: cada prévia muda só o que a seção dela escolhe. */
+const tela = computed(() => ({ tema: preferencias.tema, fundo: preferencias.fundo, papel: preferencias.papel, pele: pele.value }))
 
 /** Rola só a janela (`scrollIntoView` rolaria também o que está em volta) e foca a opção em uso. */
 function irParaAba() {
@@ -32,7 +35,7 @@ watch(() => args, irParaAba, { flush: 'post' })
     <div class="mx-auto flex max-w-180 flex-col gap-6">
       <SecaoDeOpcoes
         data-aba="tema"
-        titulo="Tema"
+        titulo="Cores do tema"
         icone="lucide:palette"
         :colunas="3"
         :opcoes="opcoesDeTema"
@@ -40,7 +43,20 @@ watch(() => args, irParaAba, { flush: 'post' })
         :foco-inicial="aba === null || aba === 'tema'"
         @escolher="preferencias.definirTema"
       >
-        <template #previa="{ id }"><MiniaturaDaTela :tema="id" :papel="preferencias.papel" :pele="pele" /></template>
+        <template #previa="{ id }"><MiniaturaDaTela v-bind="tela" :tema="id" /></template>
+      </SecaoDeOpcoes>
+
+      <SecaoDeOpcoes
+        data-aba="fundo"
+        titulo="Fundo das janelas"
+        icone="lucide:layers"
+        :colunas="3"
+        :opcoes="opcoesDeFundo"
+        :atual="preferencias.fundo"
+        :foco-inicial="aba === 'fundo'"
+        @escolher="preferencias.definirFundo"
+      >
+        <template #previa="{ id }"><MiniaturaDaTela v-bind="tela" :fundo="id" /></template>
       </SecaoDeOpcoes>
 
       <SecaoDeOpcoes
@@ -66,9 +82,7 @@ watch(() => args, irParaAba, { flush: 'post' })
         :foco-inicial="aba === 'sistema'"
         @escolher="preferencias.definirPele"
       >
-        <template #previa="{ id }">
-          <MiniaturaDaTela :tema="preferencias.tema" :papel="preferencias.papel" :pele="peleDaOpcao(id)" />
-        </template>
+        <template #previa="{ id }"><MiniaturaDaTela v-bind="tela" :pele="peleDaOpcao(id)" /></template>
       </SecaoDeOpcoes>
 
       <p class="text-mini text-texto-secundario">As escolhas ficam guardadas neste navegador.</p>

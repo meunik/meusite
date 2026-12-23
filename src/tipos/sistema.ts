@@ -1,8 +1,9 @@
+import type { IdFundo } from '@/sistema/fundos'
 import type { IdTema } from '@/sistema/temas'
 import type { IdPapel } from '@/sistema/papeis'
 
-/** Os ids saem das listas de `sistema/`: tema ou papel novo não mexe neste arquivo. */
-export type { IdTema, IdPapel }
+/** Os ids saem das listas de `sistema/`: tema, fundo ou papel novo não mexe neste arquivo. */
+export type { IdTema, IdFundo, IdPapel }
 
 export type Pele = 'windows' | 'macos' | 'linux'
 export type PreferenciaDePele = 'auto' | Pele
@@ -55,6 +56,7 @@ export interface ParametrosDaPagina {
   args: Record<string, ArgsApp>
   comandos: string[]
   tema?: IdTema
+  fundo?: IdFundo
   papel?: IdPapel
   so?: Pele
   maximizar: boolean

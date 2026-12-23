@@ -2,7 +2,7 @@
 // Uso: captura.mjs "github=falha" <saida.png> --animado --passos=ferramentas/roteiros/guardado-com-lixo.mjs
 import { criarRoteiro } from './comum.mjs'
 
-const CHAVES = ['tema', 'papel', 'pele', 'ordem.barra', 'ordem.icones', 'vscode.abas', 'vscode.largura', 'vscode.alturaEditores', 'vscode.recentes', 'github']
+const CHAVES = ['tema', 'fundo', 'papel', 'pele', 'ordem.barra', 'ordem.icones', 'vscode.abas', 'vscode.largura', 'vscode.alturaEditores', 'vscode.recentes', 'github']
 const LIXOS = ['{quebrado', 'null', '"__proto__"', '-1e999', '[null,{"id":{}},["x"],"constructor"]', '{"em":"ontem","itens":[{"nome":"<img src=x onerror=alert(1)>"}],"abas":7}']
 
 export default async (pagina) => {
@@ -10,8 +10,8 @@ export default async (pagina) => {
   const { conferir, avaliar } = r
   const usar = async (caso) => {
     await r.destravar('Enter')
-    const { tema, papel } = await avaliar(() => ({ ...document.documentElement.dataset }))
-    conferir(`${caso}: tema e papel padrão`, tema === 'seilaColor' && papel === 'aurora', [tema, papel])
+    const { tema, fundo, papel } = await avaliar(() => ({ ...document.documentElement.dataset }))
+    conferir(`${caso}: tema, fundo e papel padrão`, tema === 'seilaColor' && fundo === 'solido' && papel === 'aurora', [tema, fundo, papel])
     conferir(`${caso}: conversa e abre o VSCode`, /Abri VSCode/.test((await r.mandar('abre o vscode')).fala))
     await r.assentar()
     conferir(`${caso}: VSCode inteiro`, /Olá, sou Marcos/.test(await avaliar(() => document.querySelector('[data-app=vscode]').innerText)))

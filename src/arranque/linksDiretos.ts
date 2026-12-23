@@ -1,3 +1,4 @@
+import { ehFundo } from '@/sistema/fundos'
 import { ehPapel } from '@/sistema/papeis'
 import { ehPele } from '@/sistema/peles'
 import { ehTema } from '@/sistema/temas'
@@ -18,6 +19,7 @@ export function lerParametros(texto: string): ParametrosDaPagina {
     args: agrupados(busca),
     comandos: frases(busca).slice(0, MAXIMO_DE_COMANDOS).map((frase) => frase.slice(0, MAXIMO_POR_COMANDO)),
     tema: umDe(busca, 'tema', ehTema),
+    fundo: umDe(busca, 'fundo', ehFundo),
     papel: umDe(busca, 'papel', ehPapel),
     so: umDe(busca, 'so', ehPele),
     maximizar: ligado(busca, 'max'),

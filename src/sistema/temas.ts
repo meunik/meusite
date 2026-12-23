@@ -1,10 +1,9 @@
 import type { TipoDeTema } from '@/tipos/sistema'
 
-/** Tema novo: uma linha aqui, um arquivo em `estilos/temas/` e um `@import` em `principal.css`. */
+/** Um tema é só cor; o comportamento dos fundos fica em `fundos.ts`. Tema novo: uma linha aqui, um arquivo em `estilos/temas/` e um `@import` em `principal.css`. */
 export const temas = [
   { id: 'seilaColor', nome: 'SeilaColor', tipo: 'escuro' },
   { id: 'light', nome: 'Light', tipo: 'claro' },
-  { id: 'liquidGlass', nome: 'Liquid Glass', tipo: 'escuro' },
   { id: 'dark', nome: 'Dark', tipo: 'escuro' },
   { id: 'dracula', nome: 'Dracula', tipo: 'escuro' },
   { id: 'monokai', nome: 'Monokai', tipo: 'escuro' },

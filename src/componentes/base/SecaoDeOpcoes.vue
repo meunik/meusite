@@ -4,7 +4,7 @@ import GrupoDeOpcoes from './GrupoDeOpcoes.vue'
 import Secao from './Secao.vue'
 import type { Opcao } from '@/tipos/opcoes'
 
-/** Uma escolha com prévia: tema, papel de parede, sistema ou modelo de impressão. */
+/** Uma escolha com prévia: tema, fundo, papel de parede, sistema ou modelo de impressão. */
 defineProps<{
   titulo: string
   icone: string

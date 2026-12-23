@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { temas } from '@/sistema/temas'
-import { contraste, empilhar, lerCor, lerTokens, piorContraste, sobrepor } from '../estilos/cores'
+import { combinacoes, contraste, empilhar, lerCor, lerTokens, piorContraste, sobrepor } from '../estilos/cores'
 
 /** Pares que só existem nas barras e no menu: [o que é, cor, fundos de baixo para cima, mínimo]. */
 const PARES: [string, string, string[], number][] = [
@@ -17,8 +16,8 @@ const PARES: [string, string, string[], number][] = [
   ['ícone da aplicação ativa na barra', '--icone-ativo', ['--bg-barra', '--bg-ativo'], 3]
 ]
 
-describe.each(temas.map(({ id }) => id))('contraste das barras e do menu no tema %s', (tema) => {
-  const tokens = lerTokens(tema)
+describe.each(combinacoes)('contraste das barras e do menu: $nome', ({ tema, fundo }) => {
+  const tokens = lerTokens(tema, fundo)
 
   it.each(PARES)('%s', (_nome, texto, fundos, minimo) => {
     expect(piorContraste(lerCor(`var(${texto})`, tokens), empilhar(tokens, fundos))).toBeGreaterThanOrEqual(minimo)

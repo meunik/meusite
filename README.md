@@ -52,7 +52,7 @@ src/
   componentes/       base, bloqueio, conteudo, gestos, janelas, perfil, sistema
   composables/       arrastar, reordenar, redimensionar, pele, relógio
   dados/json/        os fatos sobre o Marcos
-  estilos/           tokens.css, base.css, papeis.css, temas/, peles/
+  estilos/           tokens.css, base.css, papeis.css, temas/, fundos/, peles/
   icones/desenhos/   ícones próprios (app:<nome>)
   servicos/          API do GitHub
   sistema/           listas de temas, papéis, peles e aplicações; ações
@@ -71,7 +71,7 @@ Com o `dev` no ar, `http://localhost:5180/?vitrine=1` mostra os componentes.
 
 ## Padrões
 
-- **Tailwind só por `.css`**: não existe `tailwind.config`. As cores são variáveis em `estilos/temas/`, viram classes em `estilos/tokens.css` e nenhum componente escreve cor direta.
+- **Tailwind só por `.css`**: não existe `tailwind.config`. As cores são variáveis em `estilos/temas/` (e `estilos/fundos/`, para o vidro), viram classes em `estilos/tokens.css` e nenhum componente escreve cor direta.
 - **Sem bordas**: o que separa é a cor do fundo. Exceções: `aplicacoes/vscode/`, o interior do `aplicacoes/marcos-code/` (copiam visual conhecido) e a folha impressa. Cantos arredondados vêm dos tokens.
 - **Componente pequeno**: até cerca de 120 linhas. Antes de criar, procure em `componentes/base/`, `conteudo/` e `perfil/`; se faltar pouco, acrescente uma propriedade.
 - **Pele não é componente**: o que é número ou cor fica em `estilos/peles/`, o que é estrutura em `sistema/peles.ts`. Nada de `BarraWindows.vue`.
@@ -83,11 +83,21 @@ Com o `dev` no ar, `http://localhost:5180/?vitrine=1` mostra os componentes.
 
 ### Um tema
 
-1. Copie `src/estilos/temas/light.css` para `src/estilos/temas/oceano.css`, troque o seletor para `[data-tema="oceano"]` e mude as cores. Mantenha todas as variáveis e acerte o `color-scheme` (`light` ou `dark`). O material também é do tema: `--vidro` e `--vidro-barra` (o desfoque), `--brilho` (a luz nas quinas) e `--raio-botao`; veja `liquidGlass.css`.
+1. Copie `src/estilos/temas/light.css` para `src/estilos/temas/oceano.css`, troque o seletor para `[data-tema="oceano"]` e mude as cores. Mantenha todas as variáveis e acerte o `color-scheme` (`light` ou `dark`).
 2. Em `src/estilos/principal.css`, junto dos outros temas: `@import "./temas/oceano.css";`
 3. Em `src/sistema/temas.ts`: `{ id: 'oceano', nome: 'Oceano', tipo: 'claro' }`.
 
 Ele aparece em Configurações e em `?tema=oceano`. O `npm run test` confere o contraste.
+
+### Um fundo
+
+O tema dá as cores; o fundo diz como as superfícies se comportam (cor cheia ou vidro), e qualquer fundo funciona com qualquer tema.
+
+1. Crie `src/estilos/fundos/fosco.css` com o seletor `[data-fundo="fosco"]`. Defina o material: `--vidro` e `--vidro-barra` (o desfoque), `--brilho` (a luz nas quinas) e `--raio-botao`. Se precisar trocar fundos, tire a cor das variáveis do tema; veja `liquidGlass.css`.
+2. Em `src/estilos/principal.css`, junto dos outros fundos: `@import "./fundos/fosco.css";`
+3. Em `src/sistema/fundos.ts`: `{ id: 'fosco', nome: 'Fosco', resumo: 'Vidro jateado', vidro: true }`.
+
+Ele aparece em Configurações e em `?fundo=fosco`. O `npm run test` mede o contraste de cada tema com cada fundo.
 
 ### Uma aplicação
 
@@ -163,7 +173,7 @@ A memória vale enquanto a janela está aberta; `/limpar` a apaga.
 | `abrir=curriculo,vscode` | Abre aplicações, por id ou apelido |
 | `<app>.<chave>=valor` | `curriculo.secao=formacao`, `impressao.layout=moderno`, `impressao.ocultar=projetos`, `setup.destaque=gpu`, `configuracoes.aba=papel`, `vscode.arquivo=Setup.json` |
 | `cmd=quem é o marcos?` | Envia ao chat depois de destravar. Até 10 por link, 600 caracteres cada |
-| `tema=light` `papel=aurora` `so=macos` | Valem só naquela visita |
+| `tema=light` `fundo=liquidGlass` `papel=aurora` `so=macos` | Valem só naquela visita |
 | `max=1` | Maximiza a última janela aberta |
 | `semchat=1` | Não abre o Marcos Code (ignorado se houver `cmd`) |
 | `bloqueio=0` `rapido=1` | Pula o bloqueio; sem animação |
@@ -203,7 +213,7 @@ npm run captura -- "github=falha" .ai/tmp/fim.png 1440 900 --animado --passos=fe
 | `menu-da-barra` | Botão direito na barra: janela, fixar e desafixar (passe `--so`) |
 | `impressao` | Modelo e seções trocados por clique, chat e link; também em `390 844` |
 | `recrutador` | Bloqueio, perguntas, currículo e PDF |
-| `dev` | Reordenar, VSCode, tema, papel e sistema, recarregar |
+| `dev` | Reordenar, VSCode, tema, fundo, papel e sistema, recarregar |
 | `conversa` | 37 conversas digitadas (`PARTE=1` a `4`, variável de ambiente) |
 | `teclado` | Tudo sem mouse (passe `--so=windows`, `macos` ou `linux`) |
 | `celular` | Só toque, em `390 844` |

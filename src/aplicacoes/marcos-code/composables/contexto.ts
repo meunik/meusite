@@ -1,3 +1,4 @@
+import { fundos } from '@/sistema/fundos'
 import { aplicacoes } from '@/sistema/registro'
 import { temas } from '@/sistema/temas'
 import { useConversaStore } from '@/stores/conversa'
@@ -22,10 +23,13 @@ async function carregarRepositorios(): Promise<ListaDeRepositorios> {
 /** O retrato do sistema e da conversa que acompanha cada mensagem até o cérebro. */
 export function montarContexto(): ContextoDoChat {
   const conversa = useConversaStore()
+  const preferencias = usePreferenciasStore()
   return {
     janelas: useJanelasStore().retratos,
-    tema: usePreferenciasStore().tema,
+    tema: preferencias.tema,
     temas: [...temas],
+    fundo: preferencias.fundo,
+    fundos: [...fundos],
     apps: aplicacoes.map(({ id }) => id),
     repositorios: repositorios(),
     carregarRepositorios,

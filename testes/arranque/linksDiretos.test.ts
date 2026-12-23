@@ -4,17 +4,17 @@ import { avisosDosLimites, lerParametros } from '@/arranque/linksDiretos'
 describe('lerParametros', () => {
   it('sem nada, tudo no padrão', () => {
     expect(lerParametros('')).toEqual({
-      abrir: [], args: {}, comandos: [], tema: undefined, papel: undefined, so: undefined,
+      abrir: [], args: {}, comandos: [], tema: undefined, fundo: undefined, papel: undefined, so: undefined,
       maximizar: false, semChat: false, rapido: false, semBloqueio: false, githubFalha: false
     })
   })
 
   it('lê todos os parâmetros da fase 1', () => {
-    const lido = lerParametros('?abrir=vscode, Setup,,&vscode.arquivo=Profissional/Curriculo.md&cmd=/contato&cmd=%20&cmd=e o monitor?&tema=light&papel=ondas&max=1&semchat=1&rapido=1&github=falha')
+    const lido = lerParametros('?abrir=vscode, Setup,,&vscode.arquivo=Profissional/Curriculo.md&cmd=/contato&cmd=%20&cmd=e o monitor?&tema=light&fundo=liquidGlass&papel=ondas&max=1&semchat=1&rapido=1&github=falha')
     expect(lido.abrir).toEqual(['vscode', 'setup'])
     expect({ ...lido.args.vscode }).toEqual({ arquivo: 'Profissional/Curriculo.md' })
     expect(lido.comandos).toEqual(['/contato', 'e o monitor?'])
-    expect(lido).toMatchObject({ tema: 'light', papel: 'ondas', maximizar: true, semChat: true, rapido: true, githubFalha: true })
+    expect(lido).toMatchObject({ tema: 'light', fundo: 'liquidGlass', papel: 'ondas', maximizar: true, semChat: true, rapido: true, githubFalha: true })
   })
 
   it.each(['windows', 'macos', 'linux'])('so=%s', (so) => expect(lerParametros(`so=${so}`).so).toBe(so))
@@ -27,8 +27,8 @@ describe('lerParametros', () => {
 
   it('valor desconhecido é ignorado', () => {
     for (const valor of ['xyz', '__proto__', 'constructor', 'toString', '']) {
-      expect(lerParametros(`so=${valor}&tema=${valor}&papel=${valor}&max=${valor}`)).toMatchObject({
-        so: undefined, tema: undefined, papel: undefined, maximizar: false
+      expect(lerParametros(`so=${valor}&tema=${valor}&fundo=${valor}&papel=${valor}&max=${valor}`)).toMatchObject({
+        so: undefined, tema: undefined, fundo: undefined, papel: undefined, maximizar: false
       })
     }
   })

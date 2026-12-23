@@ -21,3 +21,8 @@ for (const [familia, casos] of Object.entries(FAMILIAS))
     }
     assert.equal(falhas.length, 0, `${falhas.length} de ${casos.length}\n${falhas.join('\n')}`)
   })
+
+it('google sozinho é a empresa, mesmo com Google Play nas habilidades', async () => {
+  assert.match(await falaDe('ele trabalhou na b2fly? -> e na google?'), /Google não aparece como nome de empresa/)
+  assert.match(await falaDe('ele sabe google play?'), /^Sim, Google Play consta/)
+})

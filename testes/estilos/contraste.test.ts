@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { temas } from '@/sistema/temas'
-import { empilhar, lerCor, lerEstilo, lerTokens, piorContraste } from './cores'
+import { fundos } from '@/sistema/fundos'
+import { combinacoes, empilhar, lerCor, lerEstilo, lerFundo, lerTokens, piorContraste } from './cores'
 
 /**
  * Pares da ARQUITETURA 3.3. Fundo com mais de um nome é pilha: o último é o de cima.
@@ -42,8 +43,8 @@ function reprovados(tokens: ReturnType<typeof lerTokens>, pares: Par[], minimo: 
   })))
 }
 
-describe.each(temas)('tema $nome', ({ id, tipo }) => {
-  const tokens = lerTokens(id)
+describe.each(combinacoes)('$nome', ({ tema, tipo, fundo }) => {
+  const tokens = lerTokens(tema, fundo)
 
   it('texto tem 4,5:1 em todos os pares usados', () => {
     expect(reprovados(tokens, TEXTO, 4.5)).toEqual([])
@@ -57,6 +58,10 @@ describe.each(temas)('tema $nome', ({ id, tipo }) => {
     const rosa = tipo === 'escuro' ? '--destaque-claro' : '--texto-destaque'
     expect(reprovados(tokens, [[[rosa], [['--bg-cartao'], ['--bg-secundario']]]], 4.5)).toEqual([])
   })
+})
+
+describe.each(temas)('tema $nome', ({ id }) => {
+  const tokens = lerTokens(id)
 
   it('define as mesmas variáveis do tema padrão', () => {
     expect([...tokens.keys()].sort()).toEqual([...lerTokens('seilaColor').keys()].sort())
@@ -64,5 +69,27 @@ describe.each(temas)('tema $nome', ({ id, tipo }) => {
 
   it('está importado em principal.css', () => {
     expect(lerEstilo('principal.css')).toContain(`./temas/${id}.css`)
+  })
+})
+
+describe.each(fundos)('fundo $nome', ({ id }) => {
+  const material = [...lerFundo('solido', 'escuro').keys()]
+
+  it.each(['escuro', 'claro'] as const)('no tema %s, define o material e só troca o que os temas já definem', (tipo) => {
+    const tokens = lerFundo(id, tipo)
+    expect(material.filter((nome) => !tokens.has(nome))).toEqual([])
+    const doTema = lerTokens('seilaColor')
+    expect([...tokens.keys()].filter((nome) => !doTema.has(nome))).toEqual([])
+  })
+
+  it('não mexe no destaque nem no papel de parede, e nenhuma variável depende dela mesma', () => {
+    const tokens = [...lerFundo(id, 'escuro'), ...lerFundo(id, 'claro')]
+    expect(tokens.filter(([nome]) => /^--(destaque|papel|botao)/.test(nome))).toEqual([])
+    expect(tokens.filter(([nome, valor]) => valor.includes(`var(${nome})`))).toEqual([])
+  })
+
+  it('está importado em principal.css, depois dos temas', () => {
+    const css = lerEstilo('principal.css')
+    expect(css.indexOf(`./fundos/${id}.css`)).toBeGreaterThan(css.lastIndexOf('./temas/'))
   })
 })

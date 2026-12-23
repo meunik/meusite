@@ -1,4 +1,5 @@
 import { useAmbiente } from '@/composables/useAmbiente'
+import { fundos } from '@/sistema/fundos'
 import { papeis } from '@/sistema/papeis'
 import { acharApp } from '@/sistema/registro'
 import { temas } from '@/sistema/temas'
@@ -53,10 +54,12 @@ function agirNaJanela(acao: AcaoDeJanela): ResultadoDeAcao {
 
 function mudarAparencia({ tipo, id }: AcaoDeAparencia): ResultadoDeAcao {
   const preferencias = usePreferenciasStore()
-  const [lista, nome, mudou] = tipo === 'tema'
-    ? [temas, 'Tema', preferencias.definirTema(id)] as const
-    : [papeis, 'Papel de parede', preferencias.definirPapel(id)] as const
-  if (!mudou) return errado(`O ${nome.toLowerCase()} "${id}" não existe`)
+  const { lista, nome, definir } = {
+    tema: { lista: temas, nome: 'Tema', definir: preferencias.definirTema },
+    fundo: { lista: fundos, nome: 'Fundo', definir: preferencias.definirFundo },
+    papel: { lista: papeis, nome: 'Papel de parede', definir: preferencias.definirPapel }
+  }[tipo]
+  if (!definir(id)) return errado(`O ${nome.toLowerCase()} "${id}" não existe`)
   return certo(`${nome}: ${lista.find((item) => item.id === id)?.nome ?? id}`)
 }
 
@@ -69,6 +72,7 @@ export function executarAcao(acao: Acao): ResultadoDeAcao {
     case 'maximizar':
     case 'restaurar': return agirNaJanela(acao)
     case 'tema':
+    case 'fundo':
     case 'papel': return mudarAparencia(acao)
     default: return errado(`Ação desconhecida: ${acao?.tipo}`)
   }

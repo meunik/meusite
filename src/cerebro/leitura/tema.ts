@@ -1,4 +1,6 @@
-import type { Clausula, ContextoCompleto, Parametros, TemaDoChat } from '../tipos'
+import type { ChamadaInterna, Clausula, ContextoCompleto, Parametros, TemaDoChat } from '../tipos'
+import { chamada } from './chamadas'
+import { lerFundo } from './fundo'
 import { NOMES_PROJETOS } from '../conhecimento/formacao'
 import { semVazias, tem, tirar } from '../texto/clausulas'
 import { contem, normalizar } from '../texto/normalizar'
@@ -48,7 +50,18 @@ export function lerTema(c: Clausula, contexto: ContextoCompleto): Parametros {
     : {}
 }
 
+/** Cor, fundo ou os dois: "coloca o dracula com liquid glass". */
+export function lerAparencia(c: Clausula, contexto: ContextoCompleto): ChamadaInterna[] {
+  const fundo = lerFundo(c, contexto)
+  const tema = lerTema(c, contexto)
+  if (!fundo) return [chamada('trocar_tema', tema)]
+  const cor = tema.tema ?? ''
+  const existe = ['claro', 'escuro'].includes(cor) || temaDoContexto(contexto, cor)
+  return [...(existe ? [chamada('trocar_tema', tema)] : []), chamada('trocar_fundo', { fundo })]
+}
+
 export function ehTema(c: Clausula, contexto: ContextoCompleto): boolean {
+  if (lerFundo(c, contexto)) return true
   const mudar = tem(c, PEDIDO.mudar)
   const claridade = tem(c, ['claro', 'escuro', 'dark', 'light', 'noturno', 'diurno', 'escura', 'clara'])
   if (tem(c, ['modo']) && claridade) return true

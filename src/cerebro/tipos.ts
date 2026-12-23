@@ -54,6 +54,7 @@ export type Parametros = ParametrosDeConversa &
     secoes_pedidas?: string[]
     personalizado?: boolean
     tema?: string
+    fundo?: string
     operacao?: Operacao
     alvo?: string
     assunto?: string
@@ -105,6 +106,12 @@ export interface TemaDoChat {
   nome: string
   tipo: string
 }
+export interface FundoDoChat {
+  id: string
+  nome: string
+  /** Deixa ver o que está atrás. */
+  vidro: boolean
+}
 export type JanelaLida = Omit<RetratoDeJanela, 'id'>
 
 /** O contexto do chat já conferido, sem campo faltando. */
@@ -113,6 +120,8 @@ export interface ContextoCompleto {
   janelas: JanelaLida[]
   tema: string
   temas: TemaDoChat[]
+  fundo: string
+  fundos: FundoDoChat[]
   apps: string[]
   repositorios: ListaDeRepositorios
   /** O texto original. Sem ele, nada é confirmado nem negado. */

@@ -27,6 +27,9 @@ export const HABILIDADES: Habilidade[] = CV.habilidades.flatMap((cat) =>
 
 const junto = (nome: string) => nome.replace(/ /g, '')
 
+/** "Tailwind" basta para dizer Tailwind CSS, mas "google" sozinho é a empresa, e não o Google Play. */
+const DE_EMPRESA = ['google']
+
 export const TECNOLOGIAS = (() => {
   let lista = OUTRAS_TECNOLOGIAS.concat(Object.keys(ABREVIACOES))
   HABILIDADES.forEach((h) => {
@@ -34,7 +37,7 @@ export const TECNOLOGIAS = (() => {
     normalizar(h.nome)
       .split(' ')
       .forEach((p, i) => {
-        if (i === 0 && p.length > 4) lista.push(p)
+        if (i === 0 && p.length > 4 && !DE_EMPRESA.includes(p)) lista.push(p)
       })
   })
   CV.experiencia.forEach((e) => {

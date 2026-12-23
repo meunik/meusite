@@ -12,7 +12,7 @@ export type Bloco =
 export type Acao =
   | { tipo: 'abrir'; app: string; args?: ArgsApp; rotulo: string }
   | { tipo: 'fechar' | 'minimizar' | 'maximizar' | 'restaurar'; alvo: string; exceto?: string; rotulo: string }
-  | { tipo: 'tema' | 'papel'; id: string; rotulo: string }
+  | { tipo: 'tema' | 'fundo' | 'papel'; id: string; rotulo: string }
   | { tipo: 'limpar'; rotulo: string }
 
 export interface Resposta {
@@ -28,6 +28,8 @@ export interface ContextoDoChat {
   janelas?: RetratoDeJanela[]
   tema?: string
   temas?: { id: string; nome: string; tipo: string }[]
+  fundo?: string
+  fundos?: { id: string; nome: string; vidro: boolean }[]
   apps?: string[]
   repositorios?: ListaDeRepositorios
   /** Espera a lista por até 6 s. */

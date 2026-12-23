@@ -62,9 +62,11 @@ describe('tabela de ações (fase 1, 6.5)', () => {
     agir({ tipo: 'minimizar', alvo: 'setup' })
     expect(agir({ tipo: 'restaurar', alvo: 'setup' })).toEqual(certo('Janela restaurada'))
   })
-  it('tema e papel de parede', () => {
+  it('tema, fundo e papel de parede', () => {
     expect(agir({ tipo: 'tema', id: 'light' })).toEqual(certo('Tema: Light'))
     expect(agir({ tipo: 'tema', id: 'x' })).toEqual(errado('O tema "x" não existe'))
+    expect(agir({ tipo: 'fundo', id: 'liquidGlass' })).toEqual(certo('Fundo: Liquid Glass'))
+    expect(agir({ tipo: 'fundo', id: 'x' })).toEqual(errado('O fundo "x" não existe'))
     expect(agir({ tipo: 'papel', id: 'ondas' })).toEqual(certo('Papel de parede: Ondas'))
     expect(agir({ tipo: 'papel', id: 'x' })).toEqual(errado('O papel de parede "x" não existe'))
   })

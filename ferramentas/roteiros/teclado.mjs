@@ -66,6 +66,8 @@ export default async (pagina) => {
   await teclar('ArrowRight'); await esperar(300)
   conferir('seta troca o tema', (await avaliar(() => document.documentElement.dataset.tema)) === 'light')
   await teclar('Tab'); await teclar('ArrowRight'); await esperar(300)
+  conferir('Tab e seta trocam o fundo, e a cor fica', await avaliar(() => { const { tema, fundo } = document.documentElement.dataset; return fundo === 'liquidGlass' && tema === 'light' }))
+  await teclar('Tab'); await teclar('ArrowRight'); await esperar(300)
   conferir('Tab e seta trocam o papel', (await avaliar(() => document.documentElement.dataset.papel)) === 'montanhas', await avaliar(() => document.documentElement.dataset.papel))
   const so = () => avaliar(() => document.documentElement.dataset.so)
   const soAntes = await so()
