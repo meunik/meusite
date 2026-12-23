@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-ocupado="1">
+<meta charset="utf-8">
+<title>Página de teste da captura</title>
+<style>
+  body { margin: 0; font: 16px sans-serif }
+  .caixa { position: absolute; width: 80px; height: 60px; touch-action: none; background: #ff189a }
+  #mouse { top: 80px }
+  #dedo { top: 200px }
+</style>
+<input id="campo" aria-label="Campo"><button id="botao">Botão</button>
+<div id="mouse" class="caixa">mouse</div>
+<div id="dedo" class="caixa">dedo</div>
+<script>
+  // Sinais do contrato: pronta depois de 150 ms e ocupada até 300 ms.
+  setTimeout(() => { document.documentElement.dataset.pronto = '1' }, 150)
+  setTimeout(() => { document.documentElement.dataset.ocupado = '0' }, 300)
+  window.registro = []
+  for (const caixa of document.querySelectorAll('.caixa')) {
+    let pego = null
+    caixa.addEventListener('pointerdown', (e) => {
+      pego = { x: e.clientX - caixa.offsetLeft, y: e.clientY - caixa.offsetTop }
+      caixa.setPointerCapture(e.pointerId)
+    })
+    caixa.addEventListener('pointermove', (e) => {
+      if (!pego) return
+      caixa.style.left = `${e.clientX - pego.x}px`
+      caixa.style.top = `${e.clientY - pego.y}px`
+    })
+    caixa.addEventListener('pointerup', (e) => {
+      pego = null
+      registro.push(`${caixa.id} solto por ${e.pointerType} em ${caixa.offsetLeft},${caixa.offsetTop}`)
+    })
+  }
+  for (const tipo of ['click', 'dblclick', 'contextmenu']) document.getElementById('botao').addEventListener(tipo, () => registro.push(tipo))
+  if (location.search.includes('erro=1')) console.error('erro de propósito')
+  if (location.search.includes('trava=1')) setTimeout(() => { for (;;); }, 350)
+</script>
+</html>

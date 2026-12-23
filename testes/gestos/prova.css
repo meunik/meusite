@@ -1,0 +1,3 @@
+/* A página de prova usa os estilos da aplicação, mais as classes que só ela escreve. */
+@import "../../src/estilos/principal.css";
+@source "./*.vue";

@@ -1,0 +1,15 @@
+/* Dock solta e translúcida, cantos largos e sombra grande e difusa. */
+html[data-so="macos"] {
+  --altura-barra-superior: 28px;
+  --espessura-barra: 60px;
+  --altura-titulo: 38px;
+  --raio-janela: 12px;
+  --raio-barra: 18px;
+  --margem-barra: 8px;
+  --fundo-barra: color-mix(in srgb, var(--bg-barra) 72%, transparent);
+  --sombra-janela: 0 12px 36px var(--veu);
+  --sombra-janela-ativa: 0 24px 68px 6px var(--veu);
+}
+@media (width < 768px) {
+  html[data-so="macos"] { --espessura-barra: 56px; --altura-titulo: 44px; --raio-barra: 0px; --margem-barra: 0px; }
+}

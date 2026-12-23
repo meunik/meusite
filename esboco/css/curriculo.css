@@ -1,0 +1,75 @@
+/* curriculo.css: app "curriculo" (T-005) */
+
+.app-curriculo .cv-raiz { display: flex; flex: 1; flex-direction: column; min-height: 0; container-type: inline-size; }
+
+.app-curriculo .cv-topo {
+  display: flex; flex: none; align-items: center; justify-content: space-between; gap: var(--esp-3);
+  padding: var(--esp-2) var(--esp-5);
+  border-bottom: 1px solid var(--borda-secundaria);
+  background: var(--bg-secundario);
+}
+.app-curriculo .cv-topo__data { color: var(--texto-secundario); font-size: var(--txt-1); }
+
+.app-curriculo .cv-rolagem { flex: 1; min-height: 0; background: var(--bg-principal); }
+.app-curriculo .cv-rolagem:focus-visible { outline-offset: -2px; }
+.app-curriculo .cv-pagina { max-width: 1080px; margin-inline: auto; padding: var(--esp-6) var(--esp-5) 48px; }
+
+/* ---------- Cabeçalho ---------- */
+.app-curriculo .cv-cabecalho { display: flex; align-items: center; gap: var(--esp-5); }
+.app-curriculo .cv-cabecalho__texto { min-width: 0; }
+.app-curriculo .cv-foto {
+  display: grid; flex: none; place-items: center; width: 104px; height: 104px; overflow: hidden;
+  border: 2px solid var(--destaque); border-radius: 50%;
+  background: var(--bg-secundario);
+}
+.app-curriculo .cv-foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.app-curriculo .cv-foto__iniciais { color: var(--texto-titulo); font-size: var(--txt-6); font-weight: 600; }
+.app-curriculo .cv-nome { color: var(--texto-titulo); font-size: var(--txt-6); font-weight: 700; line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+.app-curriculo .cv-cargo { margin-top: 2px; color: var(--texto-destaque); font-size: var(--txt-4); font-weight: 600; }
+.app-curriculo .cv-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--esp-3); padding: 0; list-style: none; font-size: var(--txt-2); }
+.app-curriculo .cv-links__item { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; }
+
+/* ---------- Colunas e seções ---------- */
+.app-curriculo .cv-colunas { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; margin-top: var(--esp-6); }
+.app-curriculo .cv-principal, .app-curriculo .cv-lateral { display: flex; flex-direction: column; gap: var(--esp-6); min-width: 0; }
+.app-curriculo .cv-secao__titulo {
+  margin-bottom: var(--esp-3); padding-bottom: 6px;
+  border-bottom: 1px solid var(--borda-secundaria);
+  font-size: var(--txt-4);
+}
+.app-curriculo .cv-resumo { max-width: 72ch; font-size: 15px; line-height: 1.65; }
+.app-curriculo strong { color: var(--texto-titulo); font-weight: 600; }
+.app-curriculo .cv-item__titulo { font-size: var(--txt-3); }
+.app-curriculo .cv-item__local { color: var(--texto-principal); font-size: var(--txt-2); }
+.app-curriculo .cv-periodo { color: var(--texto-secundario); font-size: var(--txt-1); font-variant-numeric: tabular-nums; }
+.app-curriculo .cv-texto { max-width: 72ch; margin-top: 6px; }
+
+.app-curriculo .cv-experiencias { display: flex; flex-direction: column; gap: var(--esp-5); padding: 0; list-style: none; }
+.app-curriculo .cv-experiencia { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: var(--esp-4); }
+.app-curriculo .cv-experiencia .cv-periodo { padding-top: 2px; }
+.app-curriculo .cv-realizacoes { display: flex; flex-direction: column; gap: var(--esp-1); max-width: 72ch; margin-top: var(--esp-2); padding-left: 18px; list-style-type: disc; }
+.app-curriculo .cv-realizacoes li::marker { color: var(--destaque); }
+
+.app-curriculo .cv-tecs { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; padding: 0; list-style: none; font-size: var(--txt-1); }
+.app-curriculo .cv-tec { display: inline-flex; align-items: center; gap: 6px; }
+.app-curriculo .cv-tec--contorno img { filter: drop-shadow(0 0 .5px var(--texto-principal)) drop-shadow(0 0 .5px var(--texto-principal)); }
+.app-curriculo .cv-tecs--habilidades { margin-top: 6px; font-size: var(--txt-2); }
+.app-curriculo .cv-categoria + .cv-categoria { margin-top: var(--esp-4); }
+.app-curriculo .cv-categoria__nome { color: var(--texto-secundario); font-size: var(--txt-1); }
+
+.app-curriculo .cv-lista { display: flex; flex-direction: column; gap: var(--esp-4); padding: 0; list-style: none; }
+.app-curriculo .cv-idiomas { display: flex; flex-direction: column; gap: 6px; padding: 0; list-style: none; }
+.app-curriculo .cv-idiomas__nivel { color: var(--texto-secundario); }
+
+/* ---------- Janela estreita e celular: uma coluna ---------- */
+@container (max-width: 759px) {
+  .app-curriculo .cv-colunas { grid-template-columns: minmax(0, 1fr); gap: var(--esp-6); }
+}
+@container (max-width: 559px) {
+  .app-curriculo .cv-topo { padding-inline: var(--esp-4); }
+  .app-curriculo .cv-topo .u-botao { min-height: 40px; }
+  .app-curriculo .cv-pagina { padding: var(--esp-5) var(--esp-4) var(--esp-6); }
+  .app-curriculo .cv-cabecalho { flex-direction: column; align-items: flex-start; gap: var(--esp-4); }
+  .app-curriculo .cv-foto { width: 84px; height: 84px; }
+  .app-curriculo .cv-experiencia { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

@@ -1,0 +1,46 @@
+import { ref, watch } from 'vue'
+import { defineStore } from 'pinia'
+import { useAmbiente } from '@/composables/useAmbiente'
+import { registrarErro } from '@/sistema/diagnostico'
+import type { EstadoDoBloqueio } from '@/tipos/sistema'
+
+/** Relógio de segurança: a passagem termina mesmo se o `transitionend` não vier (aba escondida, por exemplo). */
+const FOLGA = 180
+
+export const useBloqueioStore = defineStore('bloqueio', () => {
+  const estado = ref<EstadoDoBloqueio>('bloqueada')
+  const { duracao } = useAmbiente()
+  let espera: (() => void)[] = []
+
+  /** Começa a passagem. Fora de `bloqueada` não faz nada: tecla repetida não a reinicia. */
+  function destravar(): void {
+    if (estado.value !== 'bloqueada') return
+    estado.value = 'destravando'
+    const passagem = duracao('--duracao-bloqueio')
+    if (passagem) setTimeout(concluir, passagem + FOLGA)
+    else concluir()
+  }
+
+  /** Fim da passagem; direto de `bloqueada`, é o `?bloqueio=0`. */
+  function concluir(): void {
+    if (estado.value === 'livre') return
+    estado.value = 'livre'
+    const prontos = espera
+    espera = []
+    for (const fn of prontos) {
+      try { fn() } catch (erro) { registrarErro(erro, 'aoDestravar') }
+    }
+  }
+
+  /** Chama `fn` quando a passagem acabar; se já está livre, chama na hora. */
+  function aoDestravar(fn: () => void): void {
+    if (estado.value === 'livre') fn()
+    else espera.push(fn)
+  }
+
+  watch(estado, (valor) => {
+    if (typeof document !== 'undefined') document.documentElement.dataset.bloqueio = valor
+  }, { immediate: true, flush: 'sync' })
+
+  return { estado, destravar, concluir, aoDestravar }
+})

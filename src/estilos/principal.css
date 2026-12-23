@@ -1,0 +1,10 @@
+/* O source("..") limita a varredura a src/: sem ele o Tailwind lê também o esboço. */
+@import "tailwindcss" source("..");
+@import "./tokens.css";
+@import "./temas/seilaColor.css";
+@import "./temas/light.css";
+@import "./peles/windows.css";
+@import "./peles/macos.css";
+@import "./peles/linux.css";
+@import "./base.css";
+@import "./papeis.css";

@@ -1,0 +1,15 @@
+/* Barra superior e lançador formam um "L" escuro; janelas bem redondas, de cabeçalho alto. */
+html[data-so="linux"] {
+  --altura-barra-superior: 32px;
+  --espessura-barra: 64px;
+  --altura-titulo: 44px;
+  --raio-janela: 14px;
+  --raio-barra: 0px;
+  --margem-barra: 0px;
+  --fundo-barra: var(--bg-barra);
+  --sombra-janela: 0 3px 12px var(--veu);
+  --sombra-janela-ativa: 0 6px 24px 2px var(--veu);
+}
+@media (width < 768px) {
+  html[data-so="linux"] { --espessura-barra: 56px; }
+}

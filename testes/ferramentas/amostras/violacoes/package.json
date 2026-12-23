@@ -1,0 +1,8 @@
+{
+  "name": "amostra-violacoes",
+  "private": true,
+  "dependencies": {
+    "vue": "*",
+    "vue-router": "*"
+  }
+}

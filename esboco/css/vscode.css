@@ -1,0 +1,204 @@
+/* vscode.css: app "vscode" (T-004). A classe is-estreito (gaveta) é ligada pelo app conforme a largura da janela. */
+.app-vscode .vs-raiz { display: flex; flex: 1; flex-direction: column; min-height: 0; font-size: var(--txt-2); }
+.app-vscode .vs-corpo { position: relative; display: flex; flex: 1; min-height: 0; }
+
+.app-vscode .vs-painel[hidden],
+.app-vscode .vs-fundo[hidden],
+.app-vscode .vs-arvore[hidden],
+.app-vscode .vs-aplicacoes[hidden],
+.app-vscode .vs-abas[hidden],
+.app-vscode .vs-ferramentas[hidden],
+.app-vscode .vs-documento[hidden],
+.app-vscode .vs-vazio[hidden] { display: none; }
+
+.app-vscode .vs-icone { display: inline-flex; flex: none; width: 16px; height: 16px; }
+.app-vscode .vs-icone svg { width: 100%; height: 100%; }
+.app-vscode .vs-icone--markdown { color: var(--info); }
+.app-vscode .vs-icone--json { color: var(--aviso); }
+.app-vscode .vs-icone--repositorio { color: var(--sucesso); }
+.app-vscode .vs-icone--aviso { color: var(--aviso); }
+
+/* ---------- Barra de atividades ---------- */
+.app-vscode .vs-atividades {
+  display: flex; flex: none; flex-direction: column;
+  width: 48px;
+  border-right: 1px solid var(--borda-secundaria);
+  background: var(--bg-secundario);
+}
+.app-vscode .vs-atividade {
+  display: flex; align-items: center; justify-content: center;
+  width: 47px; height: 48px;
+  border-left: 2px solid transparent;
+  color: var(--icone-normal);
+}
+.app-vscode .vs-atividade .vs-icone { width: 24px; height: 24px; }
+.app-vscode .vs-atividade:hover { color: var(--icone-hover); }
+.app-vscode .vs-atividade.is-ativa { border-left-color: var(--destaque); color: var(--texto-titulo); }
+.app-vscode .vs-atividade:focus-visible { outline-offset: -3px; }
+
+/* ---------- Painel lateral ---------- */
+.app-vscode .vs-painel {
+  display: flex; flex: none; flex-direction: column;
+  width: 248px;
+  border-right: 1px solid var(--borda-secundaria);
+  background: var(--bg-secundario);
+}
+.app-vscode .vs-painel__titulo {
+  flex: none; padding: 0 var(--esp-4);
+  color: var(--texto-principal);
+  font-size: var(--txt-2); line-height: 40px;
+}
+.app-vscode .vs-painel__corpo { flex: 1; min-height: 0; padding-bottom: var(--esp-3); }
+
+.app-vscode .vs-item {
+  display: flex; align-items: center; gap: 6px;
+  width: 100%; min-height: 26px;
+  padding: 2px var(--esp-2) 2px calc(var(--esp-3) + var(--vs-nivel) * 14px);
+  color: var(--texto-principal); text-align: left; text-decoration: none;
+}
+.app-vscode .vs-item--arquivo { padding-left: calc(var(--esp-3) + 20px + var(--vs-nivel) * 14px); }
+.app-vscode .vs-item--nota, .app-vscode .vs-item--link, .app-vscode .vs-item--comando {
+  padding-left: calc(var(--esp-3) + 20px + var(--vs-nivel) * 14px);
+}
+.app-vscode .vs-item__nome { overflow: hidden; min-width: 0; text-overflow: ellipsis; white-space: nowrap; }
+.app-vscode .vs-item--nota { align-items: flex-start; cursor: default; }
+.app-vscode .vs-item--nota .vs-icone { margin-top: 2px; }
+.app-vscode .vs-item--nota .vs-item__nome { white-space: normal; }
+.app-vscode .vs-item--link .vs-item__nome { text-decoration: underline; text-underline-offset: 3px; }
+.app-vscode .vs-item:not(.vs-item--nota):hover { background: var(--linha-ativa); color: var(--texto-titulo); }
+.app-vscode .vs-item.is-atual { background: var(--bg-ativo); color: var(--texto-titulo); }
+.app-vscode .vs-item:focus-visible { outline-offset: -2px; }
+.app-vscode .vs-item .vs-icone--seta { width: 14px; height: 14px; transition: transform var(--dur-1) var(--curva); }
+.app-vscode .vs-item[aria-expanded="true"] .vs-icone--seta { transform: rotate(90deg); }
+
+.app-vscode .vs-aplicacao {
+  display: flex; align-items: center; gap: var(--esp-3);
+  width: 100%; padding: var(--esp-2) var(--esp-4);
+  color: var(--texto-principal); text-align: left; text-decoration: none;
+}
+.app-vscode .vs-aplicacao:hover { background: var(--linha-ativa); }
+.app-vscode .vs-aplicacao:focus-visible { outline-offset: -2px; }
+.app-vscode .vs-aplicacao > img { flex: none; width: 32px; height: 32px; object-fit: contain; }
+.app-vscode .vs-aplicacao > .vs-icone { width: 32px; height: 32px; }
+.app-vscode .vs-aplicacao__textos { display: flex; flex-direction: column; min-width: 0; }
+.app-vscode .vs-aplicacao__nome { color: var(--texto-titulo); font-weight: 600; }
+.app-vscode .vs-aplicacao__endereco { overflow: hidden; color: var(--texto-secundario); font-size: var(--txt-1); text-overflow: ellipsis; }
+
+/* ---------- Abas ---------- */
+.app-vscode .vs-principal { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+.app-vscode .vs-abas {
+  display: flex; flex: none;
+  overflow-x: auto; scrollbar-width: none;
+  border-bottom: 1px solid var(--borda-secundaria);
+  background: var(--aba-bg);
+}
+.app-vscode .vs-aba {
+  display: flex; flex: none; align-items: center;
+  max-width: 260px;
+  border-top: 2px solid transparent; border-right: 1px solid var(--borda-secundaria);
+  color: var(--aba-texto);
+}
+.app-vscode .vs-aba.is-ativa { border-top-color: var(--destaque); background: var(--aba-bg-ativa); color: var(--aba-texto-ativo); }
+.app-vscode .vs-aba__nome { display: flex; align-items: center; gap: 6px; min-width: 0; height: 36px; padding-left: var(--esp-3); }
+.app-vscode .vs-aba__nome > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-vscode .vs-aba__nome:focus-visible, .app-vscode .vs-aba__fechar:focus-visible { outline-offset: -2px; }
+.app-vscode .vs-aba__fechar {
+  display: flex; flex: none; align-items: center; justify-content: center;
+  width: 24px; height: 24px; margin: 0 var(--esp-1);
+  border-radius: var(--raio-1);
+}
+.app-vscode .vs-aba__fechar .vs-icone { width: 14px; height: 14px; }
+.app-vscode .vs-aba__fechar:hover { background: var(--destaque-hover); color: var(--texto-titulo); }
+
+.app-vscode .vs-ferramentas {
+  display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--esp-1) var(--esp-3);
+  min-height: 36px; padding: var(--esp-1) var(--esp-4);
+}
+.app-vscode .vs-caminho { min-width: 0; color: var(--texto-secundario); font-size: var(--txt-1); overflow-wrap: anywhere; }
+.app-vscode .vs-acoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.app-vscode .vs-acao { min-height: 28px; padding: 0 10px; font-size: var(--txt-1); }
+
+/* ---------- Editor ---------- */
+.app-vscode .vs-editor { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.app-vscode .vs-documento { flex: 1; min-height: 0; }
+.app-vscode .vs-documento:focus-visible { outline-offset: -2px; }
+
+.app-vscode .vs-md {
+  max-width: 820px; margin: 0 auto; padding: var(--esp-3) var(--esp-5) 56px;
+  font-size: 15px; line-height: 1.65; overflow-wrap: anywhere;
+}
+.app-vscode .vs-md p, .app-vscode .vs-md ul, .app-vscode .vs-md pre { margin: 0 0 var(--esp-3); }
+.app-vscode .vs-md ul { padding-left: 22px; }
+.app-vscode .vs-md li { margin-bottom: var(--esp-1); }
+.app-vscode .vs-md li::marker { color: var(--destaque); }
+.app-vscode .vs-md strong { color: var(--texto-titulo); font-weight: 600; }
+.app-vscode .vs-md h3 { margin: 0 0 var(--esp-2); font-size: var(--txt-6); }
+.app-vscode .vs-md h4 { margin: var(--esp-6) 0 var(--esp-3); padding-bottom: 6px; border-bottom: 1px solid var(--borda-secundaria); font-size: var(--txt-5); }
+.app-vscode .vs-md h5 { margin: var(--esp-5) 0 var(--esp-1); font-size: var(--txt-4); }
+.app-vscode .vs-md h6 { margin: var(--esp-4) 0 var(--esp-1); font-size: var(--txt-3); }
+.app-vscode .vs-md code { padding: 1px 5px; border-radius: var(--raio-1); background: var(--bg-terciario); font-size: .88em; }
+.app-vscode .vs-frase { position: relative; padding: 0; line-height: inherit; text-align: left; vertical-align: top; } /* top: o marcador fica na 1ª linha */
+.app-vscode .vs-frase code { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.app-vscode .vs-frase code { color: var(--texto-destaque); text-decoration: underline; text-underline-offset: 3px; }
+.app-vscode .vs-frase:hover code { background: var(--destaque-hover); color: var(--texto-titulo); }
+.app-vscode .is-estreito .vs-frase { margin-bottom: var(--esp-3); }
+.app-vscode .is-estreito .vs-frase::after { content: ''; position: absolute; inset: -8px 0; } /* área de toque de 40 px */
+.app-vscode .vs-md pre {
+  overflow-x: auto; padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--borda-secundaria); border-radius: var(--raio-2);
+  background: var(--term-bg); color: var(--term-texto); line-height: 1.5; overflow-wrap: normal;
+}
+.app-vscode .vs-md pre code { padding: 0; background: none; font-size: var(--txt-2); }
+.app-vscode .vs-md__nota { font-size: var(--txt-2); }
+.app-vscode .vs-suave { color: var(--texto-secundario); }
+
+.app-vscode .vs-repo { margin-bottom: var(--esp-5); padding-bottom: var(--esp-4); border-bottom: 1px solid var(--borda-secundaria); }
+.app-vscode .vs-repo__fatos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-2); }
+.app-vscode .vs-repo__fatos .u-link { margin-left: var(--esp-2); }
+
+.app-vscode .vs-codigo {
+  padding: var(--esp-2) var(--esp-4) var(--esp-5) 0;
+  counter-reset: vs-linha;
+  font-family: var(--fonte-mono); font-size: var(--txt-2); line-height: 1.6;
+}
+.app-vscode .vs-linha { display: flex; counter-increment: vs-linha; }
+.app-vscode .vs-linha:hover { background: var(--linha-ativa); }
+.app-vscode .vs-linha::before {
+  content: counter(vs-linha);
+  flex: none; width: 52px; padding-right: 18px;
+  color: var(--texto-secundario); text-align: right;
+}
+.app-vscode .vs-linha__codigo {
+  min-width: 0; padding-left: calc(var(--vs-recuo) + 2ch); text-indent: calc(-1 * var(--vs-recuo) - 2ch);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.app-vscode .vs-cod-chave { color: var(--cod-chave); }
+.app-vscode .vs-cod-texto { color: var(--cod-texto); }
+.app-vscode .vs-cod-numero { color: var(--cod-numero); }
+.app-vscode .vs-cod-pontuacao { color: var(--cod-pontuacao); }
+
+/* ---------- Barra de estado ---------- */
+.app-vscode .vs-estado {
+  display: flex; flex: none; align-items: center; gap: var(--esp-4);
+  min-height: 24px; padding: 0 var(--esp-3);
+  background: var(--botao-primario-bg); color: var(--botao-primario-texto);
+  font-size: var(--txt-1); white-space: nowrap;
+}
+.app-vscode .vs-estado__arquivo { margin-left: auto; }
+
+/* ---------- Janela estreita e celular: painel em gaveta ---------- */
+.app-vscode .is-estreito .vs-painel {
+  position: absolute; z-index: 20; top: 0; bottom: 0; left: 48px;
+  width: min(290px, calc(100% - 48px));
+  box-shadow: var(--sombra-2);
+  animation: vs-gaveta var(--dur-2) var(--curva);
+}
+.app-vscode .is-estreito .vs-fundo { position: absolute; z-index: 10; inset: 0 0 0 48px; background: rgb(0 0 0 / .45); }
+.app-vscode .is-estreito .vs-item { min-height: 40px; font-size: var(--txt-3); }
+.app-vscode .is-estreito .vs-aba__nome { height: 44px; }
+.app-vscode .is-estreito .vs-aba__fechar { width: 40px; height: 40px; margin: 0; }
+.app-vscode .is-estreito .vs-acao { min-height: 40px; }
+.app-vscode .is-estreito .vs-md { padding: var(--esp-2) var(--esp-4) var(--esp-6); }
+.app-vscode .is-estreito .vs-linha::before { width: 38px; padding-right: 10px; }
+
+@keyframes vs-gaveta { from { transform: translateX(-16px); opacity: 0; } }

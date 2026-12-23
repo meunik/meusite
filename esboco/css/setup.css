@@ -1,0 +1,65 @@
+/* setup.css: app "setup" (T-006) */
+.app-setup .st-raiz { flex: 1; min-height: 0; container-type: inline-size; }
+.app-setup .st-raiz:focus-visible { outline-offset: -2px; }
+.app-setup .st-folha { display: grid; gap: var(--esp-5); max-width: 1080px; margin-inline: auto; padding: var(--esp-5); }
+.app-setup ul { margin: 0; padding: 0; list-style: none; }
+
+.app-setup .st-grupo { min-width: 0; }
+.app-setup .st-grupo__titulo { padding-bottom: var(--esp-3); font-size: var(--txt-4); }
+.app-setup .st-nome { color: var(--texto-titulo); font-weight: 600; overflow-wrap: anywhere; }
+.app-setup .st-detalhe { color: var(--texto-secundario); font-size: var(--txt-2); overflow-wrap: anywhere; }
+
+.app-setup .st-ficha { font-size: var(--txt-2); }
+.app-setup .st-ficha__par { display: flex; gap: var(--esp-2); }
+.app-setup .st-ficha dt { color: var(--texto-secundario); }
+.app-setup .st-ficha dd { color: var(--texto-principal); overflow-wrap: anywhere; }
+
+/* Peças principais */
+.app-setup .st-pecas { display: grid; gap: var(--esp-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.app-setup .st-peca {
+  position: relative; padding: var(--esp-4) var(--esp-4) var(--esp-4) 60px;
+  border: 1px solid var(--borda-secundaria); border-radius: var(--raio-2);
+  background: var(--bg-secundario);
+}
+.app-setup .st-peca > .u-icone { position: absolute; top: var(--esp-4); left: var(--esp-4); }
+.app-setup .st-peca .st-grupo__titulo { padding-bottom: 2px; color: var(--texto-secundario); font-size: var(--txt-2); font-weight: 400; }
+.app-setup .st-peca .st-nome { font-size: var(--txt-4); }
+
+/* Monitores: os desenhos se alinham pela base, como duas telas na mesma mesa. */
+.app-setup .st-monitores { display: grid; gap: var(--esp-3) var(--esp-5); grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.app-setup .st-monitor__desenho { max-width: 240px; padding-bottom: var(--esp-3); }
+.app-setup .st-tela {
+  display: block;
+  border: 3px solid var(--icone-normal); border-radius: var(--raio-1);
+  background: linear-gradient(140deg, var(--papel-2), var(--papel-1)); box-shadow: inset 0 -3px 0 var(--destaque);
+}
+.app-setup .st-monitor .st-nome { display: flex; align-items: center; gap: var(--esp-2); padding-bottom: var(--esp-1); }
+.app-setup .st-monitor .st-ficha { display: grid; gap: 0 var(--esp-4); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Armazenamento */
+.app-setup .st-disco {
+  display: grid; align-items: center; gap: 0 var(--esp-3);
+  grid-template-columns: 20px 5ch 4ch minmax(0, 1fr);
+  padding: 10px 0; border-top: 1px solid var(--borda-secundaria);
+}
+.app-setup .st-disco:last-child { border-bottom: 1px solid var(--borda-secundaria); }
+.app-setup .st-disco__capacidade { color: var(--texto-titulo); font-weight: 600; font-variant-numeric: tabular-nums; }
+.app-setup .st-disco__tipo { color: var(--texto-secundario); }
+.app-setup .st-disco__modelo { overflow-wrap: anywhere; }
+
+/* Periféricos e outros dispositivos */
+.app-setup .st-itens { display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+.app-setup .st-item { display: flex; gap: var(--esp-3); min-width: 0; }
+.app-setup .st-item__texto { min-width: 0; }
+
+/* args.destaque */
+.app-setup .is-destaque { border-radius: var(--raio-1); outline: 2px solid var(--destaque); outline-offset: 6px; }
+.app-setup .st-peca.is-destaque { border-radius: var(--raio-2); outline-offset: 0; }
+
+@container (max-width: 560px) {
+  .app-setup .st-folha { padding: var(--esp-4); }
+  .app-setup .st-pecas, .app-setup .st-monitores { grid-template-columns: minmax(0, 1fr); }
+  .app-setup .st-monitores { gap: var(--esp-5); }
+  .app-setup .st-disco { grid-template-columns: 20px 5ch minmax(0, 1fr); }
+  .app-setup .st-disco__modelo { grid-column: 2 / -1; font-size: var(--txt-2); }
+}

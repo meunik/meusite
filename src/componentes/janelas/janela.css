@@ -1,0 +1,60 @@
+/*
+ * Movimento da janela: transição guiada por atributo. Interrompida, parte de onde está.
+ * Tempos e escalas vêm dos tokens; com movimento reduzido sobra só a opacidade.
+ */
+.janela {
+  --tempo: var(--duracao-abrir);
+  --tempo-opacidade: var(--tempo);
+  --curva: var(--ease-suave);
+  --tempo-medidas: var(--duracao-maximizar);
+  transition:
+    transform var(--tempo) var(--curva),
+    opacity var(--tempo-opacidade) var(--curva),
+    visibility 0s,
+    left var(--tempo-medidas) var(--ease-saida),
+    top var(--tempo-medidas) var(--ease-saida),
+    width var(--tempo-medidas) var(--ease-saida),
+    height var(--tempo-medidas) var(--ease-saida),
+    border-radius var(--tempo-medidas) var(--ease-saida),
+    box-shadow var(--duracao-media) var(--ease-suave);
+}
+
+.janela[data-fase="abrindo"] {
+  opacity: 0;
+  transform: translateY(var(--subida)) scale(var(--escala-abrir));
+}
+
+/* A volta da barra: aparece logo e chega devagar. */
+.janela[data-ja-minimizou] {
+  --tempo: var(--duracao-minimizar);
+  --tempo-opacidade: calc(var(--tempo) / 2);
+  --curva: var(--ease-saida);
+}
+
+.janela[data-fase="fechando"] {
+  --tempo: var(--duracao-fechar);
+  --tempo-opacidade: var(--tempo);
+  --curva: var(--ease-saida);
+  opacity: 0;
+  transform: scale(var(--escala-abrir));
+  pointer-events: none;
+}
+
+/* Nunca display: none, para a rolagem e os iframes ficarem como estavam. Só some no terço final da ida. */
+.janela[data-minimizada] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(var(--ida-x), var(--ida-y)) scale(var(--escala-minimizar));
+  transition:
+    transform var(--tempo) var(--curva),
+    opacity calc(var(--tempo) / 3) var(--curva) calc(var(--tempo) * 2 / 3),
+    visibility 0s var(--tempo);
+}
+
+/* Segue o ponteiro sem atraso. Ao puxar uma maximizada, só o tamanho se acomoda. */
+.janela[data-movendo] { transition-property: transform, opacity, visibility; }
+.janela[data-movendo="arrastar"] { transition-property: transform, opacity, visibility, width, height; }
+
+/* Movimento reduzido: maximizar e restaurar trocam na hora. */
+.janela[data-sem-viagem] { --tempo-medidas: 0s; }

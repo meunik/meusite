@@ -1,0 +1,28 @@
+<script setup lang="ts">
+import IconeDoAplicativo from './IconeDoAplicativo.vue'
+import type { DefinicaoApp } from '@/tipos/aplicacoes'
+
+/** Ícone grande com o nome embaixo: na área de trabalho e nas grades do menu. */
+const { app, lugar = 'area' } = defineProps<{ app: DefinicaoApp; lugar?: 'area' | 'menu' | 'tela-cheia' }>()
+
+const PECAS = {
+  area: { classe: 'size-11 bg-secundario md:[@media(height<890px)]:size-10', icone: 25 },
+  menu: { classe: 'size-11 bg-campo', icone: 25 },
+  'tela-cheia': { classe: 'size-16 bg-campo', icone: 34 }
+}
+</script>
+
+<template>
+  <button
+    type="button"
+    class="group flex w-full flex-col items-center gap-1 rounded-medio px-1 py-1.5 transition-colors duration-(--duracao-rapida) hover:bg-hover"
+  >
+    <span
+      class="grid place-items-center rounded-grande text-icone-normal shadow-leve transition-transform duration-(--duracao-media) ease-suave group-hover:-translate-y-0.5 group-hover:text-icone-ativo group-active:translate-y-0"
+      :class="PECAS[lugar].classe"
+    >
+      <IconeDoAplicativo :app="app" :tamanho="PECAS[lugar].icone" />
+    </span>
+    <span class="line-clamp-2 w-full text-center text-mini/tight wrap-break-word"><slot>{{ app.titulo }}</slot></span>
+  </button>
+</template>

@@ -1,0 +1,51 @@
+import type { AplicacaoPublicada, Curriculo, Dados, Setup } from '@/tipos/dominio'
+import curriculo from './json/curriculo.json'
+import setup from './json/setup.json'
+import aplicacoes from './json/aplicacoes.json'
+
+/**
+ * A única fonte de fatos sobre o Marcos. Os JSON são cópia fiel da API: não se editam à mão,
+ * atualizam-se com `npm run dados:atualizar`.
+ */
+
+/** Congela até o fundo: ninguém muda um fato em tempo de execução. */
+function congelar<T>(valor: T): T {
+  if (valor && typeof valor === 'object') {
+    Object.values(valor).forEach(congelar)
+    Object.freeze(valor)
+  }
+  return valor
+}
+
+export const DADOS: Dados = congelar({
+  curriculo: curriculo satisfies Curriculo,
+  setup: setup satisfies Setup,
+  aplicacoes: aplicacoes satisfies AplicacaoPublicada[],
+
+  layoutsImpressao: [
+    { id: 'classico', nome: 'Clássico', descricao: 'Uma coluna, tipografia sóbria, compatível com ATS.' },
+    { id: 'compacto', nome: 'Compacto', descricao: 'Uma coluna com espaçamento reduzido: cabe mais em uma página.' },
+    { id: 'duas-colunas', nome: 'Duas colunas', descricao: 'Barra lateral com contato, habilidades, formação e idiomas.' },
+    { id: 'timeline', nome: 'Linha do tempo', descricao: 'Experiência em linha do tempo vertical com marcadores.' },
+    { id: 'moderno', nome: 'Moderno', descricao: 'Cabeçalho com faixa de cor e títulos de seção destacados.' },
+    { id: 'minimalista', nome: 'Minimalista', descricao: 'Serifado, bastante respiro e fios finos.' }
+  ],
+  layoutPadrao: 'classico',
+
+  secoesCurriculo: [
+    { id: 'resumo', nome: 'Resumo' },
+    { id: 'habilidades', nome: 'Habilidades' },
+    { id: 'experiencia', nome: 'Experiência' },
+    { id: 'formacao', nome: 'Formação' },
+    { id: 'projetos', nome: 'Projetos' },
+    { id: 'idiomas', nome: 'Idiomas' }
+  ],
+
+  github: { usuario: 'meunik', perfil: 'https://github.com/meunik' },
+  fotos: { titulo: 'Fotos', url: 'https://fotos.marcospaulo.dev/s/fotos' },
+
+  // Única informação que não vem dos JSON: está no pedido do Marcos (DEMANDA.md da fase 1).
+  notas: {
+    comoTrabalha: 'Hoje o Marcos programa principalmente com o Claude Code e usa o VSCode como apoio, para ver o código e fazer pequenos ajustes.'
+  }
+})

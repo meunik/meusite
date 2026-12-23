@@ -1,0 +1,4 @@
+:root {
+  --sombra-janela: 0 0 0 1px var(--foco), 0 8px 24px var(--veu); /* espera: borda */
+  --fundo: oklch(50% 0.1 200); /* espera: cor */
+}

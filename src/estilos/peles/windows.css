@@ -1,0 +1,15 @@
+/* Barra de ponta a ponta, cantos curtos e sombra contida. */
+html[data-so="windows"] {
+  --altura-barra-superior: 0px;
+  --espessura-barra: 48px;
+  --altura-titulo: 36px;
+  --raio-janela: 8px;
+  --raio-barra: 0px;
+  --margem-barra: 0px;
+  --fundo-barra: var(--bg-barra);
+  --sombra-janela: 0 6px 18px var(--veu);
+  --sombra-janela-ativa: 0 12px 32px var(--veu);
+}
+@media (width < 768px) {
+  html[data-so="windows"] { --espessura-barra: 56px; --altura-titulo: 44px; }
+}

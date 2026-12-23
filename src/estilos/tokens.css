@@ -1,0 +1,168 @@
+/* Tokens do Tailwind. A paleta de fábrica fica desligada: cor solta não gera classe. */
+
+@custom-variant claro (&:where([data-tema-tipo="claro"], [data-tema-tipo="claro"] *));
+/* A pessoa está navegando pelo teclado (ver `useModoDeEntrada`). */
+@custom-variant teclado (&:where([data-entrada="teclado"] *));
+@custom-variant so-windows (&:where([data-so="windows"], [data-so="windows"] *));
+@custom-variant so-macos (&:where([data-so="macos"], [data-so="macos"] *));
+@custom-variant so-linux (&:where([data-so="linux"], [data-so="linux"] *));
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+
+  --radius-pequeno: 4px;
+  --radius-medio: 8px;
+  --radius-grande: 12px;
+  --radius-pilula: 999px;
+
+  --text-mini: 12px;
+  --text-mini--line-height: 1.5;
+  --text-pequeno: 13px;
+  --text-pequeno--line-height: 1.5;
+  --text-corpo: 14px;
+  --text-corpo--line-height: 1.5;
+  --text-medio: 16px;
+  --text-medio--line-height: 1.5;
+  --text-grande: 20px;
+  --text-grande--line-height: 1.3;
+  --text-enorme: 28px;
+  --text-enorme--line-height: 1.3;
+  --text-vitrine: 44px;
+  --text-vitrine--line-height: 1.3;
+
+  --ease-suave: cubic-bezier(.2, .8, .2, 1);
+  --ease-entrada: cubic-bezier(.16, 1, .3, 1);
+  --ease-saida: cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Ponte: variável crua do tema ou da pele vira classe (bg-cartao, text-texto-titulo...). */
+@theme inline {
+  /* Fundos */
+  --color-principal: var(--bg-principal);
+  --color-secundario: var(--bg-secundario);
+  --color-terciario: var(--bg-terciario);
+  --color-navbar: var(--bg-navbar);
+  --color-hover: var(--bg-hover);
+  --color-ativo: var(--bg-ativo);
+  --color-botao: var(--bg-botao);
+  --color-botao-hover: var(--bg-botao-hover);
+  --color-input: var(--bg-input);
+  --color-header: var(--bg-header);
+  --color-footer: var(--bg-footer);
+  --color-cartao: var(--bg-cartao);
+  --color-campo: var(--bg-campo);
+  --color-barra: var(--bg-barra);
+  --color-menu: var(--bg-menu);
+  --color-imagem: var(--bg-imagem);
+  --color-veu: var(--veu);
+
+  /* Textos */
+  --color-texto-principal: var(--texto-principal);
+  --color-texto-secundario: var(--texto-secundario);
+  --color-texto-titulo: var(--texto-titulo);
+  --color-texto-destaque: var(--texto-destaque);
+  --color-texto-sobre-papel: var(--texto-sobre-papel);
+
+  /* Ícones */
+  --color-icone-normal: var(--icone-normal);
+  --color-icone-hover: var(--icone-hover);
+  --color-icone-ativo: var(--icone-ativo);
+
+  /* Abas */
+  --color-aba-bg: var(--aba-bg);
+  --color-aba-bg-ativa: var(--aba-bg-ativa);
+  --color-aba-borda-ativa: var(--aba-borda-ativa);
+  --color-aba-texto: var(--aba-texto);
+  --color-aba-texto-ativo: var(--aba-texto-ativo);
+
+  /* Destaque */
+  --color-destaque: var(--destaque);
+  --color-destaque-alpha: var(--destaque-alpha);
+  --color-destaque-hover: var(--destaque-hover);
+  --color-destaque-claro: var(--destaque-claro);
+  --color-destaque-escuro: var(--destaque-escuro);
+
+  /* Estados */
+  --color-erro: var(--erro);
+  --color-aviso: var(--aviso);
+  --color-info: var(--info);
+  --color-sucesso: var(--sucesso);
+  --color-selecao: var(--selecao);
+  --color-linha-ativa: var(--linha-ativa);
+  --color-foco: var(--foco);
+
+  /* Bordas: só VSCode, terminal e folha de impressão */
+  --color-borda-principal: var(--borda-principal);
+  --color-borda-secundaria: var(--borda-secundaria);
+  --color-borda-destaque: var(--borda-destaque);
+
+  /* Botão cheio */
+  --color-primario: var(--botao-primario-bg);
+  --color-primario-hover: var(--botao-primario-bg-hover);
+  --color-primario-texto: var(--botao-primario-texto);
+
+  /* Terminal do Marcos Code */
+  --color-terminal: var(--term-bg);
+  --color-terminal-texto: var(--term-texto);
+  --color-terminal-suave: var(--term-suave);
+
+  /* Código */
+  --color-cod-chave: var(--cod-chave);
+  --color-cod-texto: var(--cod-texto);
+  --color-cod-numero: var(--cod-numero);
+  --color-cod-pontuacao: var(--cod-pontuacao);
+  --color-cod-comentario: var(--cod-comentario);
+
+  /* Papel de parede */
+  --color-papel-1: var(--papel-1);
+  --color-papel-2: var(--papel-2);
+  --color-papel-traco: var(--papel-traco);
+
+  /* Janelas */
+  --color-janela: var(--janela-bg);
+  --color-janela-barra: var(--janela-barra-bg);
+  --color-janela-barra-inativa: var(--janela-barra-bg-inativa);
+  --color-controle-fechar: var(--controle-fechar);
+  --color-controle-minimizar: var(--controle-minimizar);
+  --color-controle-maximizar: var(--controle-maximizar);
+
+  /* Raios, sombras e fontes */
+  --radius-janela: var(--raio-janela);
+  --radius-barra: var(--raio-barra);
+  --shadow-leve: var(--sombra-1);
+  --shadow-flutuante: var(--sombra-2);
+  --shadow-janela: var(--sombra-janela);
+  --shadow-janela-ativa: var(--sombra-janela-ativa);
+  --font-ui: var(--fonte-ui);
+  --font-codigo: var(--fonte-mono);
+}
+
+:root {
+  --fonte-ui: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --fonte-mono: "Cascadia Code", "Cascadia Mono", Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+
+  /* Camadas */
+  --z-papel: 0;
+  --z-icones: 1;
+  --z-janelas: 10;
+  --z-barra: 5000;
+  --z-menu: 5100;
+  --z-avisos: 6000;
+  --z-bloqueio: 9000;
+
+  /* Movimento (base.css reduz ou zera conforme data-movimento) */
+  --duracao-rapida: 140ms;
+  --duracao-media: 240ms;
+  --duracao-abrir: 360ms;
+  --duracao-fechar: 300ms;
+  --duracao-minimizar: 420ms;
+  --duracao-maximizar: 380ms;
+  --duracao-bloqueio: 720ms;
+  --escala-abrir: .94;
+  --escala-minimizar: .15;
+}

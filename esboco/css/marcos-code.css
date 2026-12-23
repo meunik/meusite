@@ -1,0 +1,127 @@
+/* marcos-code.css: o chat de terminal (T-003). Tudo debaixo de .app-marcos-code, só com tokens. */
+
+.app-marcos-code .mc-raiz {
+  position: relative;
+  display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0;
+  container-type: inline-size;
+  background: var(--term-bg); color: var(--term-texto);
+  font: 400 var(--txt-3)/1.6 var(--fonte-mono);
+}
+.app-marcos-code [hidden] { display: none; }
+
+/* ---------- Conversa ---------- */
+.app-marcos-code .mc-conversa {
+  flex: 1; min-height: 0; overflow-x: hidden;
+  padding: var(--esp-4) var(--esp-4) var(--esp-5);
+  overflow-wrap: anywhere;
+}
+.app-marcos-code .mc-conversa:focus-visible { outline-offset: -2px; }
+
+.app-marcos-code .mc-abertura {
+  padding: 20px var(--esp-5);
+  border: 1px solid var(--borda-destaque); border-radius: var(--raio-2);
+}
+.app-marcos-code .mc-letreiro { margin-bottom: 20px; }
+.app-marcos-code .mc-letreiro svg { display: block; width: 100%; max-width: 408px; height: auto; }
+.app-marcos-code .mc-letreiro__marca { fill: var(--destaque); }
+.app-marcos-code .mc-letreiro__nome { fill: var(--texto-titulo); }
+.app-marcos-code .mc-letreiro__cursor { fill: var(--destaque); animation: mc-piscar 1.1s steps(1) 6; }
+.app-marcos-code .mc-abertura .mc-sugestoes { padding-left: 0; }
+
+.app-marcos-code .mc-turno { margin-top: 20px; }
+.app-marcos-code .mc-marca { flex: none; width: 2ch; color: var(--texto-destaque); }
+
+.app-marcos-code .mc-visitante {
+  display: flex; padding: 6px 10px; margin-inline: -10px;
+  border-radius: var(--raio-1); background: var(--linha-ativa);
+}
+.app-marcos-code .mc-visitante__texto { min-width: 0; color: var(--texto-titulo); white-space: pre-wrap; }
+
+.app-marcos-code .mc-acao { margin-top: 10px; }
+.app-marcos-code .mc-acao__rotulo, .app-marcos-code .mc-acao__detalhe { display: flex; }
+.app-marcos-code .mc-acao__rotulo { color: var(--texto-titulo); font-weight: 600; }
+.app-marcos-code .mc-acao__rotulo .mc-marca { color: var(--sucesso); }
+.app-marcos-code .mc-acao__detalhe { padding-left: 2ch; color: var(--term-suave); }
+.app-marcos-code .mc-acao__detalhe .mc-marca { width: 3ch; color: inherit; }
+.app-marcos-code .mc-acao--falha .mc-acao__rotulo .mc-marca, .app-marcos-code .mc-acao--falha .mc-acao__detalhe { color: var(--erro); }
+
+.app-marcos-code .mc-pensando { display: flex; align-items: center; margin-top: 10px; color: var(--term-suave); }
+.app-marcos-code .mc-pensando__cursor { width: 1ch; height: 1.1em; margin-right: 1ch; background: var(--destaque); animation: mc-piscar .7s steps(1) infinite; }
+@keyframes mc-piscar { 50% { opacity: 0; } }
+
+/* ---------- Fala ---------- */
+.app-marcos-code .mc-resposta { display: flex; margin-top: 10px; }
+.app-marcos-code .mc-fala { flex: 1; min-width: 0; max-width: 84ch; }
+.app-marcos-code .mc-fala > * + * { margin-top: 10px; }
+.app-marcos-code .mc-titulo { font-size: inherit; line-height: inherit; font-weight: 700; }
+.app-marcos-code .mc-fala > * + .mc-titulo { margin-top: 18px; }
+.app-marcos-code .mc-abertura .mc-titulo { font-size: var(--txt-4); }
+.app-marcos-code .mc-fala strong { color: var(--texto-titulo); font-weight: 700; }
+.app-marcos-code .mc-fala code { padding: 1px 5px; border-radius: var(--raio-1); background: var(--linha-ativa); color: var(--cod-chave); }
+
+.app-marcos-code .mc-lista { padding: 0; list-style: none; }
+.app-marcos-code .mc-lista__item { position: relative; padding-left: 2ch; }
+.app-marcos-code .mc-lista__item + .mc-lista__item { margin-top: 4px; }
+.app-marcos-code .mc-lista__item::before { content: "-"; position: absolute; left: 0; color: var(--texto-destaque); }
+
+.app-marcos-code .mc-par { display: grid; grid-template-columns: minmax(14ch, 22ch) minmax(0, 1fr); column-gap: 2ch; padding-block: 3px; }
+.app-marcos-code .mc-par__nome { color: var(--term-suave); }
+
+.app-marcos-code .mc-sugestoes { display: flex; flex-wrap: wrap; gap: var(--esp-2); margin-top: var(--esp-4); padding-left: 2ch; }
+.app-marcos-code .mc-sugestao {
+  min-height: 30px; padding: 4px 10px;
+  border: 1px solid var(--borda-secundaria); border-radius: var(--raio-1);
+  color: var(--term-texto); font-size: var(--txt-2); line-height: 1.4; text-align: left;
+}
+.app-marcos-code .mc-sugestao:hover { border-color: var(--borda-destaque); background: var(--linha-ativa); color: var(--texto-titulo); }
+
+/* ---------- Entrada ---------- */
+.app-marcos-code .mc-rodape { position: relative; flex: none; padding: 0 var(--esp-4) 10px; }
+.app-marcos-code .mc-entrada {
+  display: flex; align-items: center;
+  padding-left: var(--esp-3);
+  border: 1px solid var(--borda-secundaria); border-radius: var(--raio-2);
+  background: var(--bg-input);
+}
+/* O contorno de foco fica na caixa inteira, que é o que o visitante enxerga como campo. */
+.app-marcos-code .mc-entrada:has(.mc-campo:focus-visible) { border-color: transparent; outline: 2px solid var(--foco); outline-offset: -1px; }
+.app-marcos-code .mc-prompt { flex: none; width: 2ch; color: var(--texto-destaque); font-weight: 700; }
+.app-marcos-code .mc-campo { flex: 1; min-width: 0; height: 42px; padding: 0; border: 0; outline: none; background: none; color: var(--texto-titulo); caret-color: var(--destaque); }
+.app-marcos-code .mc-campo::placeholder { color: var(--term-suave); opacity: 1; }
+.app-marcos-code .mc-enviar { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: var(--raio-2); color: var(--icone-normal); }
+.app-marcos-code .mc-enviar svg { width: 18px; height: 18px; }
+.app-marcos-code .mc-enviar:hover { color: var(--icone-ativo); }
+.app-marcos-code .mc-enviar:focus-visible { outline-offset: -3px; }
+
+.app-marcos-code .mc-dicas { display: flex; flex-wrap: wrap; gap: 0 var(--esp-4); margin-top: var(--esp-2); padding-left: 2px; color: var(--term-suave); font-size: var(--txt-1); }
+.app-marcos-code .mc-dicas kbd { color: var(--term-texto); }
+
+.app-marcos-code .mc-comandos {
+  position: absolute; z-index: 10; right: var(--esp-4); bottom: calc(100% + 6px); left: var(--esp-4);
+  max-height: min(264px, 50cqh); padding: var(--esp-1); list-style: none;
+  border: 1px solid var(--borda-destaque); border-radius: var(--raio-2);
+  background: var(--bg-principal); box-shadow: var(--sombra-2);
+}
+.app-marcos-code .mc-comando { display: grid; grid-template-columns: 14ch minmax(0, 1fr); gap: 2ch; padding: 4px 10px; border-radius: var(--raio-1); cursor: pointer; }
+.app-marcos-code .mc-comando__nome { color: var(--texto-titulo); }
+.app-marcos-code .mc-comando__descricao { color: var(--term-suave); }
+.app-marcos-code .mc-comando:hover { background: var(--linha-ativa); }
+.app-marcos-code .mc-comando[aria-selected="true"] { background: var(--bg-ativo); box-shadow: inset 2px 0 var(--destaque); }
+.app-marcos-code .mc-comando[aria-selected="true"] .mc-comando__descricao { color: var(--term-texto); }
+
+/* ---------- Estreito: celular ou janela pequena ---------- */
+@container (max-width: 520px) {
+  .app-marcos-code .mc-conversa { padding: var(--esp-3) var(--esp-3) var(--esp-4); }
+  .app-marcos-code .mc-abertura { padding: var(--esp-4); }
+  .app-marcos-code .mc-rodape { padding-inline: var(--esp-3); }
+  .app-marcos-code .mc-visitante { margin-inline: 0; }
+  .app-marcos-code .mc-comandos { right: var(--esp-3); left: var(--esp-3); }
+  .app-marcos-code .mc-comando { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .app-marcos-code .mc-par { grid-template-columns: minmax(0, 1fr); }
+  .app-marcos-code .mc-par__valor { color: var(--texto-titulo); }
+}
+@media (max-width: 767px) {
+  .app-marcos-code .mc-campo { font-size: 16px; } /* menor que isso, o iOS dá zoom ao focar */
+  .app-marcos-code .mc-sugestao { min-height: 40px; }
+  .app-marcos-code .mc-dicas { display: none; }
+}

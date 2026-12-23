@@ -1,0 +1,4 @@
+/* O cursor do terminal. Com movimento reduzido, `base.css` desliga toda animação. */
+.pisca { animation: piscar calc(var(--duracao-media) * 4.5) steps(1) 6; }
+.pisca-sem-parar { animation: piscar calc(var(--duracao-media) * 3) steps(1) infinite; }
+@keyframes piscar { 50% { opacity: 0; } }

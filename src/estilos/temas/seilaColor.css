@@ -1,0 +1,100 @@
+/* Tema padrão, cores do esboço aprovado. Todo tema define todas estas variáveis.
+   O seletor não leva `html`: a miniatura de Configurações usa `data-tema` para mostrar as cores de cada tema. */
+[data-tema="seilaColor"] {
+  color-scheme: dark;
+
+  /* Fundos */
+  --bg-principal: #1d1d1d;
+  --bg-secundario: #252526;
+  --bg-terciario: #2d2d30;
+  --bg-navbar: #252526;
+  --bg-hover: rgba(255,24,154,.28);
+  --bg-ativo: #ff189b1f;
+  --bg-botao: rgba(255,24,154,.53);
+  --bg-botao-hover: #ff189a;
+  --bg-input: #1e1e1e;
+  --bg-header: #000000;
+  --bg-footer: #000000;
+  --bg-cartao: #2a2a2d;
+  --bg-campo: #333337;
+  --bg-barra: #0b0b0b;
+  --bg-menu: #252526;
+  --bg-imagem: #ffffff;
+  --veu: rgb(0 0 0 / .45);
+
+  /* Textos */
+  --texto-principal: #cccccc;
+  --texto-secundario: rgba(204,204,204,.7);
+  --texto-titulo: #ffffff;
+  --texto-destaque: #ff189a;
+  --texto-sobre-papel: #ffffff;
+
+  /* Ícones */
+  --icone-normal: #cccccc;
+  --icone-hover: #ffffff;
+  --icone-ativo: #ff189a;
+
+  /* Abas */
+  --aba-bg: #1d1d1d;
+  --aba-bg-ativa: #252526;
+  --aba-borda-ativa: rgba(255,24,154,.53);
+  --aba-texto: rgba(204,204,204,.7);
+  --aba-texto-ativo: #ffffff;
+
+  /* Destaque */
+  --destaque: #ff189a;
+  --destaque-alpha: rgba(255,24,154,.53);
+  --destaque-hover: rgba(255,24,154,.28);
+  --destaque-claro: #ff7cc6;
+  --destaque-escuro: #ba1773;
+
+  /* Estados */
+  --erro: #f48771;
+  --aviso: #cca700;
+  --info: #75beff;
+  --sucesso: #89d185;
+  --selecao: rgba(255,24,154,.23);
+  --linha-ativa: rgba(255,24,154,.08);
+  --foco: #ff7cc6;
+
+  /* Bordas: só VSCode, terminal e folha de impressão */
+  --borda-principal: #45454500;
+  --borda-secundaria: #3f3f46;
+  --borda-destaque: rgba(255,24,154,.53);
+
+  /* Botão cheio */
+  --botao-primario-bg: #ba1773;
+  --botao-primario-bg-hover: #d21a83;
+  --botao-primario-texto: #ffffff;
+
+  /* Terminal do Marcos Code */
+  --term-bg: #161616;
+  --term-texto: #d4d4d4;
+  --term-suave: rgba(204,204,204,.7);
+
+  /* Código */
+  --cod-chave: #ff7cc6;
+  --cod-texto: #89d185;
+  --cod-numero: #cca700;
+  --cod-pontuacao: #cccccc;
+  --cod-comentario: rgba(204,204,204,.7);
+
+  /* Papel de parede */
+  --papel-1: #141414;
+  --papel-2: #1d1d1d;
+  --papel-traco: rgba(255,24,154,.14);
+
+  /* Janelas */
+  --janela-bg: #1d1d1d;
+  --janela-barra-bg: #0d0d0d;
+  --janela-barra-bg-inativa: #1a1a1a;
+  --controle-fechar: #ed6a5e;
+  --controle-minimizar: #f4bf4f;
+  --controle-maximizar: #61c554;
+
+  /* Sombras */
+  --sombra-1: 0 1px 2px rgba(0,0,0,.4);
+  --sombra-2: 0 6px 18px rgba(0,0,0,.45);
+  --sombra-janela: 0 10px 30px rgba(0,0,0,.5);
+  --sombra-janela-ativa: 0 18px 50px rgba(0,0,0,.65);
+}

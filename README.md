@@ -1,83 +1,228 @@
-# portifolio2
+# meusite: o portfólio como um sistema operacional
 
-Portfólio pessoal do Marcos Paulo que replica a interface do VS Code no navegador.
-Monorepo com dois apps + MongoDB.
+Portfólio do Marcos em Vue 3, Pinia, Tailwind 4 e TypeScript, na versão 3. Começa numa tela de bloqueio e abre uma área de trabalho com o **Marcos Code** (um chat que responde sobre o Marcos e controla a página), VSCode, Currículo, Impressão, Meu Setup, Fotos, Aplicações e Configurações. O visual acompanha o sistema de quem visita: Windows, macOS ou Linux.
+
+Não tem servidor próprio: o build é estático e os dados do currículo vão dentro dele.
+
+## Instalar
+
+Com o Node 22 (conferido no 22.19, com o npm 10.9), na raiz do projeto:
 
 ```
-portifolio2/
-├── apps/
-│   ├── api/      NestJS + Mongoose  (REST /api, porta 9101)   — ex-vscodeServer
-│   └── web/      Vue 3 + Vite        (SPA, porta 5173 em dev)  — ex-vscode2
-├── docker/       Dockerfiles, composes e nginx (única fonte de config Docker)
-│   ├── api.Dockerfile  web.Dockerfile  nginx.conf
-│   ├── compose.yml  compose.prod.yml  compose.override.yml
-│   └── mongo/     geradores de certificado
-├── scripts/
-│   ├── deploy.mjs        deploy por SSH (build → save → scp → up)
-│   └── legacy/           scripts de deploy antigos, um por app (referência)
-├── .ai/          documentação de estado e issues
-├── .env.example  modelo único (copie para .env)
-└── package.json  workspaces npm (apps/*)
+npm ci
 ```
 
-Os repositórios antigos foram arquivados como `vscode2.bak/` e `vscodeServer.bak/`
-(git-ignorados) na migração para monorepo.
+Ele instala exatamente o que está no `package-lock.json`, sem alterá-lo. As versões do `package.json` são fixas.
 
-## Rodar com Docker (tudo)
+- Para instalar, use `npm ci`, não `npm install`: o npm 10 reescreve partes da trava.
+- **Não apague o `package-lock.json`**: sem ele, o `npm install` do npm 10 quebra com `Cannot read properties of null (reading 'edgesOut')`. Se precisar gerá-lo de novo, use `npx npm@11 install` e confira depois com `npm ci`.
 
-```bash
-cp .env.example .env      # preencha os valores
-npm run docker:up         # docker compose --env-file .env -f docker/compose.yml up --build
-npm run docker:seed       # cria o admin inicial dentro do container
-```
+## Rodar
 
-Sobe `mongo + api + web`. Web em `http://localhost:9001`, API em `http://localhost:9101/api`.
-O `--env-file .env` é necessário porque o compose vive em `docker/`.
-
-## Rodar local (sem Docker)
-
-```bash
-npm install                                    # instala os dois workspaces
-docker compose -f docker/compose.yml up -d mongodb   # só o banco
-cp apps/api/.env.example apps/api/.env          # preencha
-cp apps/web/.env.example apps/web/.env
-npm run seed                                    # cria o admin inicial (idempotente)
-npm run dev:api                                 # NestJS em :9101
-npm run dev:web                                 # Vite em :5173
-```
-
-## Scripts (raiz)
-
-| Comando | Efeito |
+| Para | Comando |
 |---|---|
-| `npm run dev:api` / `npm run dev:web` | dev de cada app |
-| `npm run build` | build dos dois |
-| `npm run seed` | admin inicial na API (`SEED_ADMIN_*` do `.env`) |
-| `npm test` | suíte da API |
-| `npm run docker:up` / `docker:down` | compose de dev |
-| `npm run deploy` | `scripts/deploy.mjs` (SSH) |
+| Desenvolver, em `http://localhost:5180` | `npm run dev` |
+| Testar | `npm run test` |
+| Conferir os tipos | `npm run typecheck` |
+| Conferir os padrões do projeto | `npm run padroes` |
+| Construir em `dist/` | `npm run build` |
+| Ver o que foi construído, em `http://localhost:4173` | `npm run preview` |
 
-Detalhes de cada app em [`apps/api/README.md`](apps/api/README.md) e
-[`apps/web/README.md`](apps/web/README.md).
+Qualquer servidor de arquivos serve o `dist/`. Ele espera ficar na raiz do endereço, não numa subpasta.
 
-## Ambiente
+## Pastas
 
-Nenhum `.env*` é versionado (só `.env.example`). O `.env` da raiz alimenta o
-`docker/compose*.yml`; para dev fora do container cada app lê seu `apps/<app>/.env`.
+```
+src/
+  aplicacoes/<id>/   uma pasta por aplicação, com registro.ts
+  arranque/          links diretos, ordem de abertura, pré-carga das aplicações
+  cerebro/           o que o Marcos Code entende e responde (sem Vue)
+  componentes/       base, bloqueio, conteudo, gestos, janelas, perfil, sistema
+  composables/       arrastar, reordenar, redimensionar, pele, relógio
+  dados/json/        os fatos sobre o Marcos
+  estilos/           tokens.css, base.css, papeis.css, temas/, peles/
+  icones/desenhos/   ícones próprios (app:<nome>)
+  servicos/          API do GitHub
+  sistema/           listas de temas, papéis, peles e aplicações; ações
+  stores/            Pinia: janelas, preferências, bloqueio, conversa, avisos, GitHub
+  tipos/  utilitarios/
+  vitrine/           catálogo dos componentes, só em desenvolvimento
+ferramentas/         captura, padrões, dados, ícones e roteiros de navegador
+testes/              Vitest
+public/              arquivos servidos como estão (ícone da página)
+esboco/              a referência visual, em HTML puro
+```
 
-## Segurança (pendências para o dono)
+Com o `dev` no ar, `http://localhost:5180/?vitrine=1` mostra os componentes.
 
-O monorepo começou com `git init` novo — **não há segredo no histórico**. Os
-`.env*` reais (não versionados) ainda carregam valores fracos herdados do projeto
-antigo. Antes de produção:
+`esboco/` é a referência visual aprovada. **Não apagar nem editar.** Para ver: `node esboco/ferramentas/servidor.mjs 4780` e abrir `http://localhost:4780`.
 
-- [ ] **`JWT_SECRET`**: trocar o valor fraco por um aleatório forte (invalida os
-  tokens atuais, que é o desejado):
-  ```bash
-  node -e "console.log(require('crypto').randomBytes(48).toString('base64'))"
-  ```
-- [ ] **Senha do MongoDB** (`MONGO_ROOT_PASSWORD` + `MONGODB_URI`): rotacionar; a
-  atual já esteve em texto plano em scripts.
-- [ ] **Deploy SSH**: migrar de `SSH_PASSWORD` para `SSH_PRIVATE_KEY_PATH`.
-- [ ] Conferir que todo `*.env.example` só tem placeholders (hoje: OK).
-- `MONGODB_ENCRYPTION_KEY` foi removida — não era usada pelo código.
+## Padrões
+
+- **Tailwind só por `.css`**: não existe `tailwind.config`. As cores são variáveis em `estilos/temas/`, viram classes em `estilos/tokens.css` e nenhum componente escreve cor direta.
+- **Sem bordas**: o que separa é a cor do fundo. Exceções: `aplicacoes/vscode/`, o interior do `aplicacoes/marcos-code/` (copiam visual conhecido) e a folha impressa. Cantos arredondados vêm dos tokens.
+- **Componente pequeno**: até cerca de 120 linhas. Antes de criar, procure em `componentes/base/`, `conteudo/` e `perfil/`; se faltar pouco, acrescente uma propriedade.
+- **Pele não é componente**: o que é número ou cor fica em `estilos/peles/`, o que é estrutura em `sistema/peles.ts`. Nada de `BarraWindows.vue`.
+- **Ícones** não usam rede: escreva o nome (`lucide:printer`, `app:setup`) entre aspas em `src/` e o build embute o desenho. Conjuntos: devicon, grommet-icons, logos, lucide, material-icon-theme, mdi, vscode-icons e os próprios (`app:`).
+
+`npm run padroes` cobra cor direta, borda, tamanho de `.vue` e dependência fora da lista.
+
+## Criar
+
+### Um tema
+
+1. Copie `src/estilos/temas/light.css` para `src/estilos/temas/oceano.css`, troque o seletor para `[data-tema="oceano"]` e mude as cores. Mantenha todas as variáveis e acerte o `color-scheme` (`light` ou `dark`).
+2. Em `src/estilos/principal.css`, junto dos outros temas: `@import "./temas/oceano.css";`
+3. Em `src/sistema/temas.ts`: `{ id: 'oceano', nome: 'Oceano', tipo: 'claro' }`.
+
+Ele aparece em Configurações e em `?tema=oceano`. O `npm run test` confere o contraste.
+
+### Uma aplicação
+
+Crie `src/aplicacoes/notas/` com dois arquivos. `registro.ts`:
+
+```ts
+import type { DefinicaoApp } from '@/tipos/aplicacoes'
+
+export default {
+  id: 'notas',
+  titulo: 'Notas',
+  icone: 'lucide:notebook-pen',
+  componente: () => import('./Notas.vue'),
+  largura: 640,
+  altura: 480,
+  larguraMinima: 360,
+  alturaMinima: 300,
+  ordem: 65
+} satisfies DefinicaoApp
+```
+
+`Notas.vue`:
+
+```vue
+<script setup lang="ts">
+import Secao from '@/componentes/base/Secao.vue'
+import type { ArgsApp } from '@/tipos/sistema'
+
+defineProps<{ args: ArgsApp }>()
+</script>
+
+<template>
+  <div class="rolagem min-h-0 flex-1 p-4">
+    <Secao titulo="Notas">
+      <p class="text-texto-principal">{{ args.texto ?? 'Nada por aqui.' }}</p>
+    </Secao>
+  </div>
+</template>
+```
+
+Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `fixoNaBarra`, `naArea`, `noMenu`. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
+
+### Um papel de parede
+
+Uma linha em `src/sistema/papeis.ts` e o desenho em `src/estilos/papeis.css`, em `.papel[data-papel="<id>"]`, só com tokens, para seguir o tema.
+
+### Uma pele
+
+Acrescente o id ao tipo `Pele` (`src/tipos/sistema.ts`), a definição em `src/sistema/peles.ts`, o `src/estilos/peles/<id>.css` com o `@import` em `principal.css` e a variante em `tokens.css`. O `typecheck` aponta o que faltar.
+
+## Atualizar os dados
+
+Currículo, setup e aplicações ficam em `src/dados/json/`, copiados da API pública do site:
+
+```
+npm run dados:atualizar
+```
+
+Só lê a API. Se alguma resposta vier com formato inesperado, não grava nada. Revise com `git diff`; ícone novo que não exista nos conjuntos faz o teste falhar. O currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
+
+## O Marcos Code
+
+Não há LLM hoje: são regras em TypeScript, e a resposta sai na hora, sem rede. O caminho de cada mensagem:
+
+1. `src/cerebro/conversa/resolver.ts` completa a mensagem com o que foi dito antes ("e antes disso?", "me fala do segundo").
+2. `src/cerebro/interpretar.ts` escolhe ferramentas de um catálogo fixo, sem escrever nenhuma frase.
+3. `src/cerebro/executar.ts` monta a fala lendo `src/dados/json/` e devolve as ações (abrir janela, trocar tema, imprimir).
+
+**Para pôr uma LLM, troque só o passo 2**: ela recebe a pergunta e devolve `{ chamadas }` do mesmo catálogo. Os fatos continuam saindo dos dados. A chave da LLM precisa ficar num servidor seu, nunca nesta página.
+
+A memória vale enquanto a janela está aberta; `/limpar` a apaga.
+
+## Links diretos
+
+| Parâmetro | Efeito |
+|---|---|
+| `abrir=curriculo,vscode` | Abre aplicações, por id ou apelido |
+| `<app>.<chave>=valor` | `curriculo.secao=formacao`, `impressao.layout=moderno`, `impressao.ocultar=projetos`, `setup.destaque=gpu`, `configuracoes.aba=papel`, `vscode.arquivo=Setup.json` |
+| `cmd=quem é o marcos?` | Envia ao chat depois de destravar. Até 10 por link, 600 caracteres cada |
+| `tema=light` `papel=aurora` `so=macos` | Valem só naquela visita |
+| `max=1` | Maximiza a última janela aberta |
+| `semchat=1` | Não abre o Marcos Code (ignorado se houver `cmd`) |
+| `bloqueio=0` `rapido=1` | Pula o bloqueio; sem animação |
+| `github=falha` | Simula o GitHub fora do ar |
+
+Exemplo: `http://localhost:5180/?abrir=impressao&impressao.layout=moderno&impressao.ocultar=projetos`
+
+## Teclado
+
+| Onde | Teclas |
+|---|---|
+| Bloqueio | Qualquer tecla entra; Tab percorre as redes |
+| Barra de título | Setas movem, Shift+setas redimensionam, Enter maximiza e restaura |
+| Barra, ícones e abas do VSCode | Shift+setas mudam a ordem |
+| Abas do VSCode | Setas trocam, Delete fecha |
+| Divisas do VSCode | Setas redimensionam |
+| Chat | Seta para cima repete a última mensagem; `/` lista os comandos |
+| Menu | Setas, Enter, Esc |
+
+## Ferramentas de conferência
+
+`captura` abre a página num Chrome sem janela e salva imagem, PDF ou HTML. Precisa do Chrome instalado. A saída não pode ficar em `src/`, `testes/`, `ferramentas/`, `public/` nem `esboco/`; use `.ai/tmp/`, que o git ignora:
+
+```
+npm run captura -- "tema=light&abrir=curriculo" .ai/tmp/tela.png 1440 900 --so=macos
+```
+
+Os roteiros de `ferramentas/roteiros/` usam a página como um visitante e devolvem `certas`, `total` e `falhas`:
+
+```
+npm run captura -- "github=falha" .ai/tmp/fim.png 1440 900 --animado --passos=ferramentas/roteiros/janelas.mjs
+```
+
+| Roteiro | O que faz |
+|---|---|
+| `janelas`, `abrir` | Abrir, minimizar, maximizar, mover, redimensionar, fechar |
+| `impressao` | Modelo e seções trocados por clique, chat e link; também em `390 844` |
+| `recrutador` | Bloqueio, perguntas, currículo e PDF |
+| `dev` | Reordenar, VSCode, tema, papel e sistema, recarregar |
+| `conversa` | 37 conversas digitadas (`PARTE=1` a `4`, variável de ambiente) |
+| `teclado` | Tudo sem mouse (passe `--so=windows`, `macos` ou `linux`) |
+| `celular` | Só toque, em `390 844` |
+| `links` | Links diretos e valores inválidos |
+| `guardado-com-lixo` | Preferências corrompidas |
+| `resolucoes` | Cinco tamanhos de tela: rolagem, cortes, contraste |
+| `sem-rede` | Rede cortada. Só contra o build: `preview` no ar e `--endereco=http://127.0.0.1:<porta>` |
+
+O cabeçalho de cada arquivo traz os parâmetros que ele espera.
+
+## O que depende de rede
+
+Repositórios e README do GitHub (60 consultas por hora por visitante, sem login), a foto do perfil, Fotos e as aplicações externas. Sem rede cada um avisa, e o resto continua funcionando.
+
+### Fotos: falta um ajuste no seu servidor
+
+`fotos.marcospaulo.dev` hoje recusa ser mostrado dentro de outra página, e a janela oferece "Abrir em outra aba". Para aparecer ali dentro, mude os cabeçalhos no servidor de fotos:
+
+1. `Content-Security-Policy`: acrescente o endereço do portfólio em `frame-ancestors` (e `http://localhost:5180` para desenvolver).
+2. `X-Frame-Options`: remova.
+3. `Cross-Origin-Resource-Policy`: `cross-origin`.
+
+No código não muda nada.
+
+## Limites conhecidos
+
+- Precisa de navegador de 2024 em diante (usa `light-dark()` no CSS). Conferido só no Chrome.
+- O sistema é adivinhado pelo navegador; quem quiser troca em Configurações.
+- Tema, papel, sistema, ordens e abas do VSCode ficam guardados no navegador do visitante. Posição de janela e conversa, não.
+- No VSCode dá para criar arquivos e editar os de texto, mas tudo volta ao começo ao recarregar.
+- O chat entende o que as regras preveem. Fora disso, diz que não sabe ou pergunta de volta.

@@ -1,0 +1,86 @@
+/* navegador.css: Fotos, Aplicações e as janelas de iframe (T-006)
+   Cada aplicação é um app próprio (.app-fileshare, .app-yd...), derivado dos dados: por isso as regras
+   da janela de navegador partem de .nv-raiz, e não de .app-<id>. */
+
+.nv-raiz { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; container-type: inline-size; }
+
+.nv-raiz .nv-barra { display: flex; flex: none; align-items: center; gap: var(--esp-2); padding: var(--esp-2); border-bottom: 1px solid var(--borda-secundaria); }
+.nv-raiz .nv-recarregar { flex: none; width: 34px; padding: 0; }
+.nv-raiz .nv-recarregar svg { width: 18px; height: 18px; }
+.nv-raiz .nv-endereco {
+  display: flex; flex: 1; align-items: center; gap: var(--esp-2);
+  min-width: 0; height: 34px; padding: 0 var(--esp-3);
+  border: 1px solid var(--borda-secundaria); border-radius: var(--raio-2);
+  background: var(--bg-input); font-size: var(--txt-2);
+}
+.nv-raiz .nv-endereco__texto { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nv-raiz .nv-abrir { flex: none; }
+
+.nv-raiz .nv-pagina { position: relative; flex: 1; min-height: 0; }
+.nv-raiz .nv-quadro { display: block; width: 100%; height: 100%; }
+.nv-raiz .nv-quadro.is-coberto { visibility: hidden; }
+
+/* Aviso no lugar da página: site que recusa o iframe, demora ou dúvida */
+.nv-raiz .nv-aviso { position: absolute; inset: 0; display: flex; padding: var(--esp-5); background: var(--janela-bg); }
+.nv-raiz .nv-aviso[hidden], .nv-raiz .nv-aviso [hidden], .nv-raiz .nv-rodape[hidden] { display: none; }
+.nv-raiz .nv-aviso__miolo {
+  display: flex; flex-direction: column; align-items: center; gap: var(--esp-4);
+  max-width: 460px; margin: auto; text-align: center;
+}
+.nv-raiz .nv-aviso .nv-imagem { width: 72px; height: 72px; padding: 8px; border-radius: var(--raio-2); }
+.nv-raiz .nv-aviso .nv-imagem--generica { padding: 0; color: var(--destaque); }
+.nv-raiz .nv-aviso .nv-imagem svg { width: 100%; height: 100%; }
+.nv-raiz .nv-aviso__titulo { color: var(--texto-titulo); font-size: var(--txt-5); font-weight: 600; text-wrap: balance; }
+.nv-raiz .nv-aviso__texto { padding-top: var(--esp-2); color: var(--texto-secundario); }
+.nv-raiz .nv-aviso__abrir { min-height: 44px; padding: 0 var(--esp-5); }
+.nv-raiz .nv-aviso__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--esp-2); }
+.nv-raiz .nv-aviso__acoes .u-botao { min-height: 40px; }
+
+.nv-raiz .nv-carregando {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--esp-3);
+  background: var(--janela-bg);
+}
+.nv-raiz .nv-carregando[hidden] { display: none; }
+.nv-raiz .nv-carregando__giro {
+  width: 32px; height: 32px;
+  border: 3px solid var(--borda-secundaria); border-top-color: var(--destaque); border-radius: 50%;
+  animation: nv-girar 900ms linear infinite;
+}
+@keyframes nv-girar { to { transform: rotate(1turn); } }
+.nv-raiz .nv-rodape {
+  flex: none; padding: 6px var(--esp-3);
+  border-top: 1px solid var(--borda-secundaria);
+  color: var(--texto-secundario); font-size: var(--txt-1);
+}
+
+/* As imagens das aplicações são PNG transparentes, uma delas toda preta: o fundo precisa ser claro
+   nos dois temas, e --botao-primario-texto é o token que é branco em ambos. */
+.nv-imagem { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 3px; background: var(--botao-primario-texto); overflow: hidden; }
+.nv-imagem img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.nv-icone rect { fill: var(--botao-primario-texto); }
+.nv-imagem--generica { background: none; color: var(--icone-normal); }
+
+/* Lançador */
+.app-aplicacoes .nv-lancador { flex: 1; min-height: 0; padding: var(--esp-4); }
+.app-aplicacoes .nv-lista { display: grid; gap: var(--esp-3); max-width: 720px; margin: 0 auto; padding: 0; list-style: none; }
+.app-aplicacoes .nv-cartao {
+  display: flex; align-items: center; gap: var(--esp-4);
+  width: 100%; padding: var(--esp-4);
+  border: 1px solid var(--borda-secundaria); border-radius: var(--raio-2);
+  background: var(--bg-secundario); color: var(--icone-normal); text-align: left;
+}
+.app-aplicacoes .nv-cartao:hover { border-color: var(--borda-destaque); }
+.app-aplicacoes .nv-cartao > svg { flex: none; width: 18px; height: 18px; }
+.app-aplicacoes .nv-imagem { width: 52px; height: 52px; padding: 6px; border-radius: var(--raio-2); }
+.app-aplicacoes .nv-cartao__texto { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.app-aplicacoes .nv-cartao__nome { color: var(--texto-titulo); font-size: var(--txt-4); font-weight: 600; }
+.app-aplicacoes .nv-cartao__endereco { color: var(--texto-secundario); font-size: var(--txt-2); overflow-wrap: anywhere; }
+
+/* Janela estreita: o endereço ocupa a primeira linha e os botões descem para a segunda. */
+@container (max-width: 520px) {
+  .nv-raiz .nv-barra { flex-wrap: wrap; }
+  .nv-raiz .nv-endereco { flex-basis: 100%; order: -1; }
+  .nv-raiz .nv-recarregar { width: 44px; height: 40px; }
+  .nv-raiz .nv-abrir { flex: 1; min-height: 40px; }
+}
