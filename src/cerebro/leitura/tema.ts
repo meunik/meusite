@@ -11,7 +11,10 @@ export function temaDoContexto(contexto: ContextoCompleto, texto: string): TemaD
 }
 
 export function lerTema(c: Clausula, contexto: ContextoCompleto): Parametros {
-  const citado = contexto.temas.find((t) => contem(c.frase, normalizar(t.nome)) || contem(c.frase, normalizar(t.id)))
+  // O que foi dito por inteiro ganha: em "solarized light" o tema é o Solarized, e não o Light.
+  const [citado] = contexto.temas
+    .filter((t) => contem(c.frase, normalizar(t.nome)) || contem(c.frase, normalizar(t.id)))
+    .sort((a, b) => b.nome.length - a.nome.length)
   if (citado) return { tema: citado.id }
   if (tem(c, ['claro', 'clara', 'light', 'branco', 'diurno'])) return { tema: 'claro' }
   if (tem(c, ['escuro', 'escura', 'dark', 'preto', 'noturno'])) return { tema: 'escuro' }

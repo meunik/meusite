@@ -11,7 +11,7 @@ export default async (pagina) => {
   const usar = async (caso) => {
     await r.destravar('Enter')
     const { tema, papel } = await avaliar(() => ({ ...document.documentElement.dataset }))
-    conferir(`${caso}: tema e papel padrão`, tema === 'seilaColor' && papel === 'grade', [tema, papel])
+    conferir(`${caso}: tema e papel padrão`, tema === 'seilaColor' && papel === 'aurora', [tema, papel])
     conferir(`${caso}: conversa e abre o VSCode`, /Abri VSCode/.test((await r.mandar('abre o vscode')).fala))
     await r.assentar()
     conferir(`${caso}: VSCode inteiro`, /Olá, sou Marcos/.test(await avaliar(() => document.querySelector('[data-app=vscode]').innerText)))

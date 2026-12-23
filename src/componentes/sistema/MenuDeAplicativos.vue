@@ -17,8 +17,8 @@ const caixa = useTemplateRef<HTMLElement>('caixa')
 const apps = aplicacoes.filter((app) => app.noMenu !== false)
 
 const FORMATOS = {
-  painel: { caixa: 'bottom-3 left-1/2 w-120 -translate-x-1/2 rounded-grande bg-menu p-4 shadow-janela', grade: 'grid-cols-2 gap-1', entrada: 'translate-y-8 opacity-0' },
-  grade: { caixa: 'bottom-2 left-1/2 w-130 -translate-x-1/2 rounded-barra bg-menu p-5 shadow-janela', grade: 'grid-cols-5 gap-2', entrada: 'scale-90 opacity-0' },
+  painel: { caixa: 'bottom-3 left-1/2 w-120 -translate-x-1/2 rounded-grande bg-menu vidro p-4 shadow-janela', grade: 'grid-cols-2 gap-1', entrada: 'translate-y-8 opacity-0' },
+  grade: { caixa: 'bottom-2 left-1/2 w-130 -translate-x-1/2 rounded-barra bg-menu vidro p-5 shadow-janela', grade: 'grid-cols-5 gap-2', entrada: 'scale-90 opacity-0' },
   'tela-cheia': { caixa: 'inset-0 px-5 py-7 md:py-15', grade: 'mx-auto w-full max-w-4xl grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-x-4 gap-y-6 md:grid-cols-[repeat(auto-fill,minmax(128px,1fr))] md:gap-y-8', entrada: 'scale-105 opacity-0' }
 }
 const formato = computed(() => FORMATOS[pele.value.menu])

@@ -75,8 +75,8 @@ describe('janela nova num canto (rodada 2)', () => {
   it('foge da que está em foco e continua do mesmo canto', () => {
     store.abrir('marcos-code')
     const doChat = { ...lugar('marcos-code') }
-    ;['setup', 'vscode', 'fotos', 'curriculo'].forEach((id) => store.abrir(id))
-    expect(['setup', 'vscode', 'fotos', 'curriculo'].map((id) => [direita(id), lugar(id).y])).toEqual([[1424, 16], [1392, 48], [1360, 80], [1328, 112]])
+    ;['setup', 'vscode', 'fotos', 'aplicacoes'].forEach((id) => store.abrir(id))
+    expect(['setup', 'vscode', 'fotos', 'aplicacoes'].map((id) => [direita(id), lugar(id).y])).toEqual([[1424, 16], [1392, 48], [1360, 80], [1328, 112]])
     expect(lugar('marcos-code')).toEqual(doChat)
   })
   it('voltar ao chat entre uma e outra não empilha no mesmo ponto', () => {

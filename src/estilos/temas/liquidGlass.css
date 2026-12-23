@@ -1,0 +1,110 @@
+/* Liquid Glass: janelas, barras e botões de vidro, com o papel de parede aparecendo por trás.
+   Quase tudo aqui é translúcido: a cor final sai do que estiver atrás. Em `--vidro`, o primeiro `brightness`
+   clareia o que é escuro e estoura o branco; o segundo põe esse teto num tom em que o texto se lê, até sobre uma página
+   branca (`testes/estilos/contraste.test.ts` confere). */
+[data-tema="liquidGlass"] {
+  color-scheme: dark;
+
+  /* Fundos */
+  --bg-principal: rgb(10 6 28 / .08);
+  --bg-secundario: rgb(255 255 255 / .05);
+  --bg-terciario: rgb(255 255 255 / .08);
+  --bg-navbar: rgb(255 255 255 / .05);
+  --bg-hover: rgb(255 255 255 / .1);
+  --bg-ativo: rgb(255 255 255 / .1);
+  --bg-botao: rgba(255,79,180,0.53);
+  --bg-botao-hover: #ff4fb4;
+  --bg-input: rgb(8 6 24 / .3);
+  --bg-header: rgb(8 6 24 / .24);
+  --bg-footer: rgb(8 6 24 / .24);
+  --bg-cartao: rgb(255 255 255 / .06);
+  --bg-campo: rgb(255 255 255 / .1);
+  --bg-barra: rgb(24 18 54 / .22);
+  --bg-menu: rgb(28 20 62 / .4);
+  --bg-imagem: #ffffff;
+  --veu: rgb(6 3 20 / .4);
+
+  /* Textos */
+  --texto-principal: #f4f2fa;
+  --texto-secundario: #dedbe9;
+  --texto-titulo: #ffffff;
+  --texto-destaque: #ffc6e7;
+  --texto-sobre-papel: #ffffff;
+
+  /* Ícones */
+  --icone-normal: #f1eff8;
+  --icone-hover: #ffffff;
+  --icone-ativo: #ffc6e7;
+
+  /* Abas */
+  --aba-bg: rgb(12 9 32 / .14);
+  --aba-bg-ativa: rgb(255 255 255 / .05);
+  --aba-borda-ativa: #ff4fb4;
+  --aba-texto: #dcd9ea;
+  --aba-texto-ativo: #ffffff;
+
+  /* Destaque */
+  --destaque: #ff4fb4;
+  --destaque-alpha: rgba(255,79,180,0.53);
+  --destaque-hover: rgba(255,79,180,0.24);
+  --destaque-claro: #ffc6e7;
+  --destaque-escuro: #a8237f;
+
+  /* Estados */
+  --erro: #ffd3ca;
+  --aviso: #ffdf7a;
+  --info: #cfe6ff;
+  --sucesso: #b6f0b3;
+  --selecao: rgba(255,79,180,0.24);
+  --linha-ativa: rgba(255,79,180,0.08);
+  --foco: #ffd2ec;
+
+  /* Bordas: só VSCode, terminal e folha de impressão */
+  --borda-principal: #45454500;
+  --borda-secundaria: rgb(255 255 255 / .16);
+  --borda-destaque: rgba(255,79,180,0.6);
+
+  /* Botão cheio */
+  --botao-primario-bg: rgb(190 24 122 / .82);
+  --botao-primario-bg-hover: rgb(214 32 140 / .82);
+  --botao-primario-texto: #ffffff;
+
+  /* Terminal do Marcos Code */
+  --term-bg: rgb(8 6 24 / .16);
+  --term-texto: #f1eff8;
+  --term-suave: #dcd9ea;
+
+  /* Código */
+  --cod-chave: #ffc4e6;
+  --cod-texto: #b6f0b3;
+  --cod-numero: #ffdf7a;
+  --cod-pontuacao: #f1eff8;
+  --cod-comentario: #dcd9ea;
+
+  /* Papel de parede */
+  --papel-1: #1a1140;
+  --papel-2: #3b1c6b;
+  --papel-cor: #e0389c;
+  --papel-cor-clara: #c987d8;
+  --papel-traco: rgba(255,79,180,0.16);
+
+  /* Janelas */
+  --janela-bg: rgb(20 14 46 / .16);
+  --janela-barra-bg: rgb(255 255 255 / .08);
+  --janela-barra-bg-inativa: rgb(255 255 255 / .02);
+  --controle-fechar: #ed6a5e;
+  --controle-minimizar: #f4bf4f;
+  --controle-maximizar: #61c554;
+
+  /* Sombras */
+  --sombra-1: 0 1px 2px rgba(0,0,0,.4);
+  --sombra-2: 0 6px 18px rgba(0,0,0,.45);
+  --sombra-janela: 0 10px 30px rgba(0,0,0,.5);
+  --sombra-janela-ativa: 0 18px 50px rgba(0,0,0,.65);
+
+  /* Material: vidro das janelas e menus, vidro das barras, brilho das quinas e canto dos botões */
+  --vidro: blur(26px) saturate(1.4) brightness(3.2) brightness(.33);
+  --vidro-barra: blur(26px) saturate(1.5) brightness(1.15);
+  --brilho: inset 0 1px 1px rgb(255 255 255 / .42), inset 1px 0 1px rgb(255 255 255 / .12), inset 0 -1px 1px rgb(255 255 255 / .16), inset 0 0 18px rgb(255 255 255 / .08);
+  --raio-botao: 999px;
+}

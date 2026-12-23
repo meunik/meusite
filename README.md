@@ -82,7 +82,7 @@ Com o `dev` no ar, `http://localhost:5180/?vitrine=1` mostra os componentes.
 
 ### Um tema
 
-1. Copie `src/estilos/temas/light.css` para `src/estilos/temas/oceano.css`, troque o seletor para `[data-tema="oceano"]` e mude as cores. Mantenha todas as variáveis e acerte o `color-scheme` (`light` ou `dark`).
+1. Copie `src/estilos/temas/light.css` para `src/estilos/temas/oceano.css`, troque o seletor para `[data-tema="oceano"]` e mude as cores. Mantenha todas as variáveis e acerte o `color-scheme` (`light` ou `dark`). O material também é do tema: `--vidro` e `--vidro-barra` (o desfoque), `--brilho` (a luz nas quinas) e `--raio-botao`; veja `liquidGlass.css`.
 2. Em `src/estilos/principal.css`, junto dos outros temas: `@import "./temas/oceano.css";`
 3. Em `src/sistema/temas.ts`: `{ id: 'oceano', nome: 'Oceano', tipo: 'claro' }`.
 
@@ -127,7 +127,7 @@ defineProps<{ args: ArgsApp }>()
 </template>
 ```
 
-Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `fixoNaBarra`, `naArea`, `noMenu`. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
+Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `ampla`, `fixoNaBarra`, `naArea`, `noMenu`. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
 
 ### Um papel de parede
 
@@ -199,6 +199,7 @@ npm run captura -- "github=falha" .ai/tmp/fim.png 1440 900 --animado --passos=fe
 | Roteiro | O que faz |
 |---|---|
 | `janelas`, `abrir` | Abrir, minimizar, maximizar, mover, redimensionar, fechar |
+| `menu-da-barra` | Botão direito na barra: janela, fixar e desafixar (passe `--so`) |
 | `impressao` | Modelo e seções trocados por clique, chat e link; também em `390 844` |
 | `recrutador` | Bloqueio, perguntas, currículo e PDF |
 | `dev` | Reordenar, VSCode, tema, papel e sistema, recarregar |

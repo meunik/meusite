@@ -82,6 +82,8 @@
   /* Papel de parede */
   --papel-1: #141414;
   --papel-2: #1d1d1d;
+  --papel-cor: var(--destaque);
+  --papel-cor-clara: var(--destaque-claro);
   --papel-traco: rgba(255,24,154,.14);
 
   /* Janelas */
@@ -97,4 +99,10 @@
   --sombra-2: 0 6px 18px rgba(0,0,0,.45);
   --sombra-janela: 0 10px 30px rgba(0,0,0,.5);
   --sombra-janela-ativa: 0 18px 50px rgba(0,0,0,.65);
+
+  /* Material: vidro das janelas e menus, vidro das barras, brilho das quinas e canto dos botões */
+  --vidro: none;
+  --vidro-barra: blur(24px);
+  --brilho: 0 0 transparent;
+  --raio-botao: 8px;
 }

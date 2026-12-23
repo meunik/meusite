@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { contraste, empilhar, lerCor, lerTokens, sobrepor } from '../estilos/cores'
+import { temas } from '@/sistema/temas'
+import { contraste, empilhar, lerCor, lerTokens, piorContraste, sobrepor } from '../estilos/cores'
 
 /** Pares que só existem nas barras e no menu: [o que é, cor, fundos de baixo para cima, mínimo]. */
 const PARES: [string, string, string[], number][] = [
@@ -16,13 +17,11 @@ const PARES: [string, string, string[], number][] = [
   ['ícone da aplicação ativa na barra', '--icone-ativo', ['--bg-barra', '--bg-ativo'], 3]
 ]
 
-describe.each(['seilaColor', 'light'])('contraste das barras e do menu no tema %s', (tema) => {
+describe.each(temas.map(({ id }) => id))('contraste das barras e do menu no tema %s', (tema) => {
   const tokens = lerTokens(tema)
 
   it.each(PARES)('%s', (_nome, texto, fundos, minimo) => {
-    const fundo = empilhar(tokens, fundos)
-    const medida = contraste(sobrepor(lerCor(`var(${texto})`, tokens), fundo), fundo)
-    expect(medida).toBeGreaterThanOrEqual(minimo)
+    expect(piorContraste(lerCor(`var(${texto})`, tokens), empilhar(tokens, fundos))).toBeGreaterThanOrEqual(minimo)
   })
 
   it('menu em tela cheia: o véu garante o nome sobre qualquer coisa que esteja atrás', () => {

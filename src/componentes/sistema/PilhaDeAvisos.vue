@@ -31,7 +31,7 @@ const LUGARES = {
       enter-from-class="translate-y-2 opacity-0"
       leave-to-class="opacity-0"
     >
-      <Aviso v-for="aviso in avisos.avisos" :key="aviso.id" :tipo="aviso.tipo" :texto="aviso.texto" class="pointer-events-auto text-pequeno shadow-flutuante">
+      <Aviso v-for="aviso in avisos.avisos" :key="aviso.id" :tipo="aviso.tipo" :texto="aviso.texto" class="pointer-events-auto bg-menu! vidro text-pequeno shadow-flutuante">
         <Botao icone="lucide:x" rotulo="Dispensar aviso" variante="fantasma" tamanho="pequeno" @click="avisos.dispensar(aviso.id)" />
       </Aviso>
     </TransitionGroup>

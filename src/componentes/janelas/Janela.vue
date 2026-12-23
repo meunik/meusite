@@ -58,7 +58,7 @@ onErrorCaptured((erro) => {
 <template>
   <section
     ref="moldura"
-    class="janela pointer-events-auto absolute flex flex-col bg-janela focus-visible:shadow-janela-ativa focus-visible:outline-none"
+    class="janela pointer-events-auto absolute flex flex-col bg-janela vidro focus-visible:shadow-janela-ativa focus-visible:outline-none"
     :class="[maximizada ? 'rounded-none' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
     :style="estilo"
     role="dialog"

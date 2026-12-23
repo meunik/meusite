@@ -134,10 +134,12 @@
   /* Raios, sombras e fontes */
   --radius-janela: var(--raio-janela);
   --radius-barra: var(--raio-barra);
-  --shadow-leve: var(--sombra-1);
-  --shadow-flutuante: var(--sombra-2);
-  --shadow-janela: var(--sombra-janela);
-  --shadow-janela-ativa: var(--sombra-janela-ativa);
+  --radius-botao: var(--raio-botao);
+  --shadow-brilho: var(--brilho);
+  --shadow-leve: var(--brilho), var(--sombra-1);
+  --shadow-flutuante: var(--brilho), var(--sombra-2);
+  --shadow-janela: var(--brilho), var(--sombra-janela);
+  --shadow-janela-ativa: var(--brilho), var(--sombra-janela-ativa);
   --font-ui: var(--fonte-ui);
   --font-codigo: var(--fonte-mono);
 }

@@ -18,8 +18,8 @@ const { variante = 'neutro', tamanho = 'medio', icone, rotulo, href, ativo = und
 const slots = defineSlots<{ default?(): unknown }>()
 
 const VARIANTES = {
-  neutro: 'bg-campo text-texto-principal hover:bg-hover hover:text-texto-titulo',
-  primario: 'bg-primario text-primario-texto hover:bg-primario-hover',
+  neutro: 'bg-campo shadow-brilho text-texto-principal hover:bg-hover hover:text-texto-titulo',
+  primario: 'bg-primario shadow-brilho text-primario-texto hover:bg-primario-hover',
   fantasma: 'text-texto-principal hover:bg-hover hover:text-texto-titulo'
 }
 const TAMANHOS = {
@@ -40,7 +40,7 @@ const atributos = computed(() =>
   <component
     :is="endereco && !inativo ? 'a' : 'button'"
     v-bind="atributos"
-    class="inline-flex shrink-0 items-center justify-center rounded-medio font-semibold no-underline transition-colors duration-(--duracao-rapida) ease-suave disabled:pointer-events-none disabled:opacity-55"
+    class="inline-flex shrink-0 items-center justify-center rounded-botao font-semibold no-underline transition-colors duration-(--duracao-rapida) ease-suave disabled:pointer-events-none disabled:opacity-55"
     :class="[
       ativo ? 'bg-ativo text-texto-titulo hover:bg-hover' : VARIANTES[variante],
       slots.default ? TAMANHOS[tamanho].comTexto : TAMANHOS[tamanho].soIcone

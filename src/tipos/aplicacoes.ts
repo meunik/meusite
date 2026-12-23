@@ -13,6 +13,8 @@ export interface DefinicaoApp {
   altura: number
   larguraMinima: number
   alturaMinima: number
+  /** Nasce quase da altura da área, em vez de deixar a folga das outras. Padrão false. */
+  ampla?: boolean
   apelidos?: string[]
   ordem: number
   /** Padrão true. */

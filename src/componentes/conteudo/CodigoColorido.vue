@@ -23,7 +23,7 @@ const contagem = computed(() => Array.from(codigo.split('\n'), (_, indice) => in
     tabindex="0"
   >
     <div class="flex w-max min-w-full bg-inherit wrap-normal">
-      <pre v-if="numeros" aria-hidden="true" class="sticky left-0 bg-inherit py-3 pr-4 pl-3 text-right text-cod-comentario select-none">{{ contagem }}</pre>
+      <pre v-if="numeros" aria-hidden="true" class="sticky left-0 bg-inherit vidro py-3 pr-4 pl-3 text-right text-cod-comentario select-none">{{ contagem }}</pre>
       <pre class="flex-1 py-3 pr-4" :class="{ 'pl-4': !numeros }"><code v-if="colorido !== null" v-html="colorido" /><code v-else>{{ codigo }}</code></pre>
     </div>
   </div>

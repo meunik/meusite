@@ -38,7 +38,7 @@ const FORMATOS = {
   'circulo-colorido': {
     grupo: 'px-2.5',
     botao: 'size-5 max-md:size-10',
-    forma: 'size-3 rounded-pilula text-principal claro:text-texto-titulo max-md:size-5',
+    forma: 'size-3 rounded-pilula text-papel-1 claro:text-texto-titulo max-md:size-5',
     icone: 9
   },
   'circulo-discreto': {

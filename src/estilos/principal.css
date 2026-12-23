@@ -3,6 +3,11 @@
 @import "./tokens.css";
 @import "./temas/seilaColor.css";
 @import "./temas/light.css";
+@import "./temas/liquidGlass.css";
+@import "./temas/dark.css";
+@import "./temas/dracula.css";
+@import "./temas/monokai.css";
+@import "./temas/solarized.css";
 @import "./peles/windows.css";
 @import "./peles/macos.css";
 @import "./peles/linux.css";

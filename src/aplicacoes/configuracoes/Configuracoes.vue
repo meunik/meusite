@@ -34,7 +34,7 @@ watch(() => args, irParaAba, { flush: 'post' })
         data-aba="tema"
         titulo="Tema"
         icone="lucide:palette"
-        :colunas="2"
+        :colunas="3"
         :opcoes="opcoesDeTema"
         :atual="preferencias.tema"
         :foco-inicial="aba === null || aba === 'tema'"

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { temas } from '@/sistema/temas'
-import { contraste, empilhar, lerCor, lerEstilo, lerTokens } from './cores'
+import { empilhar, lerCor, lerEstilo, lerTokens, piorContraste } from './cores'
 
 /**
  * Pares da ARQUITETURA 3.3. Fundo com mais de um nome é pilha: o último é o de cima.
@@ -37,7 +37,7 @@ const SINAIS: Par[] = [
 
 function reprovados(tokens: ReturnType<typeof lerTokens>, pares: Par[], minimo: number): string[] {
   return pares.flatMap(([textos, fundos]) => textos.flatMap((texto) => fundos.flatMap((fundo) => {
-    const valor = contraste(lerCor(`var(${texto})`, tokens), empilhar(tokens, fundo))
+    const valor = piorContraste(lerCor(`var(${texto})`, tokens), empilhar(tokens, fundo))
     return valor < minimo ? [`${texto} sobre ${fundo.join(' + ')}: ${valor.toFixed(2)}`] : []
   })))
 }

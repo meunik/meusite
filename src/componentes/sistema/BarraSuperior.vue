@@ -20,7 +20,7 @@ const nomeDaAtiva = computed(() => {
 
 <template>
   <header
-    class="relative z-(--z-barra) grid h-(--altura-barra-superior) grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center bg-(--fundo-barra) px-2 text-pequeno text-texto-principal backdrop-blur-xl select-none"
+    class="relative z-(--z-barra) grid h-(--altura-barra-superior) grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center bg-(--fundo-barra) px-2 text-pequeno text-texto-principal vidro-barra select-none"
     aria-label="Barra do sistema"
   >
     <button

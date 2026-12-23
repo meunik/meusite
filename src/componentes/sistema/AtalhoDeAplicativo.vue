@@ -6,7 +6,7 @@ import type { DefinicaoApp } from '@/tipos/aplicacoes'
 const { app, lugar = 'area' } = defineProps<{ app: DefinicaoApp; lugar?: 'area' | 'menu' | 'tela-cheia' }>()
 
 const PECAS = {
-  area: { classe: 'size-11 bg-secundario md:[@media(height<890px)]:size-10', icone: 25 },
+  area: { classe: 'size-11 bg-secundario vidro md:[@media(height<890px)]:size-10', icone: 25 },
   menu: { classe: 'size-11 bg-campo', icone: 25 },
   'tela-cheia': { classe: 'size-16 bg-campo', icone: 34 }
 }

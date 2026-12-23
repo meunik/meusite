@@ -11,13 +11,15 @@ const ehPreferenciaDePele = (valor: unknown): valor is PreferenciaDePele => valo
 /** Id que não existe mais passa: quem desenha a lista usa `conciliarOrdem`. */
 const ehOrdem = (valor: unknown): valor is string[] => Array.isArray(valor) && valor.every((id) => typeof id === 'string')
 
-/** Tema, papel de parede, pele e ordens. Nasce com o que está guardado; `definir...` troca e guarda. */
+/** Tema, papel de parede, pele, ordens e o que está fixado na barra. Nasce com o que está guardado; `definir...` troca e guarda. */
 export const usePreferenciasStore = defineStore('preferencias', () => {
   const tema = ref<IdTema>(ler('tema', ehTema, TEMA_PADRAO))
   const papel = ref<IdPapel>(ler('papel', ehPapel, PAPEL_PADRAO))
   const preferenciaDePele = ref<PreferenciaDePele>(ler('pele', ehPreferenciaDePele, 'auto'))
   const ordemDaBarra = ref<string[]>(ler('ordem.barra', ehOrdem, []))
   const ordemDosIcones = ref<string[]>(ler('ordem.icones', ehOrdem, []))
+  /** Aplicativos que o visitante fixou ou desafixou: os que estão ao contrário do registro. */
+  const fixacaoTrocada = ref<string[]>(ler('barra.fixacao', ehOrdem, []))
 
   const peleDoVisitante = detectarPele(lerSinaisDoNavegador())
   const pele = computed<Pele>(() => (preferenciaDePele.value === 'auto' ? peleDoVisitante : preferenciaDePele.value))
@@ -53,6 +55,12 @@ export const usePreferenciasStore = defineStore('preferencias', () => {
     gravar('ordem.icones', ids)
   }
 
+  function alternarFixacao(id: string): void {
+    const trocada = fixacaoTrocada.value
+    fixacaoTrocada.value = trocada.includes(id) ? trocada.filter((outro) => outro !== id) : [...trocada, id]
+    gravar('barra.fixacao', fixacaoTrocada.value)
+  }
+
   /** A URL ganha do guardado, mas só nesta visita: por isso não grava. */
   function iniciar(parametros: ParametrosDaPagina): void {
     if (ehTema(parametros.tema)) tema.value = parametros.tema
@@ -72,7 +80,7 @@ export const usePreferenciasStore = defineStore('preferencias', () => {
   }, { flush: 'sync' })
 
   return {
-    tema, papel, preferenciaDePele, pele, ordemDaBarra, ordemDosIcones,
-    definirTema, definirPapel, definirPele, definirOrdemDaBarra, definirOrdemDosIcones, iniciar
+    tema, papel, preferenciaDePele, pele, ordemDaBarra, ordemDosIcones, fixacaoTrocada,
+    definirTema, definirPapel, definirPele, definirOrdemDaBarra, definirOrdemDosIcones, alternarFixacao, iniciar
   }
 })

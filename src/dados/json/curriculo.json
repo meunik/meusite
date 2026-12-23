@@ -120,8 +120,8 @@
           "icone": "devicon:figma"
         },
         {
-          "nome": "Copilot",
-          "icone": "devicon:githubcopilot"
+          "nome": "Claude Code",
+          "icone": "logos:claude-icon"
         },
         {
           "nome": "Linux",
@@ -130,6 +130,14 @@
         {
           "nome": "MacOS",
           "icone": "devicon:apple"
+        },
+        {
+          "nome": "App Store",
+          "icone": "logos:apple-app-store"
+        },
+        {
+          "nome": "Google Play",
+          "icone": "logos:google-play-icon"
         }
       ]
     }

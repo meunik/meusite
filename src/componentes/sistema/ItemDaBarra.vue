@@ -39,6 +39,7 @@ const peca = computed(() =>
     :data-estado="estado"
     :aria-label="estado ? `${app.titulo}, ${estado}` : app.titulo"
     :title="app.titulo"
+    aria-haspopup="menu"
     class="relative grid shrink-0 place-items-center transition duration-(--duracao-rapida) ease-suave hover:text-icone-hover"
     :class="[peca, ativa ? 'text-icone-ativo' : 'text-icone-normal']"
     @click="janelas.acionarNaBarra(app.id)"

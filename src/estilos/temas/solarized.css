@@ -1,0 +1,107 @@
+/* Solarized Light: papel creme com azul. */
+[data-tema="solarized"] {
+  color-scheme: light;
+
+  /* Fundos */
+  --bg-principal: #fdf6e3;
+  --bg-secundario: #f3ecd8;
+  --bg-terciario: #e5dfc8;
+  --bg-navbar: #eee8d5;
+  --bg-hover: rgba(26,111,174,0.1);
+  --bg-ativo: rgba(26,111,174,0.12);
+  --bg-botao: rgba(26,111,174,0.53);
+  --bg-botao-hover: #1a6fae;
+  --bg-input: #fffaf0;
+  --bg-header: #fdf6e3;
+  --bg-footer: #fdf6e3;
+  --bg-cartao: #f3ecd8;
+  --bg-campo: #e8e1cb;
+  --bg-barra: #e4dcc4;
+  --bg-menu: #fdf6e3;
+  --bg-imagem: #ffffff;
+  --veu: rgb(0 0 0 / .3);
+
+  /* Textos */
+  --texto-principal: #34474e;
+  --texto-secundario: #52646b;
+  --texto-titulo: #073642;
+  --texto-destaque: #1a6fae;
+  --texto-sobre-papel: #073642;
+
+  /* Ícones */
+  --icone-normal: #34474e;
+  --icone-hover: #073642;
+  --icone-ativo: #1a6fae;
+
+  /* Abas */
+  --aba-bg: #fdf6e3;
+  --aba-bg-ativa: #f3ecd8;
+  --aba-borda-ativa: #1a6fae;
+  --aba-texto: #52646b;
+  --aba-texto-ativo: #073642;
+
+  /* Destaque */
+  --destaque: #1a6fae;
+  --destaque-alpha: rgba(26,111,174,0.53);
+  --destaque-hover: rgba(26,111,174,0.24);
+  --destaque-claro: #2f8fd0;
+  --destaque-escuro: #14578a;
+
+  /* Estados */
+  --erro: #b3261e;
+  --aviso: #765800;
+  --info: #14578a;
+  --sucesso: #4a6300;
+  --selecao: rgba(26,111,174,0.24);
+  --linha-ativa: rgba(26,111,174,0.08);
+  --foco: #14578a;
+
+  /* Bordas: só VSCode, terminal e folha de impressão */
+  --borda-principal: #d4d4d4;
+  --borda-secundaria: #dcd5be;
+  --borda-destaque: rgba(26,111,174,0.6);
+
+  /* Botão cheio */
+  --botao-primario-bg: #1a6fae;
+  --botao-primario-bg-hover: #14578a;
+  --botao-primario-texto: #ffffff;
+
+  /* Terminal do Marcos Code */
+  --term-bg: #fdf6e3;
+  --term-texto: #3f535a;
+  --term-suave: #52646b;
+
+  /* Código */
+  --cod-chave: #14578a;
+  --cod-texto: #17665f;
+  --cod-numero: #a8305f;
+  --cod-pontuacao: #3f535a;
+  --cod-comentario: #52646b;
+
+  /* Papel de parede */
+  --papel-1: #f1e9d0;
+  --papel-2: #f8f0d9;
+  --papel-cor: #4a9bd6;
+  --papel-cor-clara: #2f8fd0;
+  --papel-traco: rgba(26,111,174,0.16);
+
+  /* Janelas */
+  --janela-bg: #fdf6e3;
+  --janela-barra-bg: #e8e1cb;
+  --janela-barra-bg-inativa: #f6efdb;
+  --controle-fechar: #ed6a5e;
+  --controle-minimizar: #f4bf4f;
+  --controle-maximizar: #61c554;
+
+  /* Sombras */
+  --sombra-1: 0 1px 2px rgba(0,0,0,.12);
+  --sombra-2: 0 6px 18px rgba(0,0,0,.14);
+  --sombra-janela: 0 10px 30px rgba(0,0,0,.18);
+  --sombra-janela-ativa: 0 18px 50px rgba(0,0,0,.26);
+
+  /* Material: vidro das janelas e menus, vidro das barras, brilho das quinas e canto dos botões */
+  --vidro: none;
+  --vidro-barra: blur(24px);
+  --brilho: 0 0 transparent;
+  --raio-botao: 8px;
+}

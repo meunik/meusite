@@ -17,7 +17,7 @@ export default async (pagina) => {
   await visitar('tema=light&papel=aurora&so=macos'); const visual = await html()
   conferir('tema, papel e so', visual.tema === 'light' && visual.papel === 'aurora' && visual.so === 'macos', visual)
   await visitar('tema=x&papel=../a&so=constructor'); const padrao = await html()
-  conferir('valores inválidos caem no padrão, e o link anterior não ficou guardado', padrao.tema === 'seilaColor' && padrao.papel === 'grade' && ['windows', 'macos', 'linux'].includes(padrao.so), padrao)
+  conferir('valores inválidos caem no padrão, e o link anterior não ficou guardado', padrao.tema === 'seilaColor' && padrao.papel === 'aurora' && ['windows', 'macos', 'linux'].includes(padrao.so), padrao)
   await visitar('abrir=vscode&vscode.arquivo=Setup.json')
   conferir('vscode.arquivo', (await r.ordem('Arquivos abertos')).includes('Setup.json'), await r.ordem('Arquivos abertos'))
   await visitar('abrir=impressao&impressao.layout=minimalista&impressao.ocultar=projetos,idiomas')

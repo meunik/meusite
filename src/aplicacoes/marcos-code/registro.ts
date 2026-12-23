@@ -6,7 +6,7 @@ export default {
   icone: 'app:marcos-code',
   componente: () => import('./MarcosCode.vue'),
   largura: 780,
-  altura: 540,
+  altura: 640,
   larguraMinima: 420,
   alturaMinima: 320,
   apelidos: ['chat'],

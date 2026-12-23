@@ -14,6 +14,7 @@ const COLUNA_DE_ICONES = 112
 const LARGURA_CONFORTAVEL = 640
 const PARTE_DA_LARGURA = 0.78
 const PARTE_DA_ALTURA = 0.82
+const PARTE_DA_ALTURA_AMPLA = 0.95
 /** Abaixo disto nenhum canto deixa à mostra um pedaço útil da janela em foco. */
 const LARGURA_PARA_ESCOLHER_CANTO = 1200
 
@@ -43,9 +44,10 @@ function medirCascata(area: Area, icones: LadoDosIcones) {
 /** O tamanho do registro, até onde a área deixa. */
 function tamanhoInicial(area: Area, app: DefinicaoApp, larguraMaxima: number): Area {
   const minimo = minimoQueCabe(minimoDe(app), area)
+  const parteDaAltura = app.ampla ? PARTE_DA_ALTURA_AMPLA : PARTE_DA_ALTURA
   return {
     largura: Math.round(Math.max(minimo.largura, Math.min(app.largura, larguraMaxima))),
-    altura: Math.round(Math.max(minimo.altura, Math.min(app.altura, area.altura * PARTE_DA_ALTURA)))
+    altura: Math.round(Math.max(minimo.altura, Math.min(app.altura, area.altura * parteDaAltura)))
   }
 }
 

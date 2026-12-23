@@ -23,13 +23,13 @@ const cantos = computed(() => (pele.janela.formato === 'retangular' ? 'rounded-p
   <!-- `data-tema` aqui dentro: a miniatura usa as cores de verdade do tema que ela mostra. -->
   <span class="absolute inset-0 flex flex-col" :data-tema="tema" :data-tema-tipo="tipo" aria-hidden="true">
     <PapelDeParede :id="papel" miniatura />
-    <span v-if="pele.barraSuperior" class="relative h-2 bg-barra" />
+    <span v-if="pele.barraSuperior" class="relative h-2 bg-barra vidro-barra" />
     <span class="relative flex min-h-0 flex-1" :class="aoLado ? 'flex-row' : 'flex-col-reverse'">
-      <span class="flex items-center justify-center gap-1 bg-barra" :class="formaDaBarra">
+      <span class="flex items-center justify-center gap-1 bg-barra vidro-barra" :class="formaDaBarra">
         <span v-for="item in 4" :key="item" class="size-1.5 rounded-pilula" :class="item === 1 ? 'bg-destaque' : 'bg-icone-normal'" />
       </span>
       <span class="grid min-h-0 flex-1 place-items-center">
-        <span class="flex h-4/5 w-3/5 flex-col gap-1 overflow-hidden bg-janela shadow-leve" :class="cantos">
+        <span class="flex h-4/5 w-3/5 flex-col gap-1 overflow-hidden bg-janela vidro shadow-leve" :class="cantos">
           <span
             class="flex h-3 shrink-0 items-center gap-1 bg-janela-barra px-1.5"
             :class="{ 'justify-end': pele.janela.ladoDosControles === 'direita' }"

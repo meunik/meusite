@@ -27,8 +27,8 @@ afterEach(() => vi.unstubAllGlobals())
 describe('preferências', () => {
   it('sem nada guardado: padrões, e a pele do sistema do visitante', () => {
     const preferencias = novaVisita()
-    expect(preferencias).toMatchObject({ tema: 'seilaColor', papel: 'grade', preferenciaDePele: 'auto', pele: 'linux' })
-    expect(document.documentElement.dataset).toEqual({ tema: 'seilaColor', temaTipo: 'escuro', papel: 'grade', so: 'linux' })
+    expect(preferencias).toMatchObject({ tema: 'seilaColor', papel: 'aurora', preferenciaDePele: 'auto', pele: 'linux' })
+    expect(document.documentElement.dataset).toEqual({ tema: 'seilaColor', temaTipo: 'escuro', papel: 'aurora', so: 'linux' })
   })
 
   it('o que se escolhe vale na hora e volta na próxima visita', () => {
@@ -40,6 +40,14 @@ describe('preferências', () => {
     expect(novaVisita()).toMatchObject({
       tema: 'light', papel: 'ondas', preferenciaDePele: 'macos', pele: 'macos', ordemDaBarra: ['b', 'a'], ordemDosIcones: ['c', 'a']
     })
+  })
+
+  it('fixar e desafixar ficam guardados, e repetir desfaz', () => {
+    const primeira = novaVisita()
+    primeira.alternarFixacao('fotos')
+    primeira.alternarFixacao('impressao')
+    primeira.alternarFixacao('fotos')
+    expect(novaVisita().fixacaoTrocada).toEqual(['impressao'])
   })
 
   it('a URL ganha do guardado e não grava', () => {
@@ -61,8 +69,8 @@ describe('preferências', () => {
   })
 
   it.each(['{', '"xyz"', '[1,2]', 'null', '{"a":1}'])('lixo guardado (%s) não impede de abrir', (lixo) => {
-    for (const chave of ['tema', 'papel', 'pele', 'ordem.barra', 'ordem.icones']) guardado.set(`desktop.${chave}`, lixo)
-    expect(novaVisita()).toMatchObject({ tema: 'seilaColor', papel: 'grade', pele: 'linux', ordemDaBarra: [], ordemDosIcones: [] })
+    for (const chave of ['tema', 'papel', 'pele', 'ordem.barra', 'ordem.icones', 'barra.fixacao']) guardado.set(`desktop.${chave}`, lixo)
+    expect(novaVisita()).toMatchObject({ tema: 'seilaColor', papel: 'aurora', pele: 'linux', ordemDaBarra: [], ordemDosIcones: [], fixacaoTrocada: [] })
   })
 
   it('sem localStorage continua trocando', () => {

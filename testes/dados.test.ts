@@ -82,7 +82,7 @@ describe('nomeDaTecnologia', () => {
     ['devicon:css3', 'CSS3'],
     ['vscode-icons:file-type-light-json', 'JSON'],
     ['logos:google-play-icon', 'Google Play'],
-    ['logos:apple-app-store', 'Apple App Store'],
+    ['logos:apple-app-store', 'App Store'],
     ['devicon:lumen', 'Lumen'],
     ['constructor', 'Constructor']
   ])('%s vira %s', (icone, nome) => expect(nomeDaTecnologia(icone)).toBe(nome))

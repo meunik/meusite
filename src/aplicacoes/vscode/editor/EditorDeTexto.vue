@@ -17,7 +17,7 @@ const numeros = computed(() => texto.value.split('\n').map((_, indice) => indice
 <template>
   <div class="rolagem min-h-0 flex-1 bg-principal font-codigo text-pequeno">
     <div class="flex min-h-full w-max min-w-full bg-inherit">
-      <pre aria-hidden="true" class="sticky left-0 z-1 bg-inherit py-3 pl-3 text-right text-cod-comentario select-none">{{ numeros }}</pre>
+      <pre aria-hidden="true" class="sticky left-0 z-1 bg-inherit vidro py-3 pl-3 text-right text-cod-comentario select-none">{{ numeros }}</pre>
       <div class="relative flex-1">
         <!-- A quebra a mais: o <pre> ignora a última, e o campo não. -->
         <CodigoColorido

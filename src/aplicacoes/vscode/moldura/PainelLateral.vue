@@ -32,7 +32,7 @@ const titulo = computed(() => ATIVIDADES.find(({ id }) => id === ultimo.value)?.
     :id="ID_DO_PAINEL"
     :aria-label="titulo"
     class="flex min-h-0 flex-col border-r border-borda-secundaria bg-secundario"
-    :class="gaveta ? 'absolute inset-y-0 left-12 z-3 w-[min(300px,calc(100%-88px))] shadow-flutuante' : 'shrink-0'"
+    :class="gaveta ? 'absolute inset-y-0 left-12 z-3 w-[min(300px,calc(100%-88px))] shadow-flutuante vidro' : 'shrink-0'"
     :style="gaveta ? undefined : { width: `${largura}px` }"
   >
     <h3 class="flex h-9 shrink-0 items-center px-4 text-mini tracking-wider text-texto-principal uppercase">{{ titulo }}</h3>

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { opcoesDoItem } from '@/componentes/sistema/acoesDoItem'
 import { daBarra, emOrdem } from '@/componentes/sistema/listas'
 import { navegarNaGrade } from '@/componentes/sistema/navegarNaGrade'
 import type { DefinicaoApp } from '@/tipos/aplicacoes'
@@ -19,8 +20,30 @@ describe('itens da barra', () => {
     expect(ids(daBarra(apps, [janela('x', 'fechando'), janela('nada')]))).toEqual(['a', 'b'])
   })
 
+  it('o que se desafixou sai (mas aparece aberto), e o que se fixou fica', () => {
+    expect(ids(daBarra(apps, [], ['a', 'y', 'inventado']))).toEqual(['b', 'y'])
+    expect(ids(daBarra(apps, [janela('a')], ['a']))).toEqual(['b', 'a'])
+  })
+
   it('ordem guardada com id inventado, repetido e faltando', () => {
     expect(ids(emOrdem(['b', 'inventado', 'b', 'x'], apps))).toEqual(['b', 'x', 'a', 'y'])
+  })
+})
+
+describe('menu do botão direito', () => {
+  const opcoes = (...args: Parameters<typeof opcoesDoItem>) => opcoesDoItem(...args).map(({ id }) => id)
+  it.each([
+    [null, true, ['abrir', 'desafixar']],
+    ['normal', true, ['maximizar', 'minimizar', 'desafixar', 'fechar']],
+    ['maximizada', false, ['restaurar', 'minimizar', 'fixar', 'fechar']],
+    ['minimizada', true, ['restaurar', 'maximizar', 'desafixar', 'fechar']]
+  ] as const)('janela %s, fixo %s', (estado, fixo, esperado) => {
+    expect(opcoes(estado, fixo)).toEqual(esperado)
+  })
+
+  it('no celular não há o que maximizar', () => {
+    expect(opcoes('maximizada', true, true)).toEqual(['minimizar', 'desafixar', 'fechar'])
+    expect(opcoes('minimizada', true, true)).toEqual(['restaurar', 'desafixar', 'fechar'])
   })
 })
 

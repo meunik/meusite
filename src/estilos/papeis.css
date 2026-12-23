@@ -48,33 +48,33 @@
 
 /* Aurora: duas cortinas de luz. */
 .papel[data-papel="aurora"] { background: linear-gradient(var(--papel-1) 20%, var(--papel-2)); }
-.papel[data-papel="aurora"]::before { background: linear-gradient(90deg, color-mix(in srgb, var(--destaque-escuro) 40%, transparent), color-mix(in srgb, var(--destaque) 44%, transparent) 60%, color-mix(in srgb, var(--destaque) 24%, transparent)); }
-.papel[data-papel="aurora"]::after { background: linear-gradient(90deg, color-mix(in srgb, var(--destaque) 8%, transparent), color-mix(in srgb, var(--destaque-claro) 22%, transparent) 70%, color-mix(in srgb, var(--destaque) 20%, transparent)); }
+.papel[data-papel="aurora"]::before { background: linear-gradient(90deg, color-mix(in srgb, var(--destaque-escuro) 40%, transparent), color-mix(in srgb, var(--papel-cor) 44%, transparent) 60%, color-mix(in srgb, var(--papel-cor) 24%, transparent)); }
+.papel[data-papel="aurora"]::after { background: linear-gradient(90deg, color-mix(in srgb, var(--papel-cor) 8%, transparent), color-mix(in srgb, var(--papel-cor-clara) 22%, transparent) 70%, color-mix(in srgb, var(--papel-cor) 20%, transparent)); }
 
 /* Montanhas: serras com neblina; a da frente tem quase a cor do fundo. */
 .papel[data-papel="montanhas"] { background: linear-gradient(var(--papel-1), var(--papel-2) 60%); }
-.papel[data-papel="montanhas"]::before { background: linear-gradient(color-mix(in srgb, var(--destaque) 40%, transparent) 38%, color-mix(in srgb, var(--destaque-escuro) 18%, transparent) 82%); }
+.papel[data-papel="montanhas"]::before { background: linear-gradient(color-mix(in srgb, var(--papel-cor) 40%, transparent) 38%, color-mix(in srgb, var(--destaque-escuro) 18%, transparent) 82%); }
 .papel[data-papel="montanhas"]::after { background: linear-gradient(color-mix(in srgb, var(--destaque-escuro) 22%, var(--papel-1)) 64%, var(--papel-1) 94%); }
 
 /* Horizonte: sol fatiado sobre um chão em perspectiva. */
 .papel[data-papel="horizonte"] { background: linear-gradient(var(--papel-1) 30%, var(--papel-2) 62%, var(--papel-1)); }
-.papel[data-papel="horizonte"]::before { background: linear-gradient(color-mix(in srgb, var(--destaque) 44%, transparent) 26%, color-mix(in srgb, var(--destaque-escuro) 30%, transparent) 62%); }
-.papel[data-papel="horizonte"]::after { background: linear-gradient(color-mix(in srgb, var(--destaque) 10%, transparent) 62%, color-mix(in srgb, var(--destaque) 34%, transparent)); }
+.papel[data-papel="horizonte"]::before { background: linear-gradient(color-mix(in srgb, var(--papel-cor) 44%, transparent) 26%, color-mix(in srgb, var(--destaque-escuro) 30%, transparent) 62%); }
+.papel[data-papel="horizonte"]::after { background: linear-gradient(color-mix(in srgb, var(--papel-cor) 10%, transparent) 62%, color-mix(in srgb, var(--papel-cor) 34%, transparent)); }
 
 /* Constelação: estrelas ligadas por linhas finas. */
 .papel[data-papel="constelacao"] { background: radial-gradient(90% 90% at 70% 20%, var(--papel-2), var(--papel-1)); }
-.papel[data-papel="constelacao"]::before { background: color-mix(in srgb, var(--destaque) 26%, transparent); }
-.papel[data-papel="constelacao"]::after { background: color-mix(in srgb, var(--destaque-claro) 50%, transparent); }
+.papel[data-papel="constelacao"]::before { background: color-mix(in srgb, var(--papel-cor) 26%, transparent); }
+.papel[data-papel="constelacao"]::after { background: color-mix(in srgb, var(--papel-cor-clara) 50%, transparent); }
 
 /* Código: a silhueta de um arquivo aberto. */
 .papel[data-papel="codigo"] { background: linear-gradient(140deg, var(--papel-2), var(--papel-1) 70%); }
 .papel[data-papel="codigo"]::before { background: var(--papel-traco); }
-.papel[data-papel="codigo"]::after { background: color-mix(in srgb, var(--destaque) 30%, transparent); }
+.papel[data-papel="codigo"]::after { background: color-mix(in srgb, var(--papel-cor) 30%, transparent); }
 
 /* Circuito: trilhas saindo de um chip com a marca. */
 .papel[data-papel="circuito"] { background: radial-gradient(70% 80% at 50% 50%, var(--papel-2), var(--papel-1)); }
-.papel[data-papel="circuito"]::before { background: radial-gradient(75% 85% at 50% 50%, color-mix(in srgb, var(--destaque) 20%, transparent), color-mix(in srgb, var(--destaque) 4%, transparent)); }
-.papel[data-papel="circuito"]::after { background: radial-gradient(75% 85% at 50% 50%, color-mix(in srgb, var(--destaque) 36%, transparent), color-mix(in srgb, var(--destaque) 8%, transparent)); }
+.papel[data-papel="circuito"]::before { background: radial-gradient(75% 85% at 50% 50%, color-mix(in srgb, var(--papel-cor) 20%, transparent), color-mix(in srgb, var(--papel-cor) 4%, transparent)); }
+.papel[data-papel="circuito"]::after { background: radial-gradient(75% 85% at 50% 50%, color-mix(in srgb, var(--papel-cor) 36%, transparent), color-mix(in srgb, var(--papel-cor) 8%, transparent)); }
 /* Na miniatura os traços finos sumiriam: mostra só um pedaço da figura. */
 .papel:is([data-papel="constelacao"], [data-papel="circuito"])[data-miniatura]::before,
 .papel:is([data-papel="constelacao"], [data-papel="circuito"])[data-miniatura]::after { mask-size: 200% auto; }

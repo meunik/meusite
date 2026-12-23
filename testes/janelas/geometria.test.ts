@@ -44,6 +44,10 @@ describe('posição inicial', () => {
     expect([largura, altura]).toEqual([1170, 574])
     expect([x, y]).toEqual([165, 63])
   })
+  it('a ampla (o Currículo) nasce com até 95% da altura', () => {
+    expect(posicaoInicial({ largura: 1920, altura: 1032 }, aplicacoes[2], 0)).toMatchObject({ largura: 1200, altura: 980 })
+    expect(posicaoInicial({ largura: 1440, altura: 852 }, aplicacoes[2], 0)).toMatchObject({ altura: 809 })
+  })
   it('poupa a coluna de ícones, do lado da pele, quando cabe', () => {
     expect(posicaoInicial(area, aplicacoes[3], 1).x).toBe(112)
     expect(posicaoInicial(area, aplicacoes[3], 1, 'direita').x).toBe(16)

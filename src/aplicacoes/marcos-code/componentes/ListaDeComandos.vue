@@ -13,7 +13,7 @@ watch(() => escolhido, (indice) => itens.value?.[indice]?.scrollIntoView({ block
 <template>
   <ul
     :id="id"
-    class="rolagem absolute inset-x-3 bottom-[calc(100%+6px)] z-10 max-h-[min(264px,50cqh)] rounded-medio border border-borda-destaque bg-principal p-1 shadow-flutuante @min-[520px]:inset-x-4"
+    class="rolagem absolute inset-x-3 bottom-[calc(100%+6px)] z-10 max-h-[min(264px,50cqh)] rounded-medio border border-borda-destaque bg-menu vidro p-1 shadow-flutuante @min-[520px]:inset-x-4"
     role="listbox"
     aria-label="Comandos"
   >

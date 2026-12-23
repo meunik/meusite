@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { it } from 'vitest'
 import { DADOS } from '@/dados'
 import { FERRAMENTAS } from '@/cerebro/catalogo'
+import { temas } from '@/sistema/temas'
 import { FERRAMENTAS_DE_CONVERSA } from '@/cerebro/catalogo/conversa'
 import { Cerebro, abrir, app, c, cv, falar, hab, janelas, semHtml, semRotulo } from './apoio'
 import { ROTEIRO, VARIACOES, VISITANTES } from './frases'
@@ -44,6 +45,13 @@ it('CA-25 tema que não existe', async () => {
   })
   assert.equal(r.acoes.length, 0)
   for (const nome of ['Matrix', 'SeilaColor', 'Light', 'Dracula']) assert.ok(r.texto.includes(nome), nome)
+})
+
+it('cada tema do site atende pelo nome', async () => {
+  const pedidos = [['coloca o tema liquid glass', 'liquidGlass'], ['muda pro solarized light', 'solarized'], ['quero o tema dracula', 'dracula'], ['muda pro tema light', 'light']]
+  for (const [frase, id] of pedidos) {
+    assert.deepEqual(semRotulo((await falar(frase, { tema: 'seilaColor', temas: [...temas] })).acoes), [{ tipo: 'tema', id }], frase)
+  }
 })
 
 it('tema já em uso não gera ação', async () => {

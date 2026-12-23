@@ -19,7 +19,7 @@ const HALO = 'relative isolate before:absolute before:-inset-6 before:-z-1 befor
 const CLASSES = {
   lado: 'sobre-papel md:flex-row md:items-center md:gap-12 md:text-left',
   centro: 'sobre-papel',
-  cartao: 'text-texto-titulo md:before:hidden md:rounded-grande md:bg-cartao md:px-16 md:py-12 md:shadow-janela'
+  cartao: 'text-texto-titulo md:before:hidden md:rounded-grande md:bg-cartao md:vidro md:px-16 md:py-12 md:shadow-janela'
 }
 const centrado = computed(() => ['justify-center', disposicao === 'lado' && 'md:justify-start'])
 </script>

@@ -59,6 +59,10 @@
   white-space: nowrap;
 }
 
+/* O material do tema: vidro no Liquid Glass, nada nos outros. Só em quem fica por cima de outra coisa. */
+@utility vidro { backdrop-filter: var(--vidro); }
+@utility vidro-barra { backdrop-filter: var(--vidro-barra); }
+
 /* Texto por cima do papel de parede. */
 @utility sobre-papel {
   color: var(--texto-sobre-papel);

@@ -15,7 +15,7 @@ export const papeis = [
 ] as const satisfies readonly { id: string; nome: string }[]
 
 export type IdPapel = (typeof papeis)[number]['id']
-export const PAPEL_PADRAO: IdPapel = 'grade'
+export const PAPEL_PADRAO: IdPapel = 'aurora'
 
 export function ehPapel(valor: unknown): valor is IdPapel {
   return papeis.some((papel) => papel.id === valor)

@@ -56,9 +56,32 @@ export function sobrepor(cima: Cor, baixo: Cor): Cor {
   return { r: canal('r'), g: canal('g'), b: canal('b'), a: 1 }
 }
 
-/** Pilha de fundos, do de baixo (opaco) para o de cima. */
-export function empilhar(tokens: Tokens, nomes: string[]): Cor {
-  return nomes.map((nome) => lerCor(`var(${nome})`, tokens)).reduce((baixo, cima) => sobrepor(cima, baixo))
+const VIDROS = ['--janela-bg', '--bg-menu']
+
+/** O que pode estar atrás do vidro: na barra, só o papel; na janela e no menu, do preto ao branco, já escurecidos. */
+function atrasDoVidro(tokens: Tokens, naBarra: boolean): Cor[] {
+  const [papel1, papel2, cor] = ['--papel-1', '--papel-2', '--papel-cor'].map((nome) => lerCor(`var(${nome})`, tokens))
+  if (naBarra) return [papel1, papel2, sobrepor({ ...cor, a: 0.5 }, papel2)]
+  const brilhos = [...valorDe(tokens, '--vidro').matchAll(/brightness\(([\d.]+)\)/g)].map(([, valor]) => Number(valor))
+  const branco = brilhos.reduce((tom, brilho) => Math.min(255, tom * brilho), 255)
+  return [0, branco].map((tom) => ({ r: tom, g: tom, b: tom, a: 1 }))
+}
+
+/**
+ * Pilha de fundos, do de baixo para o de cima. Opaca, dá uma cor só; translúcida (vidro), dá uma por extremo do que
+ * pode estar atrás, e o que não é vidro por si está dentro de uma janela.
+ */
+export function empilhar(tokens: Tokens, nomes: string[]): Cor[] {
+  const pilha = nomes.map((nome) => lerCor(`var(${nome})`, tokens))
+  if (pilha[0].a === 1) return [pilha.reduce((baixo, cima) => sobrepor(cima, baixo))]
+  const naBarra = nomes[0] === '--bg-barra'
+  const janela = naBarra || VIDROS.includes(nomes[0]) ? [] : [lerCor('var(--janela-bg)', tokens)]
+  return atrasDoVidro(tokens, naBarra).map((fundo) => [...janela, ...pilha].reduce((baixo, cima) => sobrepor(cima, baixo), fundo))
+}
+
+/** O menor contraste do texto entre os fundos possíveis. */
+export function piorContraste(texto: Cor, fundos: Cor[]): number {
+  return Math.min(...fundos.map((fundo) => contraste(texto, fundo)))
 }
 
 function luminancia({ r, g, b }: Cor): number {
