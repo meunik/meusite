@@ -58,7 +58,7 @@ src/
   stores/            Pinia: janelas, preferências, bloqueio, conversa, avisos, GitHub
   tipos/  utilitarios/
   vitrine/           catálogo dos componentes, só em desenvolvimento
-ferramentas/         captura, padrões, dados, ícones, deploy e roteiros de navegador
+ferramentas/         captura, padrões, ícones, deploy e roteiros de navegador
 testes/              Vitest
 public/              arquivos servidos como estão (ícone da página)
 esboco/              a referência visual, em HTML puro
@@ -139,13 +139,9 @@ Acrescente o id ao tipo `Pele` (`src/tipos/sistema.ts`), a definição em `src/s
 
 ## Atualizar os dados
 
-Currículo, setup e aplicações ficam em `src/dados/json/`, copiados da API pública do site:
+Currículo, setup e aplicações ficam em `src/dados/json/`. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
 
-```
-npm run dados:atualizar
-```
-
-Só lê a API. Se alguma resposta vier com formato inesperado, não grava nada. Revise com `git diff`; ícone novo que não exista nos conjuntos faz o teste falhar. O currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
+O teste aponta campo obrigatório vazio ou fora do formato e ícone que não exista nos conjuntos. Ele também pergunta ao chat sobre cada nome que está nos dados. Os testes de `testes/cerebro/` usam uma foto fixa dos dados (`testes/cerebro/fatos/`), que não precisa acompanhar as mudanças.
 
 ## O Marcos Code
 

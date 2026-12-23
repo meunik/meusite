@@ -1,6 +1,5 @@
 /**
- * Tipos dos dados, iguais aos da API pública (`api.marcospaulo.dev`),
- * em modo estrito, sem login e sem a árvore de arquivos.
+ * Tipos dos dados de `src/dados/json/`, em modo estrito.
  */
 
 /** Campos que o MongoDB/Mongoose adiciona a todo documento. */
@@ -152,7 +151,7 @@ export interface Setup extends CamposMongo {
 
 /* ----------------------------- Aplicações ---------------------------- */
 
-/** Recurso "server" da API. O id da aplicação é a primeira parte do `hostname`. */
+/** Item de `aplicacoes.json`. O id da aplicação é a primeira parte do `hostname`. */
 export interface AplicacaoPublicada extends CamposMongo {
   id: string
   hostname: string

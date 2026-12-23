@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 const EXCECOES = [
   { regra: 'cor', onde: /^src\/estilos\/temas\//, motivo: 'é onde as cores são definidas' },
   { regra: 'cor', onde: /^src\/icones\/desenhos\//, motivo: 'desenho próprio tem as suas cores' },
-  { regra: 'cor', onde: /^src\/dados\/json\//, motivo: 'dado que vem da API' },
+  { regra: 'cor', onde: /^src\/dados\/json\//, motivo: 'dado, não estilo' },
   { regra: 'cor', onde: /^src\/aplicacoes\/impressao\/folha\/folha\.css$/, motivo: 'a folha A4 é papel branco em qualquer tema' },
   { regra: 'borda', onde: /^src\/aplicacoes\/vscode\//, motivo: 'copia o visual do VSCode' },
   { regra: 'borda', onde: /^src\/aplicacoes\/marcos-code\//, motivo: 'o interior do terminal segue o Claude Code' },

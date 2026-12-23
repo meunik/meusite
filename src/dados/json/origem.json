@@ -1,9 +1,0 @@
-{
-  "api": "https://api.marcospaulo.dev/api",
-  "baixadoEm": "2026-12-22T19:37:04.996Z",
-  "sha256": {
-    "curriculo": "a5bf96cc6e6d4834ad375d296ffde141c2623d359fc7740345577056f3f375c6",
-    "setup": "b53e3d7660914bc3ae21942ef817c84cb873b8c4698cfae47975cb03943a189f",
-    "aplicacoes": "305abc4409f2c77baaa55357be2a9bf5156778117fb826fc15a5a4664ec8a75f"
-  }
-}

@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
+import { pluginFatosFixos } from './ferramentas/plugin-fatos-fixos'
 import { pluginIcones } from './ferramentas/plugin-icones'
 
 /** As de `src/componentes/conteudo/motorDeRealce.ts`. Faltar uma aqui não quebra nada. */
@@ -18,5 +19,11 @@ export default defineConfig({
     include: ['highlight.js/lib/core', ...LINGUAGENS.map((nome) => `highlight.js/lib/languages/${nome}`)]
   },
   // Sem o include o vitest pega esboco/testes/*.test.mjs.
-  test: { include: ['testes/**/*.test.ts'], environment: 'node' }
+  test: {
+    environment: 'node',
+    projects: [
+      { extends: true, test: { name: 'site', include: ['testes/**/*.test.ts'], exclude: ['testes/cerebro/**'] } },
+      { extends: true, plugins: [pluginFatosFixos()], test: { name: 'chat', include: ['testes/cerebro/**/*.test.ts'] } }
+    ]
+  }
 })

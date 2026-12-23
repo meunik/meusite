@@ -4,7 +4,6 @@ import { presenca } from '@/cerebro/texto/presenca'
 import { cargoDe } from '@/cerebro/conhecimento/nomes'
 import { ATUAL, B2, EMP, OFICIO, tituloDe } from './apoio'
 import { conversar } from './conversar'
-import { FAMILIAS } from './nomesDosDados'
 
 /** Negar, ou dizer que não sabe, algo que está nos dados. "Não informa nível" é outra coisa, e fica de fora. */
 const NEGA =
@@ -12,17 +11,6 @@ const NEGA =
 const CONFIRMA = /(^|\n)(sim|consta, sim|exato|isso mesmo)\b/i
 
 const falaDe = async (conversa: string) => (await conversar(conversa.split(' -> '))).ultimo.texto.replace(/\*\*/g, '')
-
-for (const [familia, casos] of Object.entries(FAMILIAS))
-  it(`${familia}: ${casos.length} perguntas sobre o que está nos dados, e nenhuma é negada`, async () => {
-    const falhas: string[] = []
-    for (const { conversa, traz } of casos) {
-      const texto = await falaDe(conversa)
-      const problema = texto.match(NEGA)?.[0] ?? (traz.some((t) => texto.includes(t)) ? null : 'fora do assunto')
-      if (problema) falhas.push(`[${problema.trim()}] ${conversa} => ${texto.replace(/\n/g, ' / ').slice(0, 170)}`)
-    }
-    assert.equal(falhas.length, 0, `${falhas.length} de ${casos.length}\n${falhas.join('\n')}`)
-  })
 
 /* ---------- O inverso: o que não está em lugar nenhum nunca é confirmado ---------- */
 

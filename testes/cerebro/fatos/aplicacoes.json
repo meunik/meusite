@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "6959eca1b938a3c46a5044e1",
+    "id": "cf_fileshare.marcospaulo.dev",
+    "hostname": "fileshare.marcospaulo.dev",
+    "nome": "FileShare",
+    "url": "https://fileshare.marcospaulo.dev",
+    "icone": "1765055625336.png",
+    "corFundo": null,
+    "posicao": 2,
+    "novo": false,
+    "personalizado": false,
+    "createdAt": "2026-01-04T04:29:21.591Z",
+    "updatedAt": "2026-01-04T04:29:21.591Z",
+    "__v": 0
+  },
+  {
+    "_id": "6959eca1b938a3c46a5044e5",
+    "id": "cf_yd.marcospaulo.dev",
+    "hostname": "yd.marcospaulo.dev",
+    "nome": "YouTube Downloader",
+    "url": "https://yd.marcospaulo.dev",
+    "icone": "1765055250293.png",
+    "corFundo": null,
+    "posicao": 4,
+    "novo": false,
+    "personalizado": false,
+    "createdAt": "2026-01-04T04:29:21.594Z",
+    "updatedAt": "2026-01-04T04:29:21.594Z",
+    "__v": 0
+  },
+  {
+    "_id": "6959eca1b938a3c46a5044e8",
+    "id": "cf_qr.marcospaulo.dev",
+    "hostname": "qr.marcospaulo.dev",
+    "nome": "QR Code Generator",
+    "url": "https://qr.marcospaulo.dev",
+    "icone": "1765055036423.png",
+    "corFundo": null,
+    "posicao": 5,
+    "novo": false,
+    "personalizado": false,
+    "createdAt": "2026-01-04T04:29:21.596Z",
+    "updatedAt": "2026-01-04T04:29:21.596Z",
+    "__v": 0
+  }
+]

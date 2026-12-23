@@ -1,0 +1,129 @@
+{
+  "_id": "6959eca1b938a3c46a5044de",
+  "cpu": {
+    "nome": "Intel Core i7-13700F",
+    "icone": "mdi:cpu-64-bit",
+    "cor": "blue"
+  },
+  "placaMae": {
+    "nome": "ASUS TUF GAMING B760M-PLUS WIFI II",
+    "socket": "LGA1700",
+    "icone": "mdi:memory",
+    "cor": "yellow"
+  },
+  "memoriaRam": {
+    "quantidade": "64GB",
+    "detalhes": "2x32GB Dual-Channel DDR5 5200MHz Corsair Vengeance",
+    "icone": "mdi:expansion-card",
+    "cor": "green"
+  },
+  "video": {
+    "gpu": {
+      "nome": "AMD Radeon RX 6750 XT",
+      "fabricante": "MSI",
+      "icone": "mdi:expansion-card-variant",
+      "cor": "red"
+    },
+    "monitores": [
+      {
+        "nome": "LG ULTRAWIDE 29UM69G",
+        "tamanho": "29\"",
+        "tipo": "IPS",
+        "taxa": "75Hz",
+        "resolucao": "2560x1080@60Hz",
+        "icone": "mdi:monitor"
+      },
+      {
+        "nome": "AOC 24B1XHM",
+        "tamanho": "23.8\"",
+        "tipo": "LED",
+        "resolucao": "1920x1080@60Hz",
+        "icone": "mdi:monitor"
+      }
+    ]
+  },
+  "armazenamento": [
+    {
+      "tipo": "M.2",
+      "capacidade": "931GB",
+      "modelo": "SSD Kingston Fury Renegade M.2 2280 NVMe",
+      "icone": "mdi:expansion-card"
+    },
+    {
+      "tipo": "M.2",
+      "capacidade": "447GB",
+      "modelo": "Western Digital WDC WDS480G2G0C-00AJM0",
+      "icone": "mdi:expansion-card"
+    },
+    {
+      "tipo": "SSD",
+      "capacidade": "223GB",
+      "modelo": "KINGSTON SUV400S37240G",
+      "icone": "mdi:harddisk"
+    },
+    {
+      "tipo": "HD",
+      "capacidade": "931GB",
+      "modelo": "Seagate ST1000LM024 HN-M101MBB",
+      "icone": "mdi:harddisk"
+    },
+    {
+      "tipo": "HD",
+      "capacidade": "931GB",
+      "modelo": "Seagate ST1000LM024 HN-M101MBB",
+      "icone": "mdi:harddisk"
+    }
+  ],
+  "perifericos": [
+    {
+      "nome": "Mouse sem fio Corsair Harpoon RGB Wireless",
+      "categoria": "mouse",
+      "icone": "mdi:mouse"
+    },
+    {
+      "nome": "Teclado Corsair K55 RGB",
+      "categoria": "teclado",
+      "icone": "mdi:keyboard"
+    },
+    {
+      "nome": "Cadeira Gamer Terabyte Style",
+      "categoria": "cadeira",
+      "cor": "Azul",
+      "icone": "mdi:office-chair"
+    },
+    {
+      "nome": "Headphone bluetooth W830BT Edifier",
+      "categoria": "audio",
+      "cor": "preto",
+      "icone": "mdi:headphones"
+    },
+    {
+      "nome": "Microfone HyperX QuadCast S",
+      "categoria": "microfone",
+      "icone": "mdi:microphone"
+    },
+    {
+      "nome": "Monitor de Áudio EDIFIER R2850DB",
+      "categoria": "audio",
+      "detalhes": "Bluetooth 150W RMS",
+      "icone": "mdi:speaker"
+    }
+  ],
+  "outrosDispositivos": [
+    {
+      "nome": "MacBook Air M2",
+      "tipo": "Notebook",
+      "detalhes": "Apple Silicon M2, 8GB RAM",
+      "icone": "mdi:laptop"
+    },
+    {
+      "nome": "Galaxy Tab S6",
+      "tipo": "Tablet",
+      "detalhes": "Samsung",
+      "icone": "mdi:tablet"
+    }
+  ],
+  "createdAt": "2026-01-04T04:29:21.582Z",
+  "updatedAt": "2026-01-04T04:29:21.582Z",
+  "__v": 0
+}

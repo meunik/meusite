@@ -1,52 +1,57 @@
-import { createHash } from 'node:crypto'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import vm from 'node:vm'
 import { describe, expect, it } from 'vitest'
 import { DADOS } from '@/dados'
 import { nomeDaTecnologia } from '@/dados/tecnologias'
 
 const caminho = (relativo: string) => fileURLToPath(new URL(relativo, import.meta.url))
-const lerJson = (arquivo: string) => JSON.parse(readFileSync(arquivo, 'utf8'))
 
-const pastaDosJson = caminho('../src/dados/json/')
-const pastaDaFase1 = caminho('../.ai/desktop/dados/')
-const esboco = caminho('../esboco/js/dados.js')
-const origem = lerJson(`${pastaDosJson}origem.json`)
-/** Depois da primeira atualização pela API, a pasta da fase 1 deixa de ser a referência. Ela fica fora do git: sem ela, os 3 casos são pulados. */
-const DIA_DESTA_FASE = '2026-12-22'
-const daFase1 = origem.baixadoEm.startsWith(DIA_DESTA_FASE)
+/** O que a tela e o chat precisam: 'texto', 'texto?' (pode faltar ou ficar vazio); [item] é lista com ao menos um. */
+type Formato = string | [Formato] | { [chave: string]: Formato }
 
-const ARQUIVOS = [['curriculo', 'curriculo'], ['setup', 'setup'], ['aplicacoes', 'servers']] as const
+const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes', Formato> = {
+  curriculo: {
+    informacoesPessoais: { nome: 'texto', sobreNome: 'texto', cargo: 'texto', email: 'texto', foto: 'texto', resumo: 'texto' },
+    links: [{ tipo: 'texto', titulo: 'texto', url: 'texto?', icone: 'texto?' }],
+    habilidades: [{ categoria: 'texto' }],
+    experiencia: [{ cargo: 'texto', empresa: 'texto', periodo: 'texto', descricao: 'texto' }],
+    formacao: [{ curso: 'texto', instituicao: 'texto', periodo: 'texto?', status: 'texto?' }],
+    projetos: [{ nome: 'texto', descricao: 'texto', url: 'texto?' }],
+    idiomas: [{ idioma: 'texto', nivel: 'texto' }]
+  },
+  setup: {
+    cpu: { nome: 'texto' },
+    placaMae: { nome: 'texto' },
+    memoriaRam: { quantidade: 'texto' },
+    video: { gpu: { nome: 'texto' }, monitores: [{ nome: 'texto' }] },
+    armazenamento: [{ tipo: 'texto', capacidade: 'texto' }],
+    perifericos: [{ nome: 'texto', categoria: 'texto' }],
+    outrosDispositivos: [{ nome: 'texto' }]
+  },
+  aplicacoes: [{ id: 'texto', nome: 'texto', url: 'texto', icone: 'texto' }]
+}
 
-describe('JSON dos dados', () => {
-  it.each(ARQUIVOS)('%s bate com a soma de origem.json', (nome) => {
-    const texto = JSON.stringify(lerJson(`${pastaDosJson}${nome}.json`))
-    expect(createHash('sha256').update(texto).digest('hex')).toBe(origem.sha256[nome])
-  })
-
-  it.runIf(daFase1 && existsSync(pastaDaFase1)).each(ARQUIVOS)('%s é igual ao da fase 1, na mesma ordem', (nome, arquivo) => {
-    expect(JSON.stringify(DADOS[nome])).toBe(JSON.stringify(lerJson(`${pastaDaFase1}${arquivo}.json`)))
-  })
-})
+/** Lista os campos fora do formato, com o caminho de cada um. */
+function problemas(valor: unknown, formato: Formato, onde: string): string[] {
+  if (typeof formato === 'string') {
+    if (formato.endsWith('?')) return valor == null || typeof valor === 'string' ? [] : [`${onde}: esperava um texto`]
+    return typeof valor === 'string' && valor.trim() ? [] : [`${onde}: falta o texto`]
+  }
+  if (Array.isArray(formato)) {
+    if (!Array.isArray(valor) || !valor.length) return [`${onde}: esperava uma lista com itens`]
+    return valor.flatMap((item, indice) => problemas(item, formato[0], `${onde}[${indice}]`))
+  }
+  const objeto = (valor ?? {}) as Record<string, unknown>
+  return Object.entries(formato).flatMap(([chave, dentro]) => problemas(objeto[chave], dentro, `${onde}.${chave}`))
+}
 
 describe('DADOS', () => {
-  it.runIf(daFase1 && existsSync(esboco))('tem o mesmo conteúdo de window.DADOS do esboço', () => {
-    const janela: Record<string, unknown> = {}
-    vm.runInNewContext(readFileSync(esboco, 'utf8'), { window: janela, globalThis: janela })
-    expect(janela.DADOS).toBeDefined()
-    expect(JSON.stringify(DADOS)).toBe(JSON.stringify(janela.DADOS))
+  it.each(['curriculo', 'setup', 'aplicacoes'] as const)('%s tem o formato que a tela e o chat esperam', (nome) => {
+    expect(problemas(DADOS[nome], FORMATOS[nome], nome)).toEqual([])
   })
 
-  it('tem o formato mínimo', () => {
-    const { curriculo, setup, aplicacoes } = DADOS
-    expect(curriculo.informacoesPessoais.nome).toBeTruthy()
-    expect(curriculo.informacoesPessoais.cargo).toBeTruthy()
-    for (const lista of [curriculo.links, curriculo.habilidades, curriculo.experiencia, curriculo.formacao, curriculo.projetos, curriculo.idiomas]) {
-      expect(lista.length).toBeGreaterThan(0)
-    }
-    expect(setup.cpu?.nome).toBeTruthy()
-    for (const app of aplicacoes) expect(app.url).toMatch(/^https:\/\//)
+  it('toda aplicação abre por https', () => {
+    for (const app of DADOS.aplicacoes) expect(app.url).toMatch(/^https:\/\//)
   })
 
   it('github bate com o currículo', () => {

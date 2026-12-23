@@ -4,8 +4,8 @@ import setup from './json/setup.json'
 import aplicacoes from './json/aplicacoes.json'
 
 /**
- * A única fonte de fatos sobre o Marcos. Os JSON são cópia fiel da API: não se editam à mão,
- * atualizam-se com `npm run dados:atualizar`.
+ * A única fonte de fatos sobre o Marcos. Para mudar um fato, edite o JSON dele em `json/`
+ * e rode `npm run test`.
  */
 
 /** Congela até o fundo: ninguém muda um fato em tempo de execução. */
