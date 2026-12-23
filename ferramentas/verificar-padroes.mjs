@@ -26,6 +26,8 @@ const DEPENDENCIAS = new Set([
   '@tailwindcss/vite', 'highlight.js', 'pinia', 'tailwindcss', 'vue', '@iconify-json/devicon', '@iconify-json/grommet-icons',
   '@iconify-json/logos', '@iconify-json/lucide', '@iconify-json/material-icon-theme', '@iconify-json/mdi', '@iconify-json/vscode-icons',
   '@iconify/utils', '@types/node', '@vitejs/plugin-vue', 'typescript', 'vite', 'vitest', 'vue-tsc',
+  // só do deploy.js
+  'chalk', 'dotenv', 'node-ssh', 'ora', 'prompts',
 ])
 const LIMITE_VUE = 120
 const TETO_VUE = 140

@@ -18,3 +18,10 @@ logs/
 Thumbs.db
 
 .claude/
+
+# Imagem Docker exportada pelo deploy
+*.tar
+
+# Instruções locais
+CLAUDE.md
+AGENTS.md

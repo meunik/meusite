@@ -27,8 +27,19 @@ Ele instala exatamente o que está no `package-lock.json`, sem alterá-lo. As ve
 | Conferir os padrões do projeto | `npm run padroes` |
 | Construir em `dist/` | `npm run build` |
 | Ver o que foi construído, em `http://localhost:4173` | `npm run preview` |
+| Subir no Docker, em `http://localhost:9001` | `docker compose up -d --build` |
+| Publicar em `https://marcospaulo.dev` | `npm run deploy` |
 
 Qualquer servidor de arquivos serve o `dist/`. Ele espera ficar na raiz do endereço, não numa subpasta.
+
+## Publicar
+
+1. Copie `.env.example` para `.env` e preencha `SSH_USER` e `SSH_PASSWORD`. O que faltar é perguntado na hora.
+2. Com o Docker aberto, rode `npm run deploy`.
+
+O script constrói a imagem aqui, envia por SSH e troca o container `meusite` no servidor, na porta 9001. Se o novo não responder em 20 tentativas, o anterior volta ao ar sozinho. No fim, ele mostra o comando para voltar à versão anterior, que fica parada no servidor.
+
+Imagem, nome do container e porta vêm do `docker-compose.yml`. Versão nova: mude a tag da imagem ali e o `version` do `package.json`. `npm run deploy -- --no-push` só constrói a imagem.
 
 ## Pastas
 
@@ -47,7 +58,7 @@ src/
   stores/            Pinia: janelas, preferências, bloqueio, conversa, avisos, GitHub
   tipos/  utilitarios/
   vitrine/           catálogo dos componentes, só em desenvolvimento
-ferramentas/         captura, padrões, dados, ícones e roteiros de navegador
+ferramentas/         captura, padrões, dados, ícones, deploy e roteiros de navegador
 testes/              Vitest
 public/              arquivos servidos como estão (ícone da página)
 esboco/              a referência visual, em HTML puro

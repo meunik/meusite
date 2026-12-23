@@ -1,0 +1,8 @@
+services:
+  meusite:
+    build: .
+    image: meusite:3.0.0
+    container_name: meusite
+    ports:
+      - "9001:80"
+    restart: unless-stopped

@@ -1,0 +1,12 @@
+.env
+.env.*
+*.tar
+node_modules
+dist
+.git
+.ai
+.claude
+esboco
+testes
+CLAUDE.md
+AGENTS.md
