@@ -15,7 +15,7 @@ const { formacao } = DADOS.curriculo
         <p class="fi-p">{{ instituicao }}</p>
         <p class="fi-p fi-meta">{{ periodo }}</p>
       </div>
-      <p v-else class="fi-p"><strong>{{ curso }}</strong> — {{ instituicao }}<span class="fi-meta"> · {{ periodo }}</span></p>
+      <p v-else class="fi-p"><strong>{{ curso }}</strong>, {{ instituicao }}<span class="fi-meta"> · {{ periodo }}</span></p>
     </template>
   </SecaoDaFolha>
 </template>

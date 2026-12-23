@@ -119,7 +119,7 @@
 
   function formacaoEmLinha(titulo) {
     return secao(titulo, CV.formacao.map(function (f) {
-      return p('fi-p', [el('strong', { text: f.curso }), ' — ' + f.instituicao, el('span', { class: 'fi-meta', text: ' · ' + f.periodo })]);
+      return p('fi-p', [el('strong', { text: f.curso }), ', ' + f.instituicao, el('span', { class: 'fi-meta', text: ' · ' + f.periodo })]);
     }));
   }
   function formacaoEmBloco(titulo) {
@@ -133,7 +133,7 @@
   }
   function idiomasEmBloco(titulo) {
     return secao(titulo, CV.idiomas.map(function (i) {
-      return p('fi-p', [i.idioma, el('span', { class: 'fi-meta', text: ' — ' + i.nivel })]);
+      return p('fi-p', [i.idioma, el('span', { class: 'fi-meta', text: ': ' + i.nivel })]);
     }));
   }
 
@@ -154,7 +154,7 @@
         se('habilidades', function () { return habilidadesEmLinha('Competências Técnicas'); }),
         se('experiencia', function () {
           return experiencias('Experiência Profissional', function (exp) {
-            return [p('fi-forte', exp.cargo + ' — ' + exp.empresa), p('fi-periodo', exp.periodo)];
+            return [p('fi-forte', exp.cargo + ', ' + exp.empresa), p('fi-periodo', exp.periodo)];
           }, op);
         }),
         se('projetos', function () { return projetos('Projetos', op); }),
@@ -173,7 +173,7 @@
         se('habilidades', function () { return habilidadesEmLinha('Competências'); }),
         se('experiencia', function () {
           return experiencias('Experiência', function (exp) {
-            return p('', [el('strong', { text: exp.cargo }), ' · ' + exp.empresa, el('span', { class: 'fi-meta', text: ' — ' + exp.periodo })]);
+            return p('', [el('strong', { text: exp.cargo }), ' · ' + exp.empresa, el('span', { class: 'fi-meta', text: ' · ' + exp.periodo })]);
           });
         }),
         se('projetos', function () { return projetos('Projetos'); }),

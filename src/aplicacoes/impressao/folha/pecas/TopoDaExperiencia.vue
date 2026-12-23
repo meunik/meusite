@@ -9,10 +9,10 @@ defineProps<{ experiencia: Experiencia; arranjo: Arranjo }>()
 
 <template>
   <p v-if="arranjo === 'corrido'">
-    <strong>{{ experiencia.cargo }}</strong> · {{ experiencia.empresa }}<span class="fi-meta"> — {{ experiencia.periodo }}</span>
+    <strong>{{ experiencia.cargo }}</strong> · {{ experiencia.empresa }}<span class="fi-meta"> · {{ experiencia.periodo }}</span>
   </p>
   <template v-else-if="arranjo === 'juntos'">
-    <p class="fi-forte">{{ experiencia.cargo }} — {{ experiencia.empresa }}</p>
+    <p class="fi-forte">{{ experiencia.cargo }}, {{ experiencia.empresa }}</p>
     <p class="fi-periodo">{{ experiencia.periodo }}</p>
   </template>
   <template v-else>

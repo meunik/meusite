@@ -1,6 +1,6 @@
 const NOMES = new Map([
   ['nbsp', '\u00a0'], ['lt', '<'], ['gt', '>'], ['quot', '"'], ['amp', '&'], ['apos', "'"], ['copy', '©'], ['reg', '®'], ['trade', '™'],
-  ['mdash', '—'], ['ndash', '–'], ['hellip', '…'], ['bull', '•'], ['middot', '·'], ['rarr', '→'], ['larr', '←'], ['times', '×']
+  ['mdash', '\u2014'], ['ndash', '–'], ['hellip', '…'], ['bull', '•'], ['middot', '·'], ['rarr', '→'], ['larr', '←'], ['times', '×']
 ])
 const ENTIDADE = /^&(?:#(\d{1,7})|#x([\da-f]{1,6})|([a-z]{2,8}));/i
 

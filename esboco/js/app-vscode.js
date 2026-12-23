@@ -183,7 +183,7 @@
 
   var ENTIDADES = {
     nbsp: ' ', lt: '<', gt: '>', quot: '"', amp: '&', apos: "'", copy: '©', reg: '®', trade: '™',
-    mdash: '—', ndash: '–', hellip: '…', bull: '•', middot: '·', rarr: '→', larr: '←', times: '×'
+    mdash: '\u2014', ndash: '–', hellip: '…', bull: '•', middot: '·', rarr: '→', larr: '←', times: '×'
   };
 
   function decodificarEntidades(texto) {

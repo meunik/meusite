@@ -11,7 +11,7 @@ const emLinha = idiomas.map(({ idioma, nivel }) => `${idioma} (${nivel})`).join(
 <template>
   <SecaoDaFolha id="idiomas" :titulo="titulo">
     <template v-if="emBloco">
-      <p v-for="{ idioma, nivel } in idiomas" :key="idioma" class="fi-p">{{ idioma }}<span class="fi-meta"> — {{ nivel }}</span></p>
+      <p v-for="{ idioma, nivel } in idiomas" :key="idioma" class="fi-p">{{ idioma }}<span class="fi-meta">: {{ nivel }}</span></p>
     </template>
     <p v-else class="fi-p">{{ emLinha }}</p>
   </SecaoDaFolha>
