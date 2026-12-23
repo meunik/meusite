@@ -1,53 +1,31 @@
 {
-  "name": "portfolio",
-  "version": "0.1.0",
+  "name": "portifolio2",
   "private": true,
+  "version": "1.0.0",
+  "description": "Portfólio pessoal (monorepo): web Vue/Vite + api NestJS + MongoDB",
+  "author": "Marcos Paulo",
+  "license": "MIT",
+  "workspaces": [
+    "apps/*"
+  ],
   "scripts": {
-    "serve": "vue-cli-service serve",
-    "build": "vue-cli-service build",
-    "deploy": "vue-cli-service build && gh-pages -d docs"
-  },
-  "dependencies": {
-    "@fortawesome/fontawesome-svg-core": "^6.4.0",
-    "@fortawesome/free-brands-svg-icons": "^6.4.0",
-    "@fortawesome/free-regular-svg-icons": "^6.4.0",
-    "@fortawesome/free-solid-svg-icons": "^6.4.0",
-    "@fortawesome/vue-fontawesome": "2.0.10",
-    "assert": "^2.0.0",
-    "axios": "^1.3.4",
-    "bootstrap-vue": "^2.23.1",
-    "browserify-zlib": "^0.2.0",
-    "css-element-queries": "^1.2.3",
-    "gh-pages": "5.0.0",
-    "github-contributions-counter": "^2.1.7",
-    "https-browserify": "^1.0.0",
-    "lodash": "^4.17.21",
-    "os-browserify": "^0.3.0",
-    "photoswipe": "^5.3.7",
-    "process": "^0.11.10",
-    "quill": "^1.3.7",
-    "stream-browserify": "^3.0.0",
-    "stream-http": "^3.2.0",
-    "tree-helper": "^1.4.14",
-    "tty-browserify": "0.0.1",
-    "url": "^0.11.0",
-    "util": "^0.12.5",
-    "vue": "^2.6.14",
-    "vue-axios": "^3.5.2",
-    "vue-draggable-nested-tree": "^3.0.0-beta3",
-    "vue-moment": "^4.1.0",
-    "vue-router": "^3.5.1",
-    "vuex": "^3.6.2"
+    "dev:web": "npm run dev -w apps/web",
+    "dev:api": "npm run start:dev -w apps/api",
+    "build": "npm run build -w apps/web && npm run build -w apps/api",
+    "build:web": "npm run build -w apps/web",
+    "build:api": "npm run build -w apps/api",
+    "typecheck": "npm run typecheck -w apps/web",
+    "seed": "npm run seed -w apps/api",
+    "test": "npm run test -w apps/api",
+    "docker:up": "docker compose --env-file .env -f docker/compose.yml up --build",
+    "docker:down": "docker compose --env-file .env -f docker/compose.yml down",
+    "docker:seed": "docker compose --env-file .env -f docker/compose.yml exec api node dist/seed.js",
+    "deploy": "node scripts/deploy.mjs"
   },
   "devDependencies": {
-    "@vue/cli-plugin-router": "~5.0.0",
-    "@vue/cli-plugin-vuex": "~5.0.0",
-    "@vue/cli-service": "~5.0.0",
-    "vue-template-compiler": "^2.6.14"
-  },
-  "browserslist": [
-    "> 1%",
-    "last 2 versions",
-    "not dead"
-  ]
+    "dotenv": "^16.4.5",
+    "ora": "^8.1.0",
+    "ssh2": "^1.16.0",
+    "ssh2-sftp-client": "^11.0.0"
+  }
 }

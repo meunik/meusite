@@ -1,24 +1,55 @@
-.DS_Store
-node_modules
-docs
+# Dependências
+node_modules/
 
+# Builds
+dist/
+dist-ssr/
+docs/
+apps/*/dist/
 
-# local env files
-.env.local
-.env.*.local
+# Ambiente (nunca versionar segredos — use .env.example)
+.env
+.env.*
+!.env.example
 
-# Log files
+# Logs
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Editor directories and files
-.idea
-.vscode
+# Editores / SO
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
 *.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-docker-compose.yml
+*.swp
+*.swo
+
+# Cobertura de teste
+coverage/
+
+# Artefatos de deploy
+*.tar
+*.tar.gz
+
+# Repositórios antigos, mantidos como referência na migração para monorepo
+# (renomeie para *.bak/ ou remova quando não precisar mais do histórico)
+vscode2/
+vscode2.bak/
+vscodeServer/
+vscodeServer.bak/
+
+# Certificados/chaves gerados localmente
+docker/mongo/*.pem
+docker/mongo/*.key
+
+# Documentação de trabalho interna — fora do versionamento
+.ai/
+
+# Imagens enviadas pela API (uploads de foto do currículo)
+apps/api/uploads/

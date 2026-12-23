@@ -1,0 +1,67 @@
+# Dev/local: mongo + api + web ponta a ponta.
+# Uso: docker compose -f docker/compose.yml up --build
+# Variáveis: docker/.env (cópia de .env.example na raiz) ou o .env da raiz.
+name: portifolio2
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: portifolio2-mongodb
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DATABASE}
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - portifolio2-net
+    ports:
+      - "${MONGO_PORT:-9102}:27017"
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/api.Dockerfile
+    container_name: portifolio2-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: ${API_PORT:-9101}
+      MONGODB_URI: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@mongodb:27017/${MONGO_DATABASE}?authSource=admin
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-7d}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:${WEB_PORT:-9001}}
+    volumes:
+      - api_uploads:/app/uploads
+    depends_on:
+      - mongodb
+    networks:
+      - portifolio2-net
+    ports:
+      - "${API_PORT:-9101}:9101"
+
+  web:
+    build:
+      context: ..
+      dockerfile: docker/web.Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:9101/api}
+    container_name: portifolio2-web
+    restart: unless-stopped
+    depends_on:
+      - api
+    networks:
+      - portifolio2-net
+    ports:
+      - "${WEB_PORT:-9001}:80"
+
+volumes:
+  mongodb_data:
+    driver: local
+  api_uploads:
+    driver: local
+
+networks:
+  portifolio2-net:
+    driver: bridge
