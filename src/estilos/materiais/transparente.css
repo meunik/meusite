@@ -1,0 +1,17 @@
+/* Transparente: uma película escura (nos claros, clara), quase sem desfoque. As formas de trás aparecem, mas as letras não se
+   misturam com as da frente. */
+[data-material="transparente"] {
+  --janela-bg: color-mix(in srgb, var(--papel-1) 50%, transparent);
+  --bg-menu: color-mix(in srgb, var(--papel-1) 72%, transparent);
+  --bg-barra: color-mix(in srgb, var(--papel-1) 34%, transparent);
+
+  --vidro: blur(3px) brightness(2.6) brightness(.27);
+  --vidro-barra: none;
+}
+
+[data-material="transparente"]:where([data-tema-tipo="claro"]) {
+  --janela-bg: color-mix(in srgb, var(--papel-2) 62%, transparent);
+  --bg-menu: color-mix(in srgb, var(--papel-2) 76%, transparent);
+
+  --vidro: blur(3px) invert(1) brightness(3) brightness(.13) invert(1);
+}

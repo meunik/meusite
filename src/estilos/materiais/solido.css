@@ -1,0 +1,12 @@
+/* Sólido: cada superfície com a cor cheia do tema. É o que vale quando ninguém escolheu nada. */
+:root,
+[data-material="solido"] {
+  /* Desfoque das janelas e menus, desfoque das barras, brilho das quinas e canto dos botões */
+  --vidro: none;
+  --vidro-barra: blur(24px);
+  --brilho: 0 0 transparent;
+  --raio-botao: 8px;
+  /* O que fica entre a janela e o aplicativo: o fundo e a largura da moldura em volta */
+  --miolo: transparent;
+  --moldura: 0px;
+}

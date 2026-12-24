@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
-import { fundos } from '@/sistema/fundos'
+import { materiais } from '@/sistema/fundos'
 import { temas } from '@/sistema/temas'
-import type { IdFundo, IdTema, TipoDeTema } from '@/tipos/sistema'
+import type { IdMaterial, IdTema, TipoDeTema } from '@/tipos/sistema'
 
 /** Leitura dos `.css` de `src/estilos/` e contas de contraste (WCAG 2.1). */
 export interface Cor { r: number; g: number; b: number; a: number }
@@ -17,20 +17,26 @@ function declaracoes(css: string): [string, string][] {
   return [...css.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(([, nome, valor]) => [nome, valor.trim()])
 }
 
-/** As variáveis que um fundo põe por cima das do tema; o bloco `[data-tema-tipo="claro"]` só vale nos claros. */
-export function lerFundo(fundo: IdFundo, tipo: TipoDeTema): Tokens {
-  const blocos = [...lerEstilo(`fundos/${fundo}.css`).matchAll(/([^{}]+)\{([^{}]*)\}/g)]
-  return new Map(blocos.filter(([, seletor]) => tipo === 'claro' || !seletor.includes('claro')).flatMap(([, , corpo]) => declaracoes(corpo)))
+/** O seletor vale para o material? Os ids dentro do `:not()` são os que ficam de fora. */
+function valePara(seletor: string, material: IdMaterial, tipo: TipoDeTema): boolean {
+  if (tipo === 'escuro' && seletor.includes('claro')) return false
+  return seletor.includes(`[data-material="${material}"]`) !== seletor.includes(':not(')
 }
 
-/** O tema com o fundo aplicado, como a página vê. */
-export function lerTokens(tema: IdTema, fundo: IdFundo = 'solido'): Tokens {
+/** As variáveis que um material põe por cima das do tema, na ordem de `principal.css`: o comum dos vidros e depois o dele. */
+export function lerMaterial(material: IdMaterial, tipo: TipoDeTema): Tokens {
+  const blocos = ['vidro', material].flatMap((nome) => [...lerEstilo(`materiais/${nome}.css`).matchAll(/([^{}]+)\{([^{}]*)\}/g)])
+  return new Map(blocos.filter(([, seletor]) => valePara(seletor, material, tipo)).flatMap(([, , corpo]) => declaracoes(corpo)))
+}
+
+/** O tema com o material aplicado, como a página vê. */
+export function lerTokens(tema: IdTema, material: IdMaterial = 'solido'): Tokens {
   const tipo = temas.find(({ id }) => id === tema)?.tipo ?? 'escuro'
-  return new Map([...declaracoes(lerEstilo(`temas/${tema}.css`)), ...lerFundo(fundo, tipo)])
+  return new Map([...declaracoes(lerEstilo(`temas/${tema}.css`)), ...lerMaterial(material, tipo)])
 }
 
-/** Todo tema com todo fundo. */
-export const combinacoes = temas.flatMap((tema) => fundos.map((fundo) => ({ tema: tema.id, tipo: tema.tipo, fundo: fundo.id, nome: `${tema.nome} + ${fundo.nome}` })))
+/** Todo tema com todo material: um fundo só junta materiais, e cada parte da tela usa um. */
+export const combinacoes = temas.flatMap((tema) => materiais.map((material) => ({ tema: tema.id, tipo: tema.tipo, material, nome: `${tema.nome} + ${material}` })))
 
 function valorDe(tokens: Tokens, nome: string): string {
   const valor = tokens.get(nome)

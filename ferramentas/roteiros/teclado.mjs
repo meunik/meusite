@@ -65,13 +65,19 @@ export default async (pagina) => {
   conferir('Configurações pelo menu', (await janela('configuracoes'))?.ativa, await r.foco())
   await teclar('ArrowRight'); await esperar(300)
   conferir('seta troca o tema', (await avaliar(() => document.documentElement.dataset.tema)) === 'light')
-  await teclar('Tab'); await teclar('ArrowRight'); await esperar(300)
-  conferir('Tab e seta trocam o fundo, e a cor fica', await avaliar(() => { const { tema, fundo } = document.documentElement.dataset; return fundo === 'liquidGlass' && tema === 'light' }))
-  await teclar('Tab'); await teclar('ArrowRight'); await esperar(300)
+  /** Volta para a lista, entra na página e chega à opção em uso, tudo por Tab. */
+  const irPara = async (id) => {
+    const achou = await irAte(`[data-ir-para=${id}]`, { tecla: 'Shift+Tab' }) || await irAte(`[data-ir-para=${id}]`)
+    await teclar('Enter'); await esperar(200)
+    return achou && irAte('[data-app=configuracoes] [aria-checked=true]')
+  }
+  conferir('Tab chega ao fundo', await irPara('fundo')); await teclar('ArrowRight'); await esperar(300)
+  conferir('Tab e seta trocam o fundo, e a cor fica', await avaliar(() => { const { tema, fundo } = document.documentElement.dataset; return fundo === 'solido' && tema === 'light' }))
+  await irPara('papel'); await teclar('ArrowRight'); await esperar(300)
   conferir('Tab e seta trocam o papel', (await avaliar(() => document.documentElement.dataset.papel)) === 'montanhas', await avaliar(() => document.documentElement.dataset.papel))
   const so = () => avaliar(() => document.documentElement.dataset.so)
   const soAntes = await so()
-  await teclar('Tab'); await teclar('ArrowRight'); await assentar()
+  await irPara('sistema'); await teclar('ArrowRight'); await assentar()
   conferir('Tab e seta trocam o sistema', (await so()) !== soAntes, [soAntes, await so()])
   await capturar('teclado-fim.png')
   return r.resultado()

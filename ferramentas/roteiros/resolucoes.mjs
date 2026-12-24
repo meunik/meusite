@@ -1,13 +1,13 @@
 // Cinco resoluções, com todas as aplicações: rolagem lateral, texto cortado, botão fora da tela, botão sem nome e contraste.
 // A pele e o tema vêm do endereço de partida (`--so=`, `tema=`) e valem para todas as visitas.
 // Uso: captura.mjs "github=falha&bloqueio=0" <saida.png> --animado --passos=ferramentas/roteiros/resolucoes.mjs
-import { APPS, controle, criarRoteiro } from './comum.mjs'
+import { APPS, PARTES, controle, criarRoteiro, daJanela } from './comum.mjs'
 
 const TAMANHOS = [[390, 844], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]]
 
 /** Tudo o que se mede dentro da janela da frente. */
-const medir = (app) => {
-  const janela = document.querySelector(`[data-app="${app}"]`)
+const medir = (onde) => {
+  const janela = document.querySelector(onde)
   const visivel = (e) => e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden'
   const nome = (e) => `${e.tagName.toLowerCase()} "${(e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 30)}"`
   const todos = [...janela.querySelectorAll('*')].filter((e) => !(e instanceof SVGElement) && visivel(e))
@@ -41,12 +41,12 @@ export default async (pagina) => {
   const origem = await r.avaliar(() => location.origin)
   for (const [largura, altura] of TAMANHOS) {
     await r.emular({ largura, altura })
-    for (const app of APPS) {
+    for (const app of [...PARTES, ...APPS]) {
       await r.abrir(`${origem}/?tema=${tema}&so=${so}&github=falha&bloqueio=0&rapido=1&semchat=1&abrir=${app}`)
       await r.esperar(150)
       const visual = await r.avaliar(() => ({ ...document.documentElement.dataset }))
       r.conferir(`${largura}x${altura} ${app}: ${so} e ${tema}`, visual.so === so && visual.tema === tema, visual)
-      const medida = await r.avaliar(medir, app)
+      const medida = await r.avaliar(medir, daJanela(app))
       const sobra = await r.sobraLateral()
       for (const [nome, achados] of Object.entries(medida)) r.conferir(`${largura}x${altura} ${app}: ${nome}`, !achados.length, achados)
       r.conferir(`${largura}x${altura} ${app}: página não rola de lado`, sobra <= 0, sobra)

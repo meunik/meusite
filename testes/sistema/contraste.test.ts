@@ -16,8 +16,8 @@ const PARES: [string, string, string[], number][] = [
   ['ícone da aplicação ativa na barra', '--icone-ativo', ['--bg-barra', '--bg-ativo'], 3]
 ]
 
-describe.each(combinacoes)('contraste das barras e do menu: $nome', ({ tema, fundo }) => {
-  const tokens = lerTokens(tema, fundo)
+describe.each(combinacoes)('contraste das barras e do menu: $nome', ({ tema, material }) => {
+  const tokens = lerTokens(tema, material)
 
   it.each(PARES)('%s', (_nome, texto, fundos, minimo) => {
     expect(piorContraste(lerCor(`var(${texto})`, tokens), empilhar(tokens, fundos))).toBeGreaterThanOrEqual(minimo)

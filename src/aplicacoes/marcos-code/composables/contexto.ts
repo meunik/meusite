@@ -7,6 +7,7 @@ import { useJanelasStore } from '@/stores/janelas'
 import { usePreferenciasStore } from '@/stores/preferencias'
 import type { ContextoDoChat } from '@/tipos/cerebro'
 import type { ListaDeRepositorios } from '@/tipos/github'
+import type { RetratoDeJanela } from '@/tipos/sistema'
 
 const FALAS_NO_HISTORICO = 6
 
@@ -20,12 +21,17 @@ async function carregarRepositorios(): Promise<ListaDeRepositorios> {
   return repositorios()
 }
 
+/** Com o setup à mostra em Configurações, "fecha o setup" e "fecha as configurações" falam da mesma janela: o chat vê as duas. */
+function comPartes(janela: RetratoDeJanela): RetratoDeJanela[] {
+  return janela.parte ? [{ ...janela, ativa: false }, { ...janela, app: janela.parte }] : [janela]
+}
+
 /** O retrato do sistema e da conversa que acompanha cada mensagem até o cérebro. */
 export function montarContexto(): ContextoDoChat {
   const conversa = useConversaStore()
   const preferencias = usePreferenciasStore()
   return {
-    janelas: useJanelasStore().retratos,
+    janelas: useJanelasStore().retratos.flatMap(comPartes),
     tema: preferencias.tema,
     temas: [...temas],
     fundo: preferencias.fundo,

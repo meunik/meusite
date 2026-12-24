@@ -33,7 +33,7 @@ export const useJanelasStore = defineStore('janelas', () => {
   const ativa = computed<Janela | null>(() => emCena.value.filter((janela) => !janela.minimizada).at(-1) ?? null)
   /** Do fundo para a frente (contrato do cérebro). */
   const retratos = computed<RetratoDeJanela[]>(() => emCena.value.map((janela) => ({
-    id: janela.id, app: janela.app, titulo: janela.titulo, estado: estadoDe(janela), ativa: janela.id === ativa.value?.id
+    id: janela.id, app: janela.app, titulo: janela.titulo, estado: estadoDe(janela), ativa: janela.id === ativa.value?.id, parte: janela.parte
   })))
 
   /** No celular toda janela é desenhada maximizada; a geometria fica guardada. */
@@ -45,10 +45,11 @@ export const useJanelasStore = defineStore('janelas', () => {
     return janela.minimizada ? 'minimizada' : ehMaximizada(janela) ? 'maximizada' : 'normal'
   }
 
-  /** `alvo`: id de janela, id ou apelido de aplicação. A que está fechando já não conta. */
+  /** `alvo`: id de janela, id ou apelido de aplicação. A que está fechando já não conta; a que mora em outra, só se está à mostra. */
   function achar(alvo: string): Janela | null {
-    const app = acharApp(alvo)?.id
-    return emCena.value.find((janela) => janela.id === alvo) ?? emCena.value.find((janela) => janela.app === app) ?? null
+    const app = acharApp(alvo)
+    const ehDoApp = (janela: Janela) => (app?.dentroDe ? janela.app === app.dentroDe && janela.parte === app.id : janela.app === app?.id)
+    return emCena.value.find((janela) => janela.id === alvo) ?? emCena.value.find(ehDoApp) ?? null
   }
 
   function minimoDaJanela(janela: Janela): Area {
@@ -116,21 +117,25 @@ export const useJanelasStore = defineStore('janelas', () => {
     return janelas.value.at(-1) ?? null
   }
 
-  /** Uma janela por aplicação. Abrir nunca muda outra janela. */
+  /** Uma janela por aplicação. Abrir nunca muda outra janela. A que mora em outra abre a página dela lá. */
   function abrir(idOuApelido: string, args?: ArgsApp, opcoes?: { silencioso?: boolean }): Janela | null {
-    const app = acharApp(idOuApelido)
-    if (!app) {
+    const pedido = acharApp(idOuApelido)
+    const app = pedido?.dentroDe ? acharApp(pedido.dentroDe) : pedido
+    if (!pedido || !app) {
       if (!opcoes?.silencioso) useAvisosStore().avisar(`O app "${idOuApelido}" não está disponível`, 'aviso')
       return null
     }
+    const novos = pedido === app ? { ...args } : { ...args, aba: pedido.id }
     // A que ainda está saindo de cena volta de onde está, em vez de nascer outra por cima.
     const existente = janelas.value.find((janela) => janela.app === app.id)
     if (existente) {
       if (existente.fase === 'fechando') Object.assign(existente, { fase: 'parada', z: ++ultimoZ })
-      existente.args = { ...args }
+      existente.args = novos
     }
-    const janela = existente ?? criar(app.id, { ...args })
-    if (janela) focarJanela(janela)
+    const janela = existente ?? criar(app.id, novos)
+    if (!janela) return null
+    if (pedido !== app) janela.parte = pedido.id
+    focarJanela(janela)
     return janela
   }
 
@@ -179,6 +184,11 @@ export const useJanelasStore = defineStore('janelas', () => {
     if (janela) janela.titulo = titulo.trim() || (acharApp(janela.app)?.titulo ?? janela.app)
   }
 
+  function definirParte(id: string, parte: string | undefined): void {
+    const janela = achar(id)
+    if (janela) janela.parte = parte
+  }
+
   function definirGeometria(id: string, geometria: Geometria): void {
     const janela = achar(id)
     if (!janela) return
@@ -203,8 +213,8 @@ export const useJanelasStore = defineStore('janelas', () => {
   }
 
   return {
-    janelas, ativa, retratos, area, definirArea, abrir, fechar, minimizar, maximizar, restaurar,
-    alternarMaximizada, focar, acionarNaBarra, definirTitulo, definirGeometria, concluirFase,
+    janelas, ativa, retratos, area, definirArea, achar, abrir, fechar, minimizar, maximizar, restaurar,
+    alternarMaximizada, focar, acionarNaBarra, definirTitulo, definirParte, definirGeometria, concluirFase,
     pedidoDeFoco, falhas, definirFalha, ehMaximizada, naTela, minimoDaJanela, trazer
   }
 })

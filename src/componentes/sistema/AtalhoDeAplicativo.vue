@@ -6,16 +6,18 @@ import type { DefinicaoApp } from '@/tipos/aplicacoes'
 const { app, lugar = 'area' } = defineProps<{ app: DefinicaoApp; lugar?: 'area' | 'menu' | 'tela-cheia' }>()
 
 const PECAS = {
-  area: { classe: 'size-11 bg-secundario vidro md:[@media(height<890px)]:size-10', icone: 25 },
-  menu: { classe: 'size-11 bg-campo', icone: 25 },
-  'tela-cheia': { classe: 'size-16 bg-campo', icone: 34 }
+  // na área de trabalho basta o movimento do ícone: nada acende em volta
+  area: { classe: 'size-11 bg-secundario vidro md:[@media(height<890px)]:size-10', icone: 25, botao: '' },
+  menu: { classe: 'size-11 bg-campo', icone: 25, botao: 'hover:bg-hover' },
+  'tela-cheia': { classe: 'size-16 bg-campo', icone: 34, botao: 'hover:bg-hover' }
 }
 </script>
 
 <template>
   <button
     type="button"
-    class="group flex w-full flex-col items-center gap-1 rounded-medio px-1 py-1.5 transition-colors duration-(--duracao-rapida) hover:bg-hover"
+    class="group flex w-full flex-col items-center gap-1 rounded-medio px-1 py-1.5 transition-colors duration-(--duracao-rapida)"
+    :class="PECAS[lugar].botao"
   >
     <span
       class="grid place-items-center rounded-grande text-icone-normal shadow-leve transition-transform duration-(--duracao-media) ease-suave group-hover:-translate-y-0.5 group-hover:text-icone-ativo group-active:translate-y-0"

@@ -12,6 +12,7 @@ export const aplicacoes: readonly DefinicaoApp[] = [
   { id: 'fotos', titulo: 'Fotos', icone: 'app:fotos', ...medidas, largura: 900, altura: 620 },
   { id: 'aplicacoes', titulo: 'Aplicações', icone: 'app:aplicacoes', ...medidas, largura: 700 },
   { id: 'configuracoes', titulo: 'Configurações', icone: 'app:configuracoes', ...medidas, largura: 640, altura: 520 },
+  { id: 'parte', titulo: 'Parte', naArea: false, icone: 'app:aplicacao', ...medidas, dentroDe: 'configuracoes' },
   { id: 'quebrada', titulo: 'Quebrada', icone: 'app:aplicacao', ...medidas },
   { id: 'ausente', titulo: 'Ausente', naArea: false, icone: 'app:aplicacao', ...medidas, componente: () => Promise.reject(new Error('pedaço que não baixou')) }
 ].map((app, ordem) => ({ componente, ordem, ...app }))

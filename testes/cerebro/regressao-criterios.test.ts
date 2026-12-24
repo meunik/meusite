@@ -58,13 +58,27 @@ it('cada tema do site atende pelo nome', async () => {
 it('o fundo troca sozinho, sem mexer na cor', async () => {
   const pedidos: [frase: string, id: string, emUso: string][] = [
     ['coloca o tema liquid glass', 'liquidGlass', 'solido'], ['ativa o liquid glass', 'liquidGlass', 'solido'], ['liquid glass', 'liquidGlass', 'solido'],
-    ['/tema liquid glass', 'liquidGlass', 'solido'], ['deixa as janelas transparentes', 'liquidGlass', 'solido'], ['coloca um fundo de vidro', 'liquidGlass', 'solido'],
+    ['/tema liquid glass', 'liquidGlass', 'solido'], ['deixa as janelas transparentes', 'transparente', 'solido'], ['coloca um fundo de vidro', 'liquidGlass', 'solido'],
     ['tira o liquid glass', 'solido', 'liquidGlass'], ['tira o efeito de vidro', 'solido', 'liquidGlass'], ['volta pro fundo sólido', 'solido', 'liquidGlass']
   ]
   for (const [frase, id, fundo] of pedidos) {
     assert.deepEqual(semRotulo((await falar(frase, { tema: 'dracula', temas: [...temas], fundo, fundos: [...fundos] })).acoes), [{ tipo: 'fundo', id }], frase)
   }
   assert.equal((await falar('ativa o liquid glass', { fundo: 'liquidGlass' })).acoes.length, 0)
+})
+
+it('cada fundo do site atende pelo nome', async () => {
+  for (const { id, nome } of fundos.filter((f) => f.vidro)) {
+    for (const frase of [nome, `ativa o ${nome}`, `muda pro fundo ${nome}`, `/tema ${nome}`]) {
+      assert.deepEqual(semRotulo((await falar(frase, { fundo: 'solido', fundos: [...fundos] })).acoes), [{ tipo: 'fundo', id }], frase)
+    }
+  }
+})
+
+it('tirar o vidro só da barra deixa as janelas de vidro', async () => {
+  for (const frase of ['tira o liquid glass da barra', 'tira o vidro da barra de tarefas', 'deixa a barra de tarefas sem transparência']) {
+    assert.deepEqual(semRotulo((await falar(frase, { fundo: 'liquidGlass', fundos: [...fundos] })).acoes), [{ tipo: 'fundo', id: 'janelasDeVidro' }], frase)
+  }
 })
 
 it('cor e fundo no mesmo pedido', async () => {
@@ -80,8 +94,8 @@ it('"volta pro de antes" também desfaz o fundo', async () => {
 })
 
 it('vidro e sólido em outro assunto não trocam o fundo', async () => {
-  for (const frase of ['ele tem conhecimento sólido em php?', 'o gabinete dele é de vidro?', 'ele usa liquid glass?', 'o que é liquid glass?']) {
-    assert.deepEqual((await falar(frase)).acoes, [], frase)
+  for (const frase of ['ele tem conhecimento sólido em php?', 'o gabinete dele é de vidro?', 'ele usa liquid glass?', 'o que é liquid glass?', 'ele é transparente com o cliente?', 'quero alguém transparente']) {
+    assert.deepEqual((await falar(frase, { fundos: [...fundos] })).acoes, [], frase)
   }
 })
 

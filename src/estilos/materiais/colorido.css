@@ -1,0 +1,22 @@
+/* Vidro colorido: a tinta do vidro leva a cor de destaque do tema. */
+[data-material="colorido"] {
+  --janela-bg: color-mix(in srgb, color-mix(in srgb, var(--destaque-escuro) 30%, var(--papel-1)) 66%, transparent);
+  --bg-menu: color-mix(in srgb, color-mix(in srgb, var(--destaque-escuro) 30%, var(--papel-1)) 72%, transparent);
+  --bg-barra: color-mix(in srgb, color-mix(in srgb, var(--destaque-escuro) 34%, var(--papel-1)) 62%, transparent);
+
+  --vidro: blur(30px) brightness(2.6) brightness(.24) saturate(2);
+  --vidro-barra: blur(30px) saturate(1.4);
+  --brilho: inset 0 1px 1px rgb(255 255 255 / .22);
+}
+
+[data-material="colorido"]:where([data-tema-tipo="claro"]) {
+  --janela-bg: color-mix(in srgb, color-mix(in srgb, var(--destaque-claro) 12%, var(--papel-2)) 76%, transparent);
+  --bg-menu: color-mix(in srgb, color-mix(in srgb, var(--destaque-claro) 12%, var(--papel-2)) 80%, transparent);
+  --bg-barra: color-mix(in srgb, color-mix(in srgb, var(--destaque-claro) 24%, var(--papel-2)) 62%, transparent);
+
+  /* O verde perde contraste sobre a tinta: um passo mais escuro */
+  --sucesso: color-mix(in srgb, var(--cod-texto) 84%, var(--texto-titulo));
+
+  --vidro: blur(30px) invert(1) brightness(3) brightness(.09) invert(1) saturate(2);
+  --brilho: inset 0 1px 1px rgb(255 255 255 / .7);
+}

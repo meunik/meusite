@@ -16,6 +16,11 @@ describe('itens da barra', () => {
     expect(ids(daBarra(apps, [janela('y'), janela('b'), janela('x')]))).toEqual(['a', 'b', 'y', 'x'])
   })
 
+  it('a que mora em outra não tem lugar na barra, nem fixada', () => {
+    const parte = { ...app('p', true), dentroDe: 'a' }
+    expect(ids(daBarra([...apps, parte], []))).toEqual(['a', 'b'])
+  })
+
   it('a que está fechando e a que não está registrada não contam', () => {
     expect(ids(daBarra(apps, [janela('x', 'fechando'), janela('nada')]))).toEqual(['a', 'b'])
   })

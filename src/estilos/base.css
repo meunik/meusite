@@ -59,7 +59,7 @@
   white-space: nowrap;
 }
 
-/* O material do fundo escolhido (`estilos/fundos/`). Só em quem fica por cima de outra coisa. */
+/* O material em uso (`estilos/materiais/`). Só em quem fica por cima de outra coisa. */
 @utility vidro { backdrop-filter: var(--vidro); }
 @utility vidro-barra { backdrop-filter: var(--vidro-barra); }
 

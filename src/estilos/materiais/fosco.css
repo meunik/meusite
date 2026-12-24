@@ -1,0 +1,16 @@
+/* Fosco: vidro jateado. Só passam manchas de cor, sem contorno e sem brilho. */
+[data-material="fosco"] {
+  --janela-bg: color-mix(in srgb, var(--papel-1) 48%, transparent);
+  --bg-menu: color-mix(in srgb, var(--papel-1) 56%, transparent);
+  --bg-barra: color-mix(in srgb, var(--papel-1) 40%, transparent);
+
+  --vidro: blur(64px) brightness(2.6) brightness(.27) saturate(2.6);
+  --vidro-barra: blur(64px) saturate(1.4);
+}
+
+[data-material="fosco"]:where([data-tema-tipo="claro"]) {
+  --janela-bg: color-mix(in srgb, var(--papel-2) 60%, transparent);
+  --bg-menu: color-mix(in srgb, var(--papel-2) 66%, transparent);
+
+  --vidro: blur(64px) invert(1) brightness(3) brightness(.13) invert(1) saturate(3.2);
+}

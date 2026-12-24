@@ -5,10 +5,12 @@ export default {
   titulo: 'Configurações',
   icone: 'app:configuracoes',
   componente: () => import('./Configuracoes.vue'),
-  largura: 720,
-  altura: 580,
+  largura: 1000,
+  altura: 700,
   larguraMinima: 380,
   alturaMinima: 320,
   apelidos: ['config'],
-  ordem: 90
+  ordem: 90,
+  cabecalho: 'sobreposto',
+  fixoNaBarra: true
 } satisfies DefinicaoApp

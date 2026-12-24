@@ -11,11 +11,11 @@ export default async (pagina) => {
   const usar = async (caso) => {
     await r.destravar('Enter')
     const { tema, fundo, papel } = await avaliar(() => ({ ...document.documentElement.dataset }))
-    conferir(`${caso}: tema, fundo e papel padrão`, tema === 'seilaColor' && fundo === 'solido' && papel === 'aurora', [tema, fundo, papel])
+    conferir(`${caso}: tema, fundo e papel padrão`, tema === 'seilaColor' && ['fosco', 'liquidGlass', 'janelasDeVidro'].includes(fundo) && papel === 'aurora', [tema, fundo, papel])
     conferir(`${caso}: conversa e abre o VSCode`, /Abri VSCode/.test((await r.mandar('abre o vscode')).fala))
     await r.assentar()
     conferir(`${caso}: VSCode inteiro`, /Olá, sou Marcos/.test(await avaliar(() => document.querySelector('[data-app=vscode]').innerText)))
-    conferir(`${caso}: barra com os fixos`, (await r.ordem('Aplicativos na barra')).length >= 6, await r.ordem('Aplicativos na barra'))
+    conferir(`${caso}: barra com os fixos`, (await r.ordem('Aplicativos na barra')).length >= 5, await r.ordem('Aplicativos na barra'))
   }
   for (const lixo of LIXOS) {
     await avaliar(({ chaves, valor }) => chaves.forEach((chave) => localStorage.setItem(`desktop.${chave}`, valor)), { chaves: CHAVES, valor: lixo })

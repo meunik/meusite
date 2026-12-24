@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { temas } from '@/sistema/temas'
-import { fundos } from '@/sistema/fundos'
-import { combinacoes, empilhar, lerCor, lerEstilo, lerFundo, lerTokens, piorContraste } from './cores'
+import { fundos, materiais } from '@/sistema/fundos'
+import { combinacoes, empilhar, lerCor, lerEstilo, lerMaterial, lerTokens, piorContraste } from './cores'
 
 /**
  * Pares da ARQUITETURA 3.3. Fundo com mais de um nome é pilha: o último é o de cima.
@@ -43,8 +43,8 @@ function reprovados(tokens: ReturnType<typeof lerTokens>, pares: Par[], minimo: 
   })))
 }
 
-describe.each(combinacoes)('$nome', ({ tema, tipo, fundo }) => {
-  const tokens = lerTokens(tema, fundo)
+describe.each(combinacoes)('$nome', ({ tema, tipo, material }) => {
+  const tokens = lerTokens(tema, material)
 
   it('texto tem 4,5:1 em todos os pares usados', () => {
     expect(reprovados(tokens, TEXTO, 4.5)).toEqual([])
@@ -72,24 +72,30 @@ describe.each(temas)('tema $nome', ({ id }) => {
   })
 })
 
-describe.each(fundos)('fundo $nome', ({ id }) => {
-  const material = [...lerFundo('solido', 'escuro').keys()]
+describe.each(materiais)('material %s', (id) => {
+  const proprias = [...lerMaterial('solido', 'escuro').keys()]
 
-  it.each(['escuro', 'claro'] as const)('no tema %s, define o material e só troca o que os temas já definem', (tipo) => {
-    const tokens = lerFundo(id, tipo)
-    expect(material.filter((nome) => !tokens.has(nome))).toEqual([])
+  it.each(['escuro', 'claro'] as const)('no tema %s, define as variáveis de material e só troca o que os temas já definem', (tipo) => {
+    const tokens = lerMaterial(id, tipo)
+    expect(proprias.filter((nome) => !tokens.has(nome))).toEqual([])
     const doTema = lerTokens('seilaColor')
     expect([...tokens.keys()].filter((nome) => !doTema.has(nome))).toEqual([])
   })
 
   it('não mexe no destaque nem no papel de parede, e nenhuma variável depende dela mesma', () => {
-    const tokens = [...lerFundo(id, 'escuro'), ...lerFundo(id, 'claro')]
+    const tokens = [...lerMaterial(id, 'escuro'), ...lerMaterial(id, 'claro')]
     expect(tokens.filter(([nome]) => /^--(destaque|papel|botao)/.test(nome))).toEqual([])
     expect(tokens.filter(([nome, valor]) => valor.includes(`var(${nome})`))).toEqual([])
   })
 
-  it('está importado em principal.css, depois dos temas', () => {
+  it('está importado em principal.css, depois dos temas e do comum dos vidros', () => {
     const css = lerEstilo('principal.css')
-    expect(css.indexOf(`./fundos/${id}.css`)).toBeGreaterThan(css.lastIndexOf('./temas/'))
+    const comum = css.indexOf('./materiais/vidro.css')
+    expect(comum).toBeGreaterThan(css.lastIndexOf('./temas/'))
+    expect(css.indexOf(`./materiais/${id}.css`)).toBeGreaterThan(id === 'solido' ? css.lastIndexOf('./temas/') : comum)
+  })
+
+  it('algum fundo usa', () => {
+    expect(fundos.some((fundo) => Object.values(fundo).includes(id))).toBe(true)
   })
 })

@@ -12,7 +12,7 @@ export default [
     larguraMinima: 360,
     alturaMinima: 300,
     ordem: 70,
-    fixoNaBarra: true
+    dentroDe: 'configuracoes'
   },
   ...publicadas.map(({ app }) => app)
 ] satisfies DefinicaoApp[]

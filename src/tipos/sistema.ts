@@ -1,12 +1,14 @@
-import type { IdFundo } from '@/sistema/fundos'
+import type { IdFundo, IdMaterial } from '@/sistema/fundos'
 import type { IdTema } from '@/sistema/temas'
 import type { IdPapel } from '@/sistema/papeis'
 
 /** Os ids saem das listas de `sistema/`: tema, fundo ou papel novo não mexe neste arquivo. */
-export type { IdTema, IdFundo, IdPapel }
+export type { IdTema, IdFundo, IdMaterial, IdPapel }
 
 export type Pele = 'windows' | 'macos' | 'linux'
 export type PreferenciaDePele = 'auto' | Pele
+/** `auto`: o fundo que combina com a pele em uso. */
+export type PreferenciaDeFundo = 'auto' | IdFundo
 export type TipoDeTema = 'escuro' | 'claro'
 export type TipoDeAviso = 'info' | 'sucesso' | 'aviso' | 'erro'
 export type Movimento = 'normal' | 'reduzido' | 'nenhum'
@@ -33,6 +35,8 @@ export interface Janela {
   z: number
   /** Troca de objeto a cada `abrir()`; a aplicação observa. */
   args: ArgsApp
+  /** Aplicação à mostra dentro desta janela (`dentroDe`, no registro): Meu Setup, em Configurações. */
+  parte?: string
 }
 
 export interface RetratoDeJanela {
@@ -41,6 +45,7 @@ export interface RetratoDeJanela {
   titulo: string
   estado: EstadoDaJanela
   ativa: boolean
+  parte?: string
 }
 
 export interface AvisoNaTela { id: number; texto: string; tipo: TipoDeAviso }
@@ -65,6 +70,9 @@ export interface ParametrosDaPagina {
   semBloqueio: boolean
   githubFalha: boolean
 }
+
+/** `cartao`: nome ao lado do visto. `etiqueta`: nome embaixo, que acende. `visto`: nome embaixo e visto sobre a imagem. */
+export type FormatoDeOpcao = 'cartao' | 'etiqueta' | 'visto'
 
 export type BotaoDeJanela = 'minimizar' | 'maximizar' | 'fechar'
 
@@ -101,4 +109,25 @@ export interface DefinicaoDePele {
   /** Canto por onde começam os ícones da área de trabalho. */
   icones: 'esquerda' | 'direita'
   avisos: 'embaixo-direita' | 'topo-direita' | 'topo-centro'
+  /** O fundo de quem não escolheu nenhum. */
+  fundo: IdFundo
+  /** A janela de Configurações copia a do sistema. */
+  ajustes: {
+    lateral: {
+      /** O nome da janela no alto da coluna, em vez de na barra de título. */
+      comTitulo: boolean
+      perfil: 'antes-da-busca' | 'depois-da-busca' | null
+      icones: 'soltos' | 'em-quadrados'
+      /** A coluna tem um fundo diferente do resto da janela. */
+      destacada: boolean
+      emUso: 'traco' | 'cheio' | 'suave'
+    }
+    /** `na-barra`: na altura dos botões da janela, à esquerda ou ao centro. */
+    titulo: 'grande' | 'na-barra-esquerda' | 'na-barra-centro'
+    /** O nome do grupo fica dentro do painel, com ícone, ou em cima dele. */
+    grupo: 'titulo-dentro' | 'titulo-fora'
+    opcao: FormatoDeOpcao
+    /** Mostra a tela como está no alto das páginas de aparência. */
+    comTelaAtual: boolean
+  }
 }

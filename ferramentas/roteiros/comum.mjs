@@ -1,10 +1,14 @@
 // Peças dos roteiros de --passos. Só leem a tela, como um visitante: nada daqui usa `?teste=1`.
 
 export const CAMPO = '[data-app="marcos-code"] [role=combobox]'
-export const APPS = ['marcos-code', 'vscode', 'curriculo', 'setup', 'fotos', 'aplicacoes', 'impressao', 'configuracoes']
+export const APPS = ['marcos-code', 'vscode', 'curriculo', 'fotos', 'impressao', 'configuracoes']
+/** As que são páginas de Configurações: sem janela nem lugar na barra. */
+export const PARTES = ['setup', 'aplicacoes']
 
 export const daBarra = (app) => `[data-barra-app="${app}"]`
-export const controle = (app, acao) => `[data-app="${app}"] [data-acao="${acao}"]`
+/** A janela da aplicação, ou a de Configurações com ela à mostra. */
+export const daJanela = (app) => `[data-janela]:is([data-app="${app}"], [data-parte="${app}"])`
+export const controle = (app, acao) => `${daJanela(app)} [data-acao="${acao}"]`
 const icone = (app) => `[aria-label="Aplicativos na área de trabalho"] [data-chave="${app}"] button`
 
 export function criarRoteiro(pagina) {
@@ -26,13 +30,13 @@ export function criarRoteiro(pagina) {
     .filter((janela) => janela.dataset.fase !== 'fechando')
     .map((janela) => {
       const { x, y, width, height } = janela.getBoundingClientRect()
-      const { app, ativa, minimizada, maximizada } = janela.dataset
+      const { app, parte, ativa, minimizada, maximizada } = janela.dataset
       return {
-        app, ativa: ativa === 'true', minimizada: minimizada === 'true', maximizada: maximizada === 'true',
+        app, parte, ativa: ativa === 'true', minimizada: minimizada === 'true', maximizada: maximizada === 'true',
         x: Math.round(x), y: Math.round(y), largura: Math.round(width), altura: Math.round(height),
       }
     }))
-  const janela = async (app) => (await janelas()).find((aberta) => aberta.app === app) ?? null
+  const janela = async (app) => (await janelas()).find((aberta) => aberta.app === app || aberta.parte === app) ?? null
 
   /** Espera as animações de janela e de menu acabarem. */
   const assentar = () => esperar(550)
@@ -75,7 +79,7 @@ export function criarRoteiro(pagina) {
 
   const fechar = async (app) => {
     if (!(await janela(app))) return
-    if (!(await janela(app)).ativa) { await clicar(daBarra(app)); await assentar() }
+    if (!(await janela(app)).ativa) { await clicar(daBarra((await janela(app)).app)); await assentar() }
     await clicar(controle(app, 'fechar'))
     await assentar()
   }

@@ -1,7 +1,8 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { materialDaJanela } from '@/sistema/fundos'
 import { usePreferenciasStore } from '@/stores/preferencias'
-import type { ParametrosDaPagina } from '@/tipos/sistema'
+import type { IdFundo, ParametrosDaPagina } from '@/tipos/sistema'
 
 const guardado = new Map<string, string>()
 const parametros = (extra: Partial<ParametrosDaPagina> = {}): ParametrosDaPagina => ({
@@ -27,19 +28,49 @@ afterEach(() => vi.unstubAllGlobals())
 describe('preferências', () => {
   it('sem nada guardado: padrões, e a pele do sistema do visitante', () => {
     const preferencias = novaVisita()
-    expect(preferencias).toMatchObject({ tema: 'seilaColor', fundo: 'solido', papel: 'aurora', preferenciaDePele: 'auto', pele: 'linux' })
-    expect(document.documentElement.dataset).toEqual({ tema: 'seilaColor', temaTipo: 'escuro', fundo: 'solido', papel: 'aurora', so: 'linux' })
+    expect(preferencias).toMatchObject({ tema: 'seilaColor', fundo: 'janelasDeVidro', papel: 'aurora', preferenciaDePele: 'auto', pele: 'linux' })
+    expect(document.documentElement.dataset).toEqual({ tema: 'seilaColor', temaTipo: 'escuro', fundo: 'janelasDeVidro', material: 'solido', papel: 'aurora', so: 'linux' })
   })
 
   it('o que se escolhe vale na hora e volta na próxima visita', () => {
     const primeira = novaVisita()
     expect([primeira.definirTema('light'), primeira.definirFundo('liquidGlass'), primeira.definirPapel('ondas'), primeira.definirPele('macos')]).toEqual([true, true, true, true])
-    expect(document.documentElement.dataset).toEqual({ tema: 'light', temaTipo: 'claro', fundo: 'liquidGlass', papel: 'ondas', so: 'macos' })
+    expect(document.documentElement.dataset).toEqual({ tema: 'light', temaTipo: 'claro', fundo: 'liquidGlass', material: 'liquidGlass', papel: 'ondas', so: 'macos' })
     primeira.definirOrdemDaBarra(['b', 'a'])
     primeira.definirOrdemDosIcones(['c', 'a'])
     expect(novaVisita()).toMatchObject({
       tema: 'light', fundo: 'liquidGlass', papel: 'ondas', preferenciaDePele: 'macos', pele: 'macos', ordemDaBarra: ['b', 'a'], ordemDosIcones: ['c', 'a']
     })
+  })
+
+  it('sem escolha, o fundo é o do sistema; escolhido, fica; no automático, volta a acompanhar', () => {
+    const preferencias = novaVisita()
+    const fundoEm = (pele: string) => { preferencias.definirPele(pele); return preferencias.fundo }
+    expect([fundoEm('windows'), fundoEm('linux'), fundoEm('macos')]).toEqual(['fosco', 'janelasDeVidro', 'liquidGlass'])
+    preferencias.definirFundo('aero')
+    expect([fundoEm('windows'), fundoEm('linux'), novaVisita().fundo]).toEqual(['aero', 'aero', 'aero'])
+    preferencias.definirFundo('auto')
+    expect([fundoEm('windows'), fundoEm('macos')]).toEqual(['fosco', 'liquidGlass'])
+  })
+
+  it('cada fundo põe o material certo na página, na janela da frente e nas de trás', () => {
+    const preferencias = novaVisita()
+    const partes = (id: IdFundo) => {
+      preferencias.definirFundo(id)
+      return [document.documentElement.dataset.material, materialDaJanela(id, true), materialDaJanela(id, false)]
+    }
+    expect(partes('liquidGlass')).toEqual(['liquidGlass', 'liquidGlass', 'liquidGlass'])
+    expect(partes('janelasDeVidro')).toEqual(['solido', 'liquidGlass', 'liquidGlass'])
+    expect(partes('barraDeVidro')).toEqual(['liquidGlass', 'solido', 'solido'])
+    expect(partes('janelaEmFoco')).toEqual(['solido', 'solido', 'liquidGlass'])
+  })
+
+  it('material diferente do da página leva o tema junto; igual, não leva nada', () => {
+    const preferencias = novaVisita()
+    preferencias.definirTema('light')
+    preferencias.definirFundo('janelasDeVidro')
+    expect(preferencias.vestir('solido')).toEqual({})
+    expect(preferencias.vestir('liquidGlass')).toEqual({ 'data-tema': 'light', 'data-tema-tipo': 'claro', 'data-material': 'liquidGlass' })
   })
 
   it('fixar e desafixar ficam guardados, e repetir desfaz', () => {
@@ -70,7 +101,7 @@ describe('preferências', () => {
 
   it.each(['{', '"xyz"', '[1,2]', 'null', '{"a":1}'])('lixo guardado (%s) não impede de abrir', (lixo) => {
     for (const chave of ['tema', 'fundo', 'papel', 'pele', 'ordem.barra', 'ordem.icones', 'barra.fixacao']) guardado.set(`desktop.${chave}`, lixo)
-    expect(novaVisita()).toMatchObject({ tema: 'seilaColor', fundo: 'solido', papel: 'aurora', pele: 'linux', ordemDaBarra: [], ordemDosIcones: [], fixacaoTrocada: [] })
+    expect(novaVisita()).toMatchObject({ tema: 'seilaColor', fundo: 'janelasDeVidro', papel: 'aurora', pele: 'linux', ordemDaBarra: [], ordemDosIcones: [], fixacaoTrocada: [] })
   })
 
   it('sem localStorage continua trocando', () => {

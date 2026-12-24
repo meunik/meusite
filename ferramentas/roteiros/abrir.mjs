@@ -1,6 +1,6 @@
-// As 8 aplicações abertas pelo menu, pela barra e pelo chat; mover e redimensionar. Nenhuma abertura mexe nas outras janelas.
+// As 8 aplicações (duas são páginas de Configurações) abertas pelo menu, pela barra e pelo chat; mover e redimensionar. Nenhuma abertura mexe nas outras janelas.
 // Uso: captura.mjs "github=falha" <saida.png> --animado --so=linux --passos=ferramentas/roteiros/abrir.mjs
-import { APPS, criarRoteiro, daBarra } from './comum.mjs'
+import { APPS, PARTES, criarRoteiro, daBarra } from './comum.mjs'
 
 const PEDIDOS = {
   vscode: 'abre o vscode', curriculo: 'mostra o curriculo', setup: 'me mostra o setup', fotos: 'abre as fotos',
@@ -27,7 +27,12 @@ export default async (pagina) => {
       return nova && ['x', 'y', 'largura', 'altura', 'minimizada', 'maximizada'].every((m) => nova[m] === velha[m])
     }))
   }
-  await capturar('21-oito-janelas.png')
+  await capturar('21-todas-as-janelas.png')
+  for (const app of PARTES) {
+    const antes = (await janelas()).length
+    await clicar(r.icone(app)); await assentar()
+    conferir(`ícone abre ${app} em Configurações`, (await janela(app))?.app === 'configuracoes' && (await janelas()).length === antes, await janelas())
+  }
   for (const app of APPS) await r.fechar(app)
   conferir('fechou todas', (await janelas()).length === 0, await janelas())
 
@@ -39,15 +44,15 @@ export default async (pagina) => {
   }
 
   // Mover e redimensionar.
-  await clicar(r.icone('setup')); await assentar()
-  const parada = await janela('setup')
-  await arrastar('[data-app=setup] [data-cabecalho]', { dx: 60, dy: 40 }); await assentar()
-  const movida = await janela('setup')
+  await clicar(r.icone('fotos')); await assentar()
+  const parada = await janela('fotos')
+  await arrastar('[data-app=fotos] [data-cabecalho]', { dx: 60, dy: 40 }); await assentar()
+  const movida = await janela('fotos')
   conferir('arrastar move', movida.x - parada.x === 60 && movida.y - parada.y === 40, [parada, movida])
   await arrastar({ x: movida.x + movida.largura - 2, y: movida.y + movida.altura - 2 }, { dx: -90, dy: -70 }); await assentar()
-  const menor = await janela('setup')
+  const menor = await janela('fotos')
   conferir('alça redimensiona', movida.largura - menor.largura === 90 && movida.altura - menor.altura === 70, [movida, menor])
-  await r.fechar('setup')
+  await r.fechar('fotos')
 
   // Pelo chat.
   for (const [app, frase] of Object.entries(PEDIDOS)) {

@@ -15,6 +15,13 @@ export interface DefinicaoApp {
   alturaMinima: number
   /** Nasce quase da altura da área, em vez de deixar a folga das outras. Padrão false. */
   ampla?: boolean
+  /** `sobreposto`: a aplicação vai até o alto da janela e a barra de título fica por cima dela, sem fundo. */
+  cabecalho?: 'sobreposto'
+  /**
+   * Id da aplicação em que esta aparece como página. Continua com ícone, link e nome no chat, mas não tem janela nem
+   * lugar na barra: abrir leva à janela da outra, com `args.aba` igual ao id desta. As medidas acima não contam.
+   */
+  dentroDe?: string
   apelidos?: string[]
   ordem: number
   /** Padrão true. */

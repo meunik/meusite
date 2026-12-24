@@ -7,9 +7,14 @@
 @import "./temas/dracula.css";
 @import "./temas/monokai.css";
 @import "./temas/solarized.css";
-/* Depois dos temas: o fundo troca variáveis que eles definem. */
-@import "./fundos/solido.css";
-@import "./fundos/liquidGlass.css";
+/* Depois dos temas: o material troca variáveis que eles definem. O comum dos vidros vem antes de cada um. */
+@import "./materiais/solido.css";
+@import "./materiais/vidro.css";
+@import "./materiais/liquidGlass.css";
+@import "./materiais/fosco.css";
+@import "./materiais/transparente.css";
+@import "./materiais/colorido.css";
+@import "./materiais/aero.css";
 @import "./peles/windows.css";
 @import "./peles/macos.css";
 @import "./peles/linux.css";

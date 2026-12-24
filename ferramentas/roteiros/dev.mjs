@@ -16,11 +16,11 @@ export default async (pagina) => {
 
   // 1. Barra
   const barra = await ordem(BARRA)
-  await arrastar(daBarra('aplicacoes'), daBarra('marcos-code'), { passos: 20, soltar: false })
+  await arrastar(daBarra('configuracoes'), daBarra('marcos-code'), { passos: 20, soltar: false })
   await esperar(250); await capturar('01-arrastando-barra.png'); await r.soltar(); await assentar()
   const barraNova = await ordem(BARRA)
-  conferir('barra: o último foi para a frente', barraNova[0] === 'aplicacoes' && barraNova.length === barra.length, barraNova)
-  conferir('barra: arrastar não abre o aplicativo', !(await janela('aplicacoes')))
+  conferir('barra: o último foi para a frente', barraNova[0] === 'configuracoes' && barraNova.length === barra.length, barraNova)
+  conferir('barra: arrastar não abre o aplicativo', !(await janela('configuracoes')))
 
   // 2. Ícones
   await arrastar(r.icone('configuracoes'), r.icone('vscode'), { passos: 20, soltar: false })
@@ -62,14 +62,15 @@ export default async (pagina) => {
   await clicar('[data-app=vscode] [aria-label="Configurações"]'); await assentar()
   conferir('Configurações abre pelo VSCode', (await janela('configuracoes'))?.ativa)
   const opcao = async (nome) => { await r.clicarNoTexto('[data-app=configuracoes] [role=radio]', nome); await esperar(700) }
+  const irPara = async (id) => { await clicar(`[data-app=configuracoes] [data-ir-para=${id}]`); await esperar(200) }
   await opcao('Light'); conferir('tema claro na hora', (await html('tema')) === 'light', await html('tema'))
-  await opcao('Liquid Glass'); conferir('fundo na hora, com a mesma cor', (await html('fundo')) === 'liquidGlass' && (await html('tema')) === 'light', await html('fundo'))
-  await opcao('Montanhas'); conferir('papel na hora', (await html('papel')) === 'montanhas', await html('papel'))
+  await irPara('fundo'); await opcao('Liquid Glass'); conferir('fundo na hora, com a mesma cor', (await html('fundo')) === 'liquidGlass' && (await html('tema')) === 'light', await html('fundo'))
+  await irPara('papel'); await opcao('Montanhas'); conferir('papel na hora', (await html('papel')) === 'montanhas', await html('papel'))
   await capturar('05-claro-montanhas.png')
   const so = await html('so')
   const outra = { windows: 'macOS', macos: 'Linux', linux: 'Windows' }[so]
   const abertas = (await r.janelas()).map(({ app }) => app)
-  await opcao(outra); await assentar()
+  await irPara('sistema'); await opcao(outra); await assentar()
   conferir(`sistema: ${so} para ${outra}`, (await html('so')) === outra.toLowerCase(), await html('so'))
   conferir('sistema: nenhuma janela fechou', iguais((await r.janelas()).map(({ app }) => app), abertas))
   conferir('sistema: a ordem da barra é a mesma', iguais((await ordem(BARRA)).slice(0, 6), barraNova.slice(0, 6)), await ordem(BARRA))

@@ -10,7 +10,7 @@ import { ausente } from '../texto/presenca'
 /** O fundo muda como as janelas e a barra se comportam; as cores continuam as do tema em uso. */
 export function trocarFundo(p: Parametros, contexto: ContextoCompleto): RespostaDaFerramenta {
   const { fundos } = contexto
-  const outros = (id?: string) => fundos.filter((f) => f.id !== id).map((f) => `Muda pro fundo ${f.nome}`)
+  const outros = (id?: string) => fundos.filter((f) => f.id !== id).slice(0, 4).map((f) => `Muda pro fundo ${f.nome}`)
   const escolhido = fundoDoContexto(contexto, p.fundo ?? '')
   if (!escolhido) {
     const nomes = juntarLista(fundos.map((f) => `**${f.nome}**`))

@@ -21,7 +21,7 @@ function abrir({ app: pedido, args }: AcaoDeAbrir): ResultadoDeAcao {
   const store = useJanelasStore()
   const app = acharApp(pedido)
   if (!app) return errado(`O app "${pedido}" não está disponível`)
-  const jaAberta = store.retratos.some((janela) => janela.app === app.id)
+  const jaAberta = store.retratos.some((janela) => janela.app === (app.dentroDe ?? app.id))
   const janela = store.abrir(app.id, args, { silencioso: true })
   if (janela && store.falhas.has(janela.id)) return errado(`O app "${app.titulo}" abriu com erro`)
   return certo(jaAberta ? 'Janela trazida para a frente' : 'Janela aberta')
@@ -43,7 +43,8 @@ function agirNaJanela(acao: AcaoDeJanela): ResultadoDeAcao {
   if (alvo === 'todas') return agirEmTodas(acao)
   const store = useJanelasStore()
   const app = acharApp(alvo)
-  const janela = store.retratos.find((item) => item.id === alvo || item.app === app?.id)
+  const achada = store.achar(alvo ?? '')
+  const janela = store.retratos.find((item) => item.id === achada?.id)
   if (!janela) return errado(`${app?.titulo ?? (alvo || 'Esse app')} não está aberto`)
   if (tipo === 'restaurar' && useAmbiente().ehCelular.value && janela.estado !== 'minimizada') {
     return errado('Nesta tela as janelas ficam sempre maximizadas')

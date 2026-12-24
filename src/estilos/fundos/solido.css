@@ -1,9 +1,0 @@
-/* Sólido: cada fundo com a cor cheia do tema. É o que vale quando ninguém escolheu nada. */
-:root,
-[data-fundo="solido"] {
-  /* Material: vidro das janelas e menus, vidro das barras, brilho das quinas e canto dos botões */
-  --vidro: none;
-  --vidro-barra: blur(24px);
-  --brilho: 0 0 transparent;
-  --raio-botao: 8px;
-}

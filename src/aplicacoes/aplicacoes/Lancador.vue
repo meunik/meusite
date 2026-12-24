@@ -12,8 +12,8 @@ const janelas = useJanelasStore()
 
 <template>
   <EstadoVazio v-if="!publicadas.length" icone="app:aplicacoes" titulo="Nenhuma aplicação nos dados." />
-  <div v-else class="rolagem min-h-0 flex-1 p-4">
-    <ul class="mx-auto flex max-w-180 flex-col gap-3">
+  <div v-else class="rolagem min-h-0 flex-1 p-4 @xl:p-6">
+    <ul class="mx-auto flex max-w-270 flex-col gap-3">
       <li v-for="({ app, endereco }, indice) in publicadas" :key="app.id">
         <Cartao
           marca="button"

@@ -10,5 +10,5 @@ export default {
   larguraMinima: 420,
   alturaMinima: 360,
   ordem: 50,
-  fixoNaBarra: true
+  dentroDe: 'configuracoes'
 } satisfies DefinicaoApp

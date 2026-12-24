@@ -36,13 +36,13 @@ export default async (pagina) => {
   await escolher('marcos-code', 'fechar')
   conferir('fechar: some a janela, fica o ícone', !(await janela('marcos-code')) && (await naBarra()).includes('marcos-code'))
   conferir('foco não se perde', (await r.foco()) !== 'BODY', await r.foco())
-  await escolher('setup', 'abrir')
-  conferir('abrir', (await janela('setup'))?.ativa)
+  await escolher('curriculo', 'abrir')
+  conferir('abrir', (await janela('curriculo'))?.ativa)
 
-  await escolher('setup', 'desafixar')
-  conferir('desafixado e aberto: continua na barra', (await naBarra()).includes('setup'), await naBarra())
-  await escolher('setup', 'fechar')
-  conferir('desafixado e fechado: sai', !(await naBarra()).includes('setup'), await naBarra())
+  await escolher('curriculo', 'desafixar')
+  conferir('desafixado e aberto: continua na barra', (await naBarra()).includes('curriculo'), await naBarra())
+  await escolher('curriculo', 'fechar')
+  conferir('desafixado e fechado: sai', !(await naBarra()).includes('curriculo'), await naBarra())
   await clicar(r.icone('impressao')); await assentar()
   await escolher('impressao', 'fixar')
   await escolher('impressao', 'fechar')
@@ -59,6 +59,6 @@ export default async (pagina) => {
 
   await recarregar(); await r.destravar()
   const depois = await naBarra()
-  conferir('recarregar: a escolha fica', depois.includes('impressao') && !depois.includes('setup'), depois)
+  conferir('recarregar: a escolha fica', depois.includes('impressao') && !depois.includes('curriculo'), depois)
   return r.resultado()
 }

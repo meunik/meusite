@@ -52,7 +52,7 @@ src/
   componentes/       base, bloqueio, conteudo, gestos, janelas, perfil, sistema
   composables/       arrastar, reordenar, redimensionar, pele, relógio
   dados/json/        os fatos sobre o Marcos
-  estilos/           tokens.css, base.css, papeis.css, temas/, fundos/, peles/
+  estilos/           tokens.css, base.css, papeis.css, temas/, materiais/, peles/
   icones/desenhos/   ícones próprios (app:<nome>)
   servicos/          API do GitHub
   sistema/           listas de temas, papéis, peles e aplicações; ações
@@ -71,7 +71,7 @@ Com o `dev` no ar, `http://localhost:5180/?vitrine=1` mostra os componentes.
 
 ## Padrões
 
-- **Tailwind só por `.css`**: não existe `tailwind.config`. As cores são variáveis em `estilos/temas/` (e `estilos/fundos/`, para o vidro), viram classes em `estilos/tokens.css` e nenhum componente escreve cor direta.
+- **Tailwind só por `.css`**: não existe `tailwind.config`. As cores são variáveis em `estilos/temas/` (e `estilos/materiais/`, para o vidro), viram classes em `estilos/tokens.css` e nenhum componente escreve cor direta.
 - **Sem bordas**: o que separa é a cor do fundo. Exceções: `aplicacoes/vscode/`, o interior do `aplicacoes/marcos-code/` (copiam visual conhecido) e a folha impressa. Cantos arredondados vêm dos tokens.
 - **Componente pequeno**: até cerca de 120 linhas. Antes de criar, procure em `componentes/base/`, `conteudo/` e `perfil/`; se faltar pouco, acrescente uma propriedade.
 - **Pele não é componente**: o que é número ou cor fica em `estilos/peles/`, o que é estrutura em `sistema/peles.ts`. Nada de `BarraWindows.vue`.
@@ -91,13 +91,23 @@ Ele aparece em Configurações e em `?tema=oceano`. O `npm run test` confere o c
 
 ### Um fundo
 
-O tema dá as cores; o fundo diz como as superfícies se comportam (cor cheia ou vidro), e qualquer fundo funciona com qualquer tema.
+O tema dá as cores; o fundo diz como as superfícies se comportam (cor cheia ou vidro), e qualquer fundo funciona com qualquer tema. Um fundo só escolhe um **material** para cada parte da tela, em `src/sistema/fundos.ts`:
 
-1. Crie `src/estilos/fundos/fosco.css` com o seletor `[data-fundo="fosco"]`. Defina o material: `--vidro` e `--vidro-barra` (o desfoque), `--brilho` (a luz nas quinas) e `--raio-botao`. Se precisar trocar fundos, tire a cor das variáveis do tema; veja `liquidGlass.css`.
-2. Em `src/estilos/principal.css`, junto dos outros fundos: `@import "./fundos/fosco.css";`
-3. Em `src/sistema/fundos.ts`: `{ id: 'fosco', nome: 'Fosco', resumo: 'Vidro jateado', vidro: true }`.
+```ts
+{ id: 'janelasDeVidro', nome: 'Janelas de vidro', resumo: 'Barra e menus normais', vidro: true, geral: 'solido', janelas: 'liquidGlass' }
+```
 
-Ele aparece em Configurações e em `?fundo=fosco`. O `npm run test` mede o contraste de cada tema com cada fundo.
+`geral` vale na página toda (barra, menus, ícones e avisos); `janelas`, quando elas são diferentes do resto; `emUso`, quando a janela da frente é diferente das outras. Com os materiais que já existem, basta a linha: ele aparece em Configurações, em `?fundo=janelasDeVidro` e no chat.
+
+Material novo:
+
+1. Crie `src/estilos/materiais/neblina.css` com o seletor `[data-material="neblina"]`. O que os vidros têm em comum já vem de `vidro.css`; defina quanto se vê através (`--janela-bg`, `--bg-menu`, `--bg-barra`) e como (`--vidro` e `--vidro-barra`, o desfoque). `--brilho`, `--raio-botao`, `--miolo` e `--moldura` são opcionais; veja `liquidGlass.css` e `aero.css`. Cor, só a partir das variáveis do tema.
+2. Em `src/estilos/principal.css`, junto dos outros materiais: `@import "./materiais/neblina.css";`
+3. Acrescente o id em `materiais`, no `src/sistema/fundos.ts`, e use em algum fundo.
+
+Quem não escolheu nenhum fica com o do sistema: Fosco no Windows, Liquid Glass no macOS e Janelas de vidro no Linux (campo `fundo` em `src/sistema/peles.ts`).
+
+O `npm run test` mede o contraste de cada tema com cada material.
 
 ### Uma aplicação
 
@@ -138,7 +148,7 @@ defineProps<{ args: ArgsApp }>()
 </template>
 ```
 
-Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `ampla`, `fixoNaBarra`, `naArea`, `noMenu`. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
+Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `ampla`, `fixoNaBarra`, `naArea`, `noMenu`, `cabecalho`, `dentroDe`. Com `dentroDe: 'configuracoes'` ela vira uma página de Configurações, como Meu Setup e Aplicações: mantém ícone, link e nome no chat, mas não tem janela própria nem lugar na barra. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
 
 ### Um papel de parede
 
@@ -146,7 +156,7 @@ Uma linha em `src/sistema/papeis.ts` e o desenho em `src/estilos/papeis.css`, em
 
 ### Uma pele
 
-Acrescente o id ao tipo `Pele` (`src/tipos/sistema.ts`), a definição em `src/sistema/peles.ts`, o `src/estilos/peles/<id>.css` com o `@import` em `principal.css` e a variante em `tokens.css`. O `typecheck` aponta o que faltar.
+Acrescente o id ao tipo `Pele` (`src/tipos/sistema.ts`), a definição em `src/sistema/peles.ts` (inclusive o fundo padrão e, em `ajustes`, a forma da tela de Configurações), o `src/estilos/peles/<id>.css` com o `@import` em `principal.css` e a variante em `tokens.css`. O `typecheck` aponta o que faltar.
 
 ## Atualizar os dados
 
@@ -171,7 +181,7 @@ A memória vale enquanto a janela está aberta; `/limpar` a apaga.
 | Parâmetro | Efeito |
 |---|---|
 | `abrir=curriculo,vscode` | Abre aplicações, por id ou apelido |
-| `<app>.<chave>=valor` | `curriculo.secao=formacao`, `impressao.layout=moderno`, `impressao.ocultar=projetos`, `setup.destaque=gpu`, `configuracoes.aba=papel`, `vscode.arquivo=Setup.json` |
+| `<app>.<chave>=valor` | `curriculo.secao=formacao`, `impressao.layout=moderno`, `impressao.ocultar=projetos`, `setup.destaque=gpu`, `configuracoes.aba=papel` (`tema`, `fundo`, `papel`, `sistema`, `setup`, `aplicacoes`), `vscode.arquivo=Setup.json` |
 | `cmd=quem é o marcos?` | Envia ao chat depois de destravar. Até 10 por link, 600 caracteres cada |
 | `tema=light` `fundo=liquidGlass` `papel=aurora` `so=macos` | Valem só naquela visita |
 | `max=1` | Maximiza a última janela aberta |

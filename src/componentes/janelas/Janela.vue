@@ -4,8 +4,11 @@ import Botao from '@/componentes/base/Botao.vue'
 import EstadoVazio from '@/componentes/base/EstadoVazio.vue'
 import { CHAVE_DA_JANELA } from '@/composables/useJanelaAtual'
 import { useJanelaMovel } from '@/composables/useJanelaMovel'
+import { materialDaJanela } from '@/sistema/fundos'
 import { registrarErro } from '@/sistema/diagnostico'
+import { acharApp } from '@/sistema/registro'
 import { useJanelasStore } from '@/stores/janelas'
+import { usePreferenciasStore } from '@/stores/preferencias'
 import AlcasDeJanela from './AlcasDeJanela.vue'
 import CabecalhoDeJanela from './CabecalhoDeJanela.vue'
 import { aplicacaoAssincrona } from './aplicacaoAssincrona'
@@ -16,13 +19,16 @@ import type { Janela } from '@/tipos/sistema'
 const { janela } = defineProps<{ janela: Janela }>()
 
 const store = useJanelasStore()
+const preferencias = usePreferenciasStore()
 const moldura = useTemplateRef<HTMLElement>('moldura')
 const { movendo, iniciarArraste, iniciarRedimensionamento, aoTeclar } = useJanelaMovel(() => janela)
 const { ida, jaMinimizou, movimento, aoTerminarTransicao } = useAnimacaoDaJanela(() => janela, moldura)
 const { focarDentro, aoMontarAplicacao, aoReceberFoco } = useFocoDaJanela(() => janela, moldura)
 
 const Aplicacao = aplicacaoAssincrona(janela.app)
+const sobreposto = acharApp(janela.app)?.cabecalho === 'sobreposto'
 const ativa = computed(() => store.ativa?.id === janela.id)
+const material = computed(() => preferencias.vestir(materialDaJanela(preferencias.fundo, ativa.value)))
 const maximizada = computed(() => store.ehMaximizada(janela))
 const falhou = computed(() => store.falhas.has(janela.id))
 const comMovimento = computed(() => movimento.value === 'normal')
@@ -43,6 +49,8 @@ const estilo = computed(() => ({
 provide(CHAVE_DA_JANELA, {
   id: janela.id,
   definirTitulo: (titulo) => store.definirTitulo(janela.id, titulo),
+  definirParte: (app) => store.definirParte(janela.id, app),
+  aoMontarConteudo: aoMontarAplicacao,
   fechar: () => { store.fechar(janela.id) },
   ativa
 })
@@ -61,12 +69,14 @@ onErrorCaptured((erro) => {
     class="janela pointer-events-auto absolute flex flex-col bg-janela vidro focus-visible:shadow-janela-ativa focus-visible:outline-none"
     :class="[maximizada ? 'rounded-none' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
     :style="estilo"
+    v-bind="material"
     role="dialog"
     tabindex="-1"
     :aria-labelledby="`titulo-${janela.id}`"
     :inert="janela.minimizada || janela.fase === 'fechando'"
     :data-janela="janela.id"
     :data-app="janela.app"
+    :data-parte="janela.parte"
     :data-ativa="ativa || undefined"
     :data-fase="janela.fase"
     :data-minimizada="janela.minimizada || undefined"
@@ -82,12 +92,16 @@ onErrorCaptured((erro) => {
     <CabecalhoDeJanela
       :janela="janela"
       :ativa="ativa"
+      :sobreposto="sobreposto"
       @pointerdown="iniciarArraste"
       @mousedown.prevent="focarDentro"
       @dblclick="store.alternarMaximizada(janela.id)"
       @keydown="aoTeclar"
     />
-    <div class="@container relative isolate flex min-h-0 flex-1 flex-col overflow-hidden rounded-b-[inherit]">
+    <div
+      class="@container relative isolate mx-(--moldura) mb-(--moldura) flex min-h-0 flex-1 flex-col overflow-hidden bg-(--miolo)"
+      :class="sobreposto ? 'mt-(--moldura) rounded-[inherit]' : 'rounded-b-[inherit]'"
+    >
       <EstadoVazio
         v-if="falhou || !Aplicacao"
         role="alert"

@@ -1,0 +1,25 @@
+/* Liquid Glass: vidro grosso, com desfoque, cor avivada e luz nas quinas.
+
+   Em `--vidro`, o primeiro `brightness` devolve parte da luz que o segundo tira; juntos, eles põem um teto no que está
+   atrás, e o texto se lê até sobre uma página branca. Ganho maior no primeiro estoura um canal antes do outro e muda a cor.
+   O `saturate` vem por último: aviva a cor de trás sem mexer na luz. No tema claro é o espelho: `invert` nas pontas troca o teto por um piso.
+   Os outros vidros usam a mesma conta. `testes/estilos/contraste.test.ts` confere cada tema com o pior fundo possível. */
+[data-material="liquidGlass"] {
+  --janela-bg: color-mix(in srgb, var(--papel-1) 46%, transparent);
+  --bg-menu: color-mix(in srgb, var(--papel-1) 52%, transparent);
+  --bg-barra: color-mix(in srgb, var(--papel-1) 42%, transparent);
+
+  --vidro: blur(26px) brightness(2.6) brightness(.27) saturate(2.6);
+  --vidro-barra: blur(26px) saturate(1.5) brightness(1.15);
+  --brilho: inset 0 1px 1px rgb(255 255 255 / .42), inset 1px 0 1px rgb(255 255 255 / .12), inset 0 -1px 1px rgb(255 255 255 / .16), inset 0 0 18px rgb(255 255 255 / .08);
+  --raio-botao: 999px;
+}
+
+[data-material="liquidGlass"]:where([data-tema-tipo="claro"]) {
+  --janela-bg: color-mix(in srgb, var(--papel-2) 58%, transparent);
+  --bg-menu: color-mix(in srgb, var(--papel-2) 62%, transparent);
+
+  --vidro: blur(26px) invert(1) brightness(3) brightness(.13) invert(1) saturate(3.4);
+  --vidro-barra: blur(26px) saturate(1.6);
+  --brilho: inset 0 1px 1px rgb(255 255 255 / .95), inset 1px 0 1px rgb(255 255 255 / .6), inset 0 -1px 1px rgb(255 255 255 / .5), inset 0 0 18px rgb(255 255 255 / .35), 0 0 2px rgb(0 0 0 / .14);
+}

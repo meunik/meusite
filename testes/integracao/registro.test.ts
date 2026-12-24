@@ -5,8 +5,14 @@ import { acharApp, aplicacoes } from '@/sistema/registro'
 
 /** O registro de verdade, com as aplicações que existem: cada uma foi escrita numa tarefa, e só juntas dá para conferir. */
 describe('registro das aplicações', () => {
-  it('a barra começa com os seis aplicativos fixos, na ordem, mesmo sem nada aberto', () => {
-    expect(daBarra(aplicacoes, []).map(({ id }) => id)).toEqual(['marcos-code', 'vscode', 'curriculo', 'setup', 'fotos', 'aplicacoes'])
+  it('a barra começa com os cinco aplicativos fixos, na ordem, mesmo sem nada aberto', () => {
+    expect(daBarra(aplicacoes, []).map(({ id }) => id)).toEqual(['marcos-code', 'vscode', 'curriculo', 'fotos', 'configuracoes'])
+  })
+
+  it('Meu Setup e Aplicações moram em Configurações, e continuam com ícone na área de trabalho', () => {
+    const partes = aplicacoes.filter(({ dentroDe }) => dentroDe)
+    expect(partes.map(({ id, dentroDe }) => [id, dentroDe])).toEqual([['setup', 'configuracoes'], ['aplicacoes', 'configuracoes']])
+    expect(partes.every(({ naArea }) => naArea !== false)).toBe(true)
   })
 
   it('o botão de menu não repete o símbolo de nenhum aplicativo, nem a marca', () => {

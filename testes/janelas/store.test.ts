@@ -45,6 +45,16 @@ describe('abrir', () => {
     expect(app('vscode')?.args).not.toBe(argsDaPrimeira)
     expect(store.ativa?.app).toBe('vscode')
   })
+  it('a que mora em outra abre na janela dela, na página certa, e só é achada enquanto está à mostra', () => {
+    const janela = store.abrir('parte', { destaque: 'x' })
+    expect(janela).toMatchObject({ app: 'configuracoes', parte: 'parte', args: { destaque: 'x', aba: 'parte' } })
+    expect(store.abrir('configuracoes')?.id).toBe(janela?.id)
+    expect(store.janelas).toHaveLength(1)
+    expect(store.achar('parte')?.id).toBe(janela?.id)
+    store.definirParte(janela?.id ?? '', undefined)
+    expect(store.achar('parte')).toBeNull()
+    expect(store.achar('configuracoes')?.id).toBe(janela?.id)
+  })
   it('aplicação que não existe devolve null e avisa, fora quando silencioso', () => {
     expect(store.abrir('nada', undefined, { silencioso: true })).toBeNull()
     expect(useAvisosStore().avisos).toHaveLength(0)

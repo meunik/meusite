@@ -13,9 +13,10 @@ export function estaFixo(app: DefinicaoApp, trocada: readonly string[]): boolean
   return Boolean(app.fixoNaBarra) !== trocada.includes(app.id)
 }
 
-/** Na barra: os fixos, abertos ou não, e depois os abertos que não são fixos, pela ordem de abertura. */
+/** Na barra, só quem tem janela própria: os fixos, abertos ou não, e depois os abertos que não são fixos, pela ordem de abertura. */
 export function daBarra(apps: readonly DefinicaoApp[], janelas: readonly Janela[], trocada: readonly string[] = []): DefinicaoApp[] {
+  const comJanela = apps.filter((app) => !app.dentroDe)
   const abertos = janelas.filter((janela) => janela.fase !== 'fechando').map((janela) => janela.app)
-  const extras = abertos.flatMap((id) => apps.find((app) => app.id === id && !estaFixo(app, trocada)) ?? [])
-  return [...apps.filter((app) => estaFixo(app, trocada)), ...new Set(extras)]
+  const extras = abertos.flatMap((id) => comJanela.find((app) => app.id === id && !estaFixo(app, trocada)) ?? [])
+  return [...comJanela.filter((app) => estaFixo(app, trocada)), ...new Set(extras)]
 }

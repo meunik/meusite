@@ -4,6 +4,10 @@ import type { ComputedRef, InjectionKey } from 'vue'
 export interface JanelaAtual {
   id: string
   definirTitulo(titulo: string): void
+  /** Diz qual aplicação está à mostra aqui dentro (`dentroDe`, no registro), para "fecha o setup" saber qual janela é. */
+  definirParte(app: string | undefined): void
+  /** Para o conteúdo que chega depois da janela: se o foco ficou esperando nela, ele entra. */
+  aoMontarConteudo(): void
   fechar(): void
   ativa: ComputedRef<boolean>
 }
@@ -16,6 +20,8 @@ export function useJanelaAtual(): JanelaAtual {
   return inject(CHAVE_DA_JANELA, () => ({
     id: '',
     definirTitulo: () => {},
+    definirParte: () => {},
+    aoMontarConteudo: () => {},
     fechar: () => {},
     ativa: computed(() => true)
   }), true)

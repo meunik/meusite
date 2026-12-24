@@ -1,7 +1,7 @@
 // A rede cai logo depois da carga, ainda no bloqueio: tudo o que é local precisa continuar funcionando.
 // Só vale contra o build (`npm run preview`): no servidor de desenvolvimento cada módulo é buscado na hora.
 // Uso: captura.mjs "" <saida.png> --endereco=http://127.0.0.1:5197 --animado --passos=ferramentas/roteiros/sem-rede.mjs
-import { criarRoteiro, daBarra } from './comum.mjs'
+import { criarRoteiro, daBarra, daJanela } from './comum.mjs'
 
 const LOCAIS = { vscode: /Olá, sou Marcos/, curriculo: /SPDM/, setup: /i7-13700F/, aplicacoes: /FileShare/, impressao: /Moderno/, configuracoes: /SeilaColor/ }
 
@@ -22,7 +22,7 @@ export default async (pagina) => {
   for (const [app, texto] of Object.entries(LOCAIS)) {
     await r.mandar(`abre ${app === 'impressao' ? 'a impressão' : app === 'aplicacoes' ? 'as aplicações' : app === 'configuracoes' ? 'as configurações' : `o ${app}`}`)
     await assentar()
-    const corpo = await avaliar((id) => document.querySelector(`[data-app="${id}"]`)?.innerText ?? '', app)
+    const corpo = await avaliar((onde) => document.querySelector(onde)?.innerText ?? '', daJanela(app))
     conferir(`${app}: abre com o conteúdo`, texto.test(corpo), corpo.slice(0, 160))
     conferir(`${app}: ícones e imagens`, (await falhos()).length === 0, await falhos())
     await capturar(`semrede-${app}.png`)
