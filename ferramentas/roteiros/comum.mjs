@@ -39,7 +39,11 @@ export function criarRoteiro(pagina) {
   const janela = async (app) => (await janelas()).find((aberta) => aberta.app === app || aberta.parte === app) ?? null
 
   /** Espera as animações de janela e de menu acabarem. */
-  const assentar = () => esperar(550)
+  const assentar = async () => {
+    await esperar(550)
+    // Com o computador ocupado a janela demora a montar, e a animação dela passa dos 550.
+    await esperar(() => [...document.querySelectorAll('[data-janela]')].every((janela) => janela.getAnimations().every(({ playState }) => playState !== 'running')))
+  }
 
   const destravar = async (tecla = 'a') => {
     if (await avaliar(() => document.documentElement.dataset.bloqueio) === 'livre') return

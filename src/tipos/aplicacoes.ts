@@ -17,6 +17,8 @@ export interface DefinicaoApp {
   ampla?: boolean
   /** `sobreposto`: a aplicação vai até o alto da janela e a barra de título fica por cima dela, sem fundo. */
   cabecalho?: 'sobreposto'
+  /** Precisa de toda a altura (conversa, editor, site): no celular o título é sempre o pequeno. */
+  tituloPequeno?: boolean
   /**
    * Id da aplicação em que esta aparece como página. Continua com ícone, link e nome no chat, mas não tem janela nem
    * lugar na barra: abrir leva à janela da outra, com `args.aba` igual ao id desta. As medidas acima não contam.

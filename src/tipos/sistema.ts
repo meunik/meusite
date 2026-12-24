@@ -5,7 +5,7 @@ import type { IdPapel } from '@/sistema/papeis'
 /** Os ids saem das listas de `sistema/`: tema, fundo ou papel novo não mexe neste arquivo. */
 export type { IdTema, IdFundo, IdMaterial, IdPapel }
 
-export type Pele = 'windows' | 'macos' | 'linux'
+export type Pele = 'windows' | 'macos' | 'linux' | 'android' | 'ios'
 export type PreferenciaDePele = 'auto' | Pele
 /** `auto`: o fundo que combina com a pele em uso. */
 export type PreferenciaDeFundo = 'auto' | IdFundo
@@ -97,7 +97,7 @@ export interface DefinicaoDePele {
   }
   bloqueio: {
     arranjo: 'embaixo' | 'centro'
-    relogio: 'grande-embaixo' | 'grande-topo' | 'discreto-topo'
+    relogio: 'grande-embaixo' | 'grande-topo' | 'discreto-topo' | 'gigante' | 'data-antes'
     saida: 'subir' | 'esmaecer' | 'subir-inteira'
   }
   /** O que a barra superior mostra; sem efeito quando `barraSuperior` é falso. */
@@ -120,7 +120,7 @@ export interface DefinicaoDePele {
       icones: 'soltos' | 'em-quadrados'
       /** A coluna tem um fundo diferente do resto da janela. */
       destacada: boolean
-      emUso: 'traco' | 'cheio' | 'suave'
+      emUso: 'traco' | 'cheio' | 'suave' | 'nenhum'
     }
     /** `na-barra`: na altura dos botões da janela, à esquerda ou ao centro. */
     titulo: 'grande' | 'na-barra-esquerda' | 'na-barra-centro'
@@ -130,4 +130,20 @@ export interface DefinicaoDePele {
     /** Mostra a tela como está no alto das páginas de aparência. */
     comTelaAtual: boolean
   }
+  /** Nulo nas de computador. Com ele não há barra nem moldura de janela: tela inicial e um aplicativo por vez. */
+  celular: DefinicaoDeCelular | null
+}
+
+export interface DefinicaoDeCelular {
+  /** Data no alto da tela inicial, com os ícones embaixo; sem ela, os ícones começam do alto. */
+  comData: boolean
+  /** `campo`: largo, embaixo da dock. `pilula`: pequena, em cima dela. */
+  busca: 'campo' | 'pilula'
+  /** Quantos aplicativos fixos cabem na dock; os outros ficam na grade. */
+  naDock: number
+  dockComFundo: boolean
+  /** Todos os aplicativos: grade puxada de baixo ou lista que vem da direita. */
+  lista: 'gaveta' | 'biblioteca'
+  /** Dentro do aplicativo. `titulo-grande` encolhe ao rolar. */
+  cabecalho: 'seta' | 'titulo-grande'
 }

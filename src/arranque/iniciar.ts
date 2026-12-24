@@ -1,5 +1,6 @@
 import { nextTick } from 'vue'
 import { marcarPronto } from '@/sistema/diagnostico'
+import { peles } from '@/sistema/peles'
 import { acharApp } from '@/sistema/registro'
 import { useAvisosStore } from '@/stores/avisos'
 import { useBloqueioStore } from '@/stores/bloqueio'
@@ -19,7 +20,9 @@ function argsDoApp(id: string, args: ParametrosDaPagina['args']): ArgsApp {
 
 function abrirJanelas({ abrir, args, comandos, maximizar, semChat }: ParametrosDaPagina): void {
   const janelas = useJanelasStore()
-  if (!semChat || comandos.length) janelas.abrir(CHAT, {}, { silencioso: true })
+  // No celular um aplicativo tapa a tela toda: sem pedido no link, quem chega vê a tela inicial.
+  const comChat = !semChat && !peles[usePreferenciasStore().pele].celular
+  if (comChat || comandos.length) janelas.abrir(CHAT, {}, { silencioso: true })
 
   let ultima: Janela | null = null
   for (const nome of abrir) {

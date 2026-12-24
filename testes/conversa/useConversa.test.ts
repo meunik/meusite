@@ -7,6 +7,7 @@ const responder = vi.hoisted(() => vi.fn<(texto: string, contexto: ContextoDoCha
 vi.mock('@/cerebro', async (original) => ({ ...await original<typeof import('@/cerebro')>(), responder }))
 vi.mock('@/sistema/registro', () => import('../janelas/registroDeProva'))
 vi.mock('@/composables/useAmbiente', () => ({
+  definirPeleDeCelular: () => {},
   useAmbiente: () => ({ ehCelular: ref(false), movimento: ref('nenhum'), duracao: () => 0 })
 }))
 const cerebro = await vi.importActual<typeof import('@/cerebro')>('@/cerebro')

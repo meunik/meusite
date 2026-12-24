@@ -1,0 +1,14 @@
+/* Ícones de cantos contínuos e dock de vidro solta da borda. */
+html[data-so="ios"] {
+  --altura-barra-superior: 0px;
+  --espessura-barra: 0px;
+  --altura-titulo: 0px;
+  --raio-janela: 0px;
+  --raio-barra: 32px;
+  --margem-barra: 0px;
+  --raio-icone: 15px;
+  --raio-ao-abrir: 48px;
+  --fundo-barra: color-mix(in srgb, var(--bg-barra) 72%, transparent);
+  --sombra-janela: 0 0 0 transparent;
+  --sombra-janela-ativa: 0 0 0 transparent;
+}

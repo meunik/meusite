@@ -6,7 +6,7 @@ import { useJanelasStore } from '@/stores/janelas'
 
 const ehCelular = ref(false)
 vi.mock('@/sistema/registro', () => import('./registroDeProva'))
-vi.mock('@/composables/useAmbiente', () => ({ useAmbiente: () => ({ ehCelular, movimento: ref('normal'), duracao: () => 0 }) }))
+vi.mock('@/composables/useAmbiente', () => ({ definirPeleDeCelular: () => {}, useAmbiente: () => ({ ehCelular, movimento: ref('normal'), duracao: () => 0 }) }))
 
 const SEIS = ['marcos-code', 'vscode', 'curriculo', 'setup', 'fotos', 'aplicacoes']
 let store: ReturnType<typeof useJanelasStore>

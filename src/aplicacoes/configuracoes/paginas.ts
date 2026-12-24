@@ -5,6 +5,7 @@ import { papeis } from '@/sistema/papeis'
 import { peles } from '@/sistema/peles'
 import { aplicacoes } from '@/sistema/registro'
 import { temas } from '@/sistema/temas'
+import { simples } from '@/utilitarios/simples'
 import { projetos, semProjeto } from '../projetos/lista'
 import Cores from './paginas/Cores.vue'
 import Fundos from './paginas/Fundos.vue'
@@ -50,8 +51,6 @@ export const paginas: readonly Pagina[] = [...proprias, ...partes]
 export function acharPagina(id: unknown): Pagina | null {
   return paginas.find((pagina) => pagina.id === id) ?? null
 }
-
-const simples = (texto: string) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 
 export interface Achado { pagina: Pagina; detalhe?: string }
 

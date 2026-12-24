@@ -52,7 +52,7 @@ export default async (pagina) => {
       r.conferir(`${largura}x${altura} ${app}: página não rola de lado`, sobra <= 0, sobra)
       if (app === 'vscode' || app === 'marcos-code') await r.capturar(`res-${largura}-${app}.png`)
     }
-    r.conferir(`${largura}x${altura}: fechar responde`, await r.clicar(controle('configuracoes', 'fechar')).then(() => true, () => false))
+    r.conferir(`${largura}x${altura}: fechar responde`, await r.clicar((await pagina.avaliar(() => Boolean(document.querySelector('[data-app=configuracoes] [data-acao=voltar]')))) ? '[data-app=configuracoes] [data-acao=voltar]' : controle('configuracoes', 'fechar')).then(() => true, () => false))
   }
   return r.resultado()
 }

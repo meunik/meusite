@@ -52,6 +52,18 @@
     visibility 0s var(--tempo);
 }
 
+/* Celular: o aplicativo cresce do ícone dele e volta para lá ao fechar. */
+.janela[data-do-icone]:is([data-fase="abrindo"], [data-fase="fechando"]) {
+  border-radius: var(--raio-ao-abrir);
+  transform: translate(var(--ida-x), var(--ida-y)) scale(var(--escala-minimizar));
+}
+
+/* Só some depois que a da frente acabou de cobrir. */
+.janela[data-atras] {
+  visibility: hidden;
+  transition: visibility 0s var(--duracao-abrir);
+}
+
 /* Segue o ponteiro sem atraso. Ao puxar uma maximizada, só o tamanho se acomoda. */
 .janela[data-movendo] { transition-property: transform, opacity, visibility; }
 .janela[data-movendo="arrastar"] { transition-property: transform, opacity, visibility, width, height; }

@@ -12,6 +12,7 @@ export function paginaExterna({ endereco, ...pagina }: Pagina): DefinicaoApp {
     ampla: true,
     larguraMinima: 420,
     alturaMinima: 360,
+    tituloPequeno: true,
     async componente() {
       const { default: AplicacaoExterna } = await import('./AplicacaoExterna.vue')
       // `__esModule`: é por ele que `defineAsyncComponent` sabe que o componente está em `default`.

@@ -4,6 +4,7 @@ import PapelDeParede from '@/componentes/sistema/PapelDeParede.vue'
 import { materialDaJanela, materialGeral } from '@/sistema/fundos'
 import { temas } from '@/sistema/temas'
 import type { DefinicaoDePele, IdFundo, IdPapel, IdTema } from '@/tipos/sistema'
+import CelularEmMiniatura from './CelularEmMiniatura.vue'
 import JanelaEmMiniatura from './JanelaEmMiniatura.vue'
 
 /** A área de trabalho em miniatura: papel, barras e duas janelas, com as cores do tema, os materiais do fundo e a forma da pele. */
@@ -23,8 +24,9 @@ const vestirJanela = (emUso: boolean) => ({ ...cores.value, 'data-material': mat
 <template>
   <span class="absolute inset-0 flex flex-col" v-bind="cores" :data-material="materialGeral(fundo)" aria-hidden="true">
     <PapelDeParede :id="papel" miniatura />
+    <CelularEmMiniatura v-if="pele.celular" :forma="pele.celular" :aplicativo="vestirJanela(true)" />
     <span v-if="pele.barraSuperior" class="relative h-2 bg-barra vidro-barra" />
-    <span class="relative flex min-h-0 flex-1" :class="aoLado ? 'flex-row' : 'flex-col-reverse'">
+    <span v-if="!pele.celular" class="relative flex min-h-0 flex-1" :class="aoLado ? 'flex-row' : 'flex-col-reverse'">
       <span class="flex items-center justify-center gap-1 bg-barra vidro-barra" :class="formaDaBarra">
         <span v-for="item in 4" :key="item" class="size-1.5 rounded-pilula" :class="item === 1 ? 'bg-destaque' : 'bg-icone-normal'" />
       </span>

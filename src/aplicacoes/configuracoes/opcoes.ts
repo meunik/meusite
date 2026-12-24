@@ -27,15 +27,21 @@ export const opcoesDePapel: Opcao<IdPapel>[] = papeis.map(({ id, nome }) => ({ i
 const RESUMOS: Record<Pele, string> = {
   windows: 'Barra embaixo, de ponta a ponta',
   macos: 'Barra no topo e dock solta',
-  linux: 'Barra no topo e lançador ao lado'
+  linux: 'Barra no topo e lançador ao lado',
+  android: 'Gaveta de aplicativos e busca embaixo',
+  ios: 'Dock de vidro e Biblioteca de Apps'
 }
 
 const reconhecida = peles[detectarPele(lerSinaisDoNavegador())]
 
-export const opcoesDeSistema: Opcao<PreferenciaDePele>[] = [
-  { id: 'auto', titulo: 'Automático', descricao: `Reconhecido: ${reconhecida.nome}` },
-  ...Object.values(peles).map(({ id, nome }) => ({ id, titulo: nome, descricao: RESUMOS[id] }))
-]
+/** As de celular só são oferecidas a quem está num celular ou já usa uma delas. */
+export function opcoesDeSistema(atual: DefinicaoDePele): Opcao<PreferenciaDePele>[] {
+  const todas = Boolean(reconhecida.celular ?? atual.celular)
+  return [
+    { id: 'auto', titulo: 'Automático', descricao: `Reconhecido: ${reconhecida.nome}` },
+    ...Object.values(peles).filter(({ celular }) => todas || !celular).map(({ id, nome }) => ({ id, titulo: nome, descricao: RESUMOS[id] }))
+  ]
+}
 
 export function peleDaOpcao(id: PreferenciaDePele): DefinicaoDePele {
   return id === 'auto' ? reconhecida : peles[id]

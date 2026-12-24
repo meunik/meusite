@@ -106,7 +106,7 @@ Material novo:
 2. Em `src/estilos/principal.css`, junto dos outros materiais: `@import "./materiais/neblina.css";`
 3. Acrescente o id em `materiais`, no `src/sistema/fundos.ts`, e use em algum fundo.
 
-Quem não escolheu nenhum fica com o do sistema: Fosco no Windows, Liquid Glass no macOS e Janelas de vidro no Linux (campo `fundo` em `src/sistema/peles.ts`).
+Quem não escolheu nenhum fica com o do sistema: Fosco no Windows e no Android, Liquid Glass no macOS e no iOS, e Janelas de vidro no Linux (campo `fundo` em `src/sistema/peles.ts`).
 
 O `npm run test` mede o contraste de cada tema com cada material.
 
@@ -158,6 +158,8 @@ Uma linha em `src/sistema/papeis.ts` e o desenho em `src/estilos/papeis.css`, em
 ### Uma pele
 
 Acrescente o id ao tipo `Pele` (`src/tipos/sistema.ts`), a definição em `src/sistema/peles.ts` (inclusive o fundo padrão e, em `ajustes`, a forma da tela de Configurações), o `src/estilos/peles/<id>.css` com o `@import` em `principal.css` e a variante em `tokens.css`. O `typecheck` aponta o que faltar.
+
+Android e iOS são peles de celular: o campo `celular` diz como são a tela inicial, a lista de aplicativos e o cabeçalho, e os componentes ficam em `src/componentes/celular/`. Nelas o site começa na tela inicial, mostra um aplicativo por vez e o voltar do aparelho volta uma tela (`retorno.ts`). O navegador é reconhecido em `detectarPele`; iPad e tablet Android ficam com a pele de computador. No computador, veja com `?so=android` ou `?so=ios` numa janela estreita. `tituloPequeno` no `registro.ts` da aplicação tira o título grande do iOS.
 
 ## Atualizar os dados
 
@@ -251,6 +253,7 @@ npm run captura -- "github=falha" .ai/tmp/fim.png 1440 900 --animado --passos=fe
 | `conversa` | 37 conversas digitadas (`PARTE=1` a `4`, variável de ambiente) |
 | `teclado` | Tudo sem mouse (passe `--so=windows`, `macos` ou `linux`) |
 | `celular` | Só toque, em `390 844` |
+| `android-ios` | Android e iPhone reconhecidos: bloqueio, tela inicial, gestos, voltar, deitado (`APARELHO=ios`, variável de ambiente, para o iPhone) |
 | `links` | Links diretos e valores inválidos |
 | `guardado-com-lixo` | Preferências corrompidas |
 | `resolucoes` | Cinco tamanhos de tela: rolagem, cortes, contraste |

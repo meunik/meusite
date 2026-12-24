@@ -1,8 +1,9 @@
-import { nextTick, onMounted, ref, shallowRef, watch } from 'vue'
+import { nextTick, onMounted, ref, shallowRef, watch, watchEffect } from 'vue'
 import type { Ref } from 'vue'
 import { useJanelaAtual } from '@/composables/useJanelaAtual'
 import type { ArgsApp } from '@/tipos/sistema'
 import { acharPagina, paginas } from './paginas'
+import { useUmaColuna } from './useUmaColuna'
 
 /**
  * A página à mostra. Em janela estreita só cabe uma coluna: ou a lista (`naLista`) ou a página.
@@ -13,6 +14,8 @@ export function usePaginaAtual(args: () => ArgsApp, raiz: Readonly<Ref<HTMLEleme
   const pedida = acharPagina(args().aba)
   const pagina = shallowRef(pedida ?? paginas[0])
   const naLista = ref(!pedida)
+  /** Quem chegou direto a uma página volta para onde estava, não para a lista. */
+  const veioDaLista = ref(false)
 
   const focar = (seletor: string) => raiz.value?.querySelector<HTMLElement>(seletor)?.focus({ preventScroll: true })
 
@@ -26,6 +29,7 @@ export function usePaginaAtual(args: () => ArgsApp, raiz: Readonly<Ref<HTMLEleme
 
   function irPara(id: string) {
     pagina.value = acharPagina(id) ?? pagina.value
+    veioDaLista.value = true
     void trocarDeColuna(false, '[data-titulo-da-pagina]')
   }
 
@@ -38,11 +42,16 @@ export function usePaginaAtual(args: () => ArgsApp, raiz: Readonly<Ref<HTMLEleme
     if (!nova) return
     pagina.value = nova
     naLista.value = false
+    veioDaLista.value = false
     await nextTick()
     focar('[data-pagina] [data-foco-inicial]')
   }
 
   watch(pagina, ({ id, parte }) => janela.definirParte(parte ? id : undefined), { immediate: true })
+  const umaColuna = useUmaColuna(raiz)
+  watchEffect(() => janela.definirInterna(naLista.value || !umaColuna.value
+    ? undefined
+    : { titulo: pagina.value.titulo, voltar: veioDaLista.value ? voltar : undefined }))
   onMounted(atender)
   watch(args, atender)
 

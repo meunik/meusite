@@ -1,10 +1,13 @@
-import { readonly, ref, watch } from 'vue'
+import { computed, readonly, ref, watch } from 'vue'
 import type { Ref } from 'vue'
 import type { Movimento } from '@/tipos/sistema'
 
 /** Estado único da página: todos os componentes leem o mesmo. Fora do navegador (testes) vale o padrão. */
 const noNavegador = typeof window !== 'undefined'
-const ehCelular = ref(false)
+const estreita = ref(false)
+const peleDeCelular = ref(false)
+/** Tela estreita ou, em qualquer largura (celular deitado), pele de celular. */
+const ehCelular = computed(() => estreita.value || peleDeCelular.value)
 const movimento = ref<Movimento>('normal')
 
 function observar(consulta: string, aoMudar: (casa: boolean) => void) {
@@ -15,11 +18,16 @@ function observar(consulta: string, aoMudar: (casa: boolean) => void) {
 
 if (noNavegador) {
   const rapido = new URLSearchParams(window.location.search).get('rapido') === '1'
-  observar('(width < 768px)', (casa) => { ehCelular.value = casa })
+  observar('(width < 768px)', (casa) => { estreita.value = casa })
   observar('(prefers-reduced-motion: reduce)', (casa) => {
     movimento.value = rapido ? 'nenhum' : casa ? 'reduzido' : 'normal'
   })
   watch(movimento, (valor) => { document.documentElement.dataset.movimento = valor }, { immediate: true, flush: 'sync' })
+}
+
+/** Quem conhece a pele é a store de preferências; ela conta aqui. */
+export function definirPeleDeCelular(valor: boolean): void {
+  peleDeCelular.value = valor
 }
 
 /** Valor atual, em milissegundos, de um token de duração: `duracao('--duracao-abrir')`. */
@@ -36,5 +44,5 @@ export function useAmbiente(): {
   movimento: Readonly<Ref<Movimento>>
   duracao: (token: string) => number
 } {
-  return { ehCelular: readonly(ehCelular), movimento: readonly(movimento), duracao }
+  return { ehCelular, movimento: readonly(movimento), duracao }
 }

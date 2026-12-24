@@ -64,6 +64,7 @@ export function useAnimacaoDaJanela(janela: () => Janela, elemento: Readonly<Ref
   watch(() => janela().fase, (fase) => {
     clearTimeout(relogio)
     if (fase !== 'fechando') return
+    ida.value = medirIda()
     const espera = duracao('--duracao-fechar')
     if (espera) relogio = setTimeout(concluir, espera + FOLGA)
     else concluir()
@@ -75,9 +76,12 @@ export function useAnimacaoDaJanela(janela: () => Janela, elemento: Readonly<Ref
   }
 
   // Dois quadros: o primeiro desenha a janela no ponto de partida, o segundo solta a transição.
-  onMounted(() => requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (janela().fase === 'abrindo') concluir()
-  })))
+  onMounted(() => {
+    ida.value = medirIda()
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (janela().fase === 'abrindo') concluir()
+    }))
+  })
   onScopeDispose(() => clearTimeout(relogio))
 
   return { ida, jaMinimizou, movimento, aoTerminarTransicao }

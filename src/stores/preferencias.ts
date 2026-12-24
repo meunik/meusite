@@ -1,5 +1,6 @@
 import { computed, ref, watchEffect } from 'vue'
 import { defineStore } from 'pinia'
+import { definirPeleDeCelular } from '@/composables/useAmbiente'
 import { ehFundo, materialGeral } from '@/sistema/fundos'
 import { ehPapel, PAPEL_PADRAO } from '@/sistema/papeis'
 import { detectarPele, ehPele, lerSinaisDoNavegador, peles } from '@/sistema/peles'
@@ -93,6 +94,7 @@ export const usePreferenciasStore = defineStore('preferencias', () => {
 
   // Na hora (sync): quem mede a página logo depois já encontra as medidas da pele certa.
   watchEffect(() => {
+    definirPeleDeCelular(peles[pele.value].celular !== null)
     if (typeof document === 'undefined') return
     Object.assign(document.documentElement.dataset, {
       tema: tema.value,

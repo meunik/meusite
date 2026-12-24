@@ -11,5 +11,6 @@ export default {
   alturaMinima: 320,
   apelidos: ['chat'],
   ordem: 10,
+  tituloPequeno: true,
   fixoNaBarra: true
 } satisfies DefinicaoApp

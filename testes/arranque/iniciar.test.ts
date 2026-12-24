@@ -36,6 +36,14 @@ describe('arranque', () => {
     expect(janelas.janelas.find((janela) => janela.app === 'curriculo')).toMatchObject({ args: { secao: 'projetos' }, maximizada: false })
   })
 
+  it.each(['android', 'ios'])('no %s começa na tela inicial; o que o link pede abre', async (so) => {
+    expect((await abrirPagina(`so=${so}`)).apps()).toEqual([])
+    setActivePinia(createPinia())
+    expect((await abrirPagina(`so=${so}&abrir=curriculo`)).apps()).toEqual(['curriculo'])
+    setActivePinia(createPinia())
+    expect((await abrirPagina(`so=${so}&cmd=oi`)).apps()).toEqual(['marcos-code'])
+  })
+
   it.each(['naoexiste', '__proto__', 'constructor'])('abrir=%s abre só o chat, sem aviso', async (nome) => {
     const { apps } = await abrirPagina(`abrir=${nome}&max=1&__proto__.x=1`)
     expect(apps()).toEqual(['marcos-code'])

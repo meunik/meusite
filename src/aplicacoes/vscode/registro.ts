@@ -12,5 +12,6 @@ export default {
   alturaMinima: 360,
   apelidos: ['code'],
   ordem: 20,
+  tituloPequeno: true,
   fixoNaBarra: true
 } satisfies DefinicaoApp

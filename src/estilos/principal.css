@@ -18,5 +18,7 @@
 @import "./peles/windows.css";
 @import "./peles/macos.css";
 @import "./peles/linux.css";
+@import "./peles/android.css";
+@import "./peles/ios.css";
 @import "./base.css";
 @import "./papeis.css";

@@ -15,7 +15,8 @@ defineEmits<{ click: [] }>()
 const EM_USO = {
   traco: 'bg-campo text-texto-titulo',
   cheio: 'bg-primario text-primario-texto',
-  suave: 'bg-campo font-semibold text-texto-titulo'
+  suave: 'bg-campo font-semibold text-texto-titulo',
+  nenhum: 'text-texto-principal hover:bg-campo'
 }
 const cores = computed(() => (atual ? EM_USO[aspecto.emUso] : 'text-texto-principal hover:bg-campo'))
 /** Sobre o fundo cheio, o texto fraco perderia contraste. */
@@ -26,7 +27,7 @@ const corDoDetalhe = computed(() => (atual && aspecto.emUso === 'cheio' ? '' : '
   <button
     type="button"
     class="relative flex min-h-9 w-full items-center gap-3 rounded-medio px-3 py-1 text-left transition-colors duration-(--duracao-rapida)"
-    :class="cores"
+    :class="[cores, aspecto.emUso === 'nenhum' && 'min-h-12 text-medio']"
     :aria-current="atual ? 'page' : undefined"
     :data-ir-para="pagina.id"
     @click="$emit('click')"

@@ -17,7 +17,7 @@ describe('lerParametros', () => {
     expect(lido).toMatchObject({ tema: 'light', fundo: 'liquidGlass', papel: 'ondas', maximizar: true, semChat: true, rapido: true, githubFalha: true })
   })
 
-  it.each(['windows', 'macos', 'linux'])('so=%s', (so) => expect(lerParametros(`so=${so}`).so).toBe(so))
+  it.each(['windows', 'macos', 'linux', 'android', 'ios'])('so=%s', (so) => expect(lerParametros(`so=${so}`).so).toBe(so))
 
   it('bloqueio só é pulado com 0', () => {
     expect(lerParametros('bloqueio=0').semBloqueio).toBe(true)

@@ -4,6 +4,8 @@ import Botao from '@/componentes/base/Botao.vue'
 import EstadoVazio from '@/componentes/base/EstadoVazio.vue'
 import { CHAVE_DA_JANELA } from '@/composables/useJanelaAtual'
 import { useJanelaMovel } from '@/composables/useJanelaMovel'
+import { usePele } from '@/composables/usePele'
+import CabecalhoDeCelular from '@/componentes/celular/CabecalhoDeCelular.vue'
 import { materialDaJanela } from '@/sistema/fundos'
 import { registrarErro } from '@/sistema/diagnostico'
 import { acharApp } from '@/sistema/registro'
@@ -20,16 +22,20 @@ const { janela } = defineProps<{ janela: Janela }>()
 
 const store = useJanelasStore()
 const preferencias = usePreferenciasStore()
+const pele = usePele()
 const moldura = useTemplateRef<HTMLElement>('moldura')
 const { movendo, iniciarArraste, iniciarRedimensionamento, aoTeclar } = useJanelaMovel(() => janela)
 const { ida, jaMinimizou, movimento, aoTerminarTransicao } = useAnimacaoDaJanela(() => janela, moldura)
 const { focarDentro, aoMontarAplicacao, aoReceberFoco } = useFocoDaJanela(() => janela, moldura)
 
 const Aplicacao = aplicacaoAssincrona(janela.app)
-const sobreposto = acharApp(janela.app)?.cabecalho === 'sobreposto'
+const celular = computed(() => pele.value.celular)
+const sobreposto = computed(() => !celular.value && acharApp(janela.app)?.cabecalho === 'sobreposto')
 const ativa = computed(() => store.ativa?.id === janela.id)
 const material = computed(() => preferencias.vestir(materialDaJanela(preferencias.fundo, ativa.value)))
 const maximizada = computed(() => store.ehMaximizada(janela))
+/** No celular só a da frente aparece: o vidro dela mostraria as outras. */
+const atras = computed(() => Boolean(celular.value) && !ativa.value && !janela.minimizada && janela.fase !== 'fechando')
 const falhou = computed(() => store.falhas.has(janela.id))
 const comMovimento = computed(() => movimento.value === 'normal')
 
@@ -50,6 +56,7 @@ provide(CHAVE_DA_JANELA, {
   id: janela.id,
   definirTitulo: (titulo) => store.definirTitulo(janela.id, titulo),
   definirParte: (app) => store.definirParte(janela.id, app),
+  definirInterna: (pagina) => store.definirInterna(janela.id, pagina),
   aoMontarConteudo: aoMontarAplicacao,
   fechar: () => { store.fechar(janela.id) },
   ativa
@@ -67,17 +74,19 @@ onErrorCaptured((erro) => {
   <section
     ref="moldura"
     class="janela pointer-events-auto absolute flex flex-col bg-janela vidro focus-visible:shadow-janela-ativa focus-visible:outline-none"
-    :class="[maximizada ? 'rounded-none' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
+    :class="celular ? 'pb-7 shadow-none' : [maximizada ? 'rounded-none' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
     :style="estilo"
     v-bind="material"
     role="dialog"
     tabindex="-1"
     :aria-labelledby="`titulo-${janela.id}`"
-    :inert="janela.minimizada || janela.fase === 'fechando'"
+    :inert="janela.minimizada || janela.fase === 'fechando' || atras"
     :data-janela="janela.id"
     :data-app="janela.app"
     :data-parte="janela.parte"
     :data-ativa="ativa || undefined"
+    :data-atras="atras || undefined"
+    :data-do-icone="(celular && comMovimento) || undefined"
     :data-fase="janela.fase"
     :data-minimizada="janela.minimizada || undefined"
     :data-maximizada="maximizada || undefined"
@@ -89,7 +98,9 @@ onErrorCaptured((erro) => {
     @transitionend="aoTerminarTransicao"
   >
     <!-- mousedown.prevent: pegar na barra de título não tira o cursor de onde a pessoa escrevia. -->
+    <CabecalhoDeCelular v-if="celular" :janela="janela" :forma="celular.cabecalho" />
     <CabecalhoDeJanela
+      v-else
       :janela="janela"
       :ativa="ativa"
       :sobreposto="sobreposto"

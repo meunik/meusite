@@ -8,7 +8,7 @@ import type { Acao } from '@/tipos/cerebro'
 
 const ehCelular = ref(false)
 vi.mock('@/sistema/registro', () => import('./registroDeProva'))
-vi.mock('@/composables/useAmbiente', () => ({ useAmbiente: () => ({ ehCelular, movimento: ref('normal'), duracao: () => 0 }) }))
+vi.mock('@/composables/useAmbiente', () => ({ definirPeleDeCelular: () => {}, useAmbiente: () => ({ ehCelular, movimento: ref('normal'), duracao: () => 0 }) }))
 
 /** O que vem da conversa pode não ser uma `Acao` bem formada: o executor tem de aguentar. */
 const agir = (acao: object) => executarAcao({ rotulo: 'x', ...acao } as Acao)

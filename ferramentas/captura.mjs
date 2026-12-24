@@ -9,7 +9,7 @@ import { abrirNavegador, apagarSobrasAntigas, apagarTemporaria, criarTemporaria,
 
 const USO = `Uso:
   node ferramentas/captura.mjs "<parametros>" <saida.png|.pdf|.html> [largura=1440] [altura=900]
-       [--so=windows|macos|linux] [--passos=<arquivo.mjs>] [--avaliar="<js>"] [--espera=<ms>] [--animado]
+       [--so=windows|macos|linux|android|ios] [--passos=<arquivo.mjs>] [--avaliar="<js>"] [--espera=<ms>] [--animado]
        [--endereco=http://127.0.0.1:5180] [--falhar-com-erros] [--prazo=<ms, até 90000>]`
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -19,7 +19,7 @@ const PORTAS = Array.from({ length: 19 }, (_, indice) => 5181 + indice) // a 518
 /** Pastas do projeto: a ferramenta apaga a saída antiga antes de gravar, então nenhuma captura pode cair nelas. */
 const PASTAS_PROTEGIDAS = ['src', 'testes', 'ferramentas', 'public', 'esboco']
 const EXTENSAO = /\.(png|pdf|html)$/i
-const SISTEMAS = ['windows', 'macos', 'linux']
+const SISTEMAS = ['windows', 'macos', 'linux', 'android', 'ios']
 
 // O `npm run` troca a pasta atual pela raiz do projeto; INIT_CWD é a pasta de onde a pessoa chamou.
 const PASTA_DE_ORIGEM = process.env.npm_lifecycle_event === 'captura' ? process.env.INIT_CWD : process.cwd()

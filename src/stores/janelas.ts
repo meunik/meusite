@@ -1,4 +1,4 @@
-import { computed, reactive, ref, shallowRef } from 'vue'
+import { computed, reactive, ref, shallowReactive, shallowRef } from 'vue'
 import { defineStore } from 'pinia'
 import { useAmbiente } from '@/composables/useAmbiente'
 import { usePele } from '@/composables/usePele'
@@ -13,6 +13,9 @@ import type { ArgsApp, Area, EstadoDaJanela, Geometria, Janela, RetratoDeJanela 
 /** Para onde vai o foco do teclado. `saindo`: a aplicação que fechou ou minimizou; o foco só anda se era dela. */
 export interface PedidoDeFoco { para: string | null; saindo: string | null }
 
+/** Página aberta dentro da aplicação. No celular o nome vai para o cabeçalho, e voltar chama `voltar` antes de fechar a janela. */
+export interface PaginaInterna { titulo: string; voltar?: () => void }
+
 export const useJanelasStore = defineStore('janelas', () => {
   const { ehCelular } = useAmbiente()
   const pele = usePele()
@@ -22,6 +25,7 @@ export const useJanelasStore = defineStore('janelas', () => {
   const pedidoDeFoco = shallowRef<PedidoDeFoco | null>(null)
   /** Ids das janelas cuja aplicação deu erro. */
   const falhas = reactive(new Set<string>())
+  const internas = shallowReactive(new Map<string, PaginaInterna>())
   /** Área de quando cada geometria foi escolhida: é o que deixa a janela voltar ao lugar quando a página cresce. */
   const areasDeOrigem = new Map<string, Area>()
   /** Canto da cascata em andamento e a última janela que nasceu nela. */
@@ -189,6 +193,23 @@ export const useJanelasStore = defineStore('janelas', () => {
     if (janela) janela.parte = parte
   }
 
+  function definirInterna(id: string, pagina: PaginaInterna | undefined): void {
+    if (pagina) internas.set(id, pagina)
+    else internas.delete(id)
+  }
+
+  /** Um passo para trás, como nos celulares: da página de dentro para a anterior ou, sem ela, fecha. */
+  function voltar(id: string): void {
+    const pagina = internas.get(id)
+    if (pagina?.voltar) pagina.voltar()
+    else fechar(id)
+  }
+
+  /** De trás para a frente, para nenhuma das de trás aparecer no caminho. */
+  function irParaInicio(): void {
+    emCena.value.filter((janela) => !janela.minimizada).forEach((janela) => minimizar(janela.id))
+  }
+
   function definirGeometria(id: string, geometria: Geometria): void {
     const janela = achar(id)
     if (!janela) return
@@ -209,12 +230,13 @@ export const useJanelasStore = defineStore('janelas', () => {
     if (janela?.fase !== 'fechando') return
     janelas.value = janelas.value.filter((item) => item.id !== id)
     falhas.delete(id)
+    internas.delete(id)
     areasDeOrigem.delete(id)
   }
 
   return {
     janelas, ativa, retratos, area, definirArea, achar, abrir, fechar, minimizar, maximizar, restaurar,
     alternarMaximizada, focar, acionarNaBarra, definirTitulo, definirParte, definirGeometria, concluirFase,
-    pedidoDeFoco, falhas, definirFalha, ehMaximizada, naTela, minimoDaJanela, trazer
+    internas, definirInterna, voltar, irParaInicio, pedidoDeFoco, falhas, definirFalha, ehMaximizada, naTela, minimoDaJanela, trazer
   }
 })

@@ -2,11 +2,18 @@ import { readonly, ref } from 'vue'
 
 /** Um menu só na página: a barra, a barra superior e o próprio menu olham o mesmo estado. */
 const aberto = ref(false)
+/** Abriu para procurar: o cursor já nasce na busca. */
+const buscando = ref(false)
 let origem: HTMLElement | null = null
 
 function alternarMenu(evento: Event): void {
   if (aberto.value) return fecharMenu()
-  origem = evento.currentTarget instanceof HTMLElement ? evento.currentTarget : null
+  abrirMenu(evento.currentTarget, evento.type === 'click')
+}
+
+function abrirMenu(quem: EventTarget | null = null, paraBuscar = false): void {
+  origem = quem instanceof HTMLElement ? quem : null
+  buscando.value = paraBuscar
   aberto.value = true
 }
 
@@ -21,5 +28,5 @@ function fecharMenu(devolverFoco = true): void {
 export const BOTAO_DE_MENU = 'data-abre-menu'
 
 export function useMenu() {
-  return { aberto: readonly(aberto), alternarMenu, fecharMenu }
+  return { aberto: readonly(aberto), buscando: readonly(buscando), alternarMenu, abrirMenu, fecharMenu }
 }

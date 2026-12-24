@@ -3,8 +3,8 @@ import type { DefinicaoDePele } from '@/tipos/sistema'
 type Bloqueio = DefinicaoDePele['bloqueio']
 
 /**
- * A mesma tela em três arranjos: muda a posição das partes, nunca os componentes.
- * No celular os três viram uma coluna só, ao centro.
+ * A mesma tela em cinco arranjos: muda a posição das partes, nunca os componentes.
+ * Em tela estreita os três primeiros viram uma coluna só, ao centro; os dois últimos, das peles de celular, são sempre assim.
  */
 export const ARRANJOS: Record<Bloqueio['relogio'], { tela: string; relogio: string; perfil: string; dica: string }> = {
   'grande-embaixo': {
@@ -22,6 +22,18 @@ export const ARRANJOS: Record<Bloqueio['relogio'], { tela: string; relogio: stri
   'discreto-topo': {
     tela: 'md:py-8',
     relogio: 'text-medio font-semibold',
+    perfil: '',
+    dica: ''
+  },
+  gigante: {
+    tela: '',
+    relogio: 'text-[7rem]/[.86] font-light text-destaque-claro claro:text-destaque-escuro [&>span]:mt-5',
+    perfil: '',
+    dica: ''
+  },
+  'data-antes': {
+    tela: '',
+    relogio: 'flex flex-col-reverse gap-1 text-[5.5rem] font-semibold [&>span]:mt-0 [&>span]:font-semibold',
     perfil: '',
     dica: ''
   }

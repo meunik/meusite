@@ -6,6 +6,8 @@
 @custom-variant so-windows (&:where([data-so="windows"], [data-so="windows"] *));
 @custom-variant so-macos (&:where([data-so="macos"], [data-so="macos"] *));
 @custom-variant so-linux (&:where([data-so="linux"], [data-so="linux"] *));
+@custom-variant so-android (&:where([data-so="android"], [data-so="android"] *));
+@custom-variant so-ios (&:where([data-so="ios"], [data-so="ios"] *));
 
 @theme {
   --color-*: initial;
