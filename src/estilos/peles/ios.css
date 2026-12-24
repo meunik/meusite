@@ -8,7 +8,8 @@ html[data-so="ios"] {
   --margem-barra: 0px;
   --raio-icone: 15px;
   --raio-ao-abrir: 48px;
-  --fundo-barra: color-mix(in srgb, var(--bg-barra) 72%, transparent);
+  --raio-cartao: 52px;
+  --fundo-barra: color-mix(in srgb, var(--texto-titulo) 14%, transparent);
   --sombra-janela: 0 0 0 transparent;
   --sombra-janela-ativa: 0 0 0 transparent;
 }

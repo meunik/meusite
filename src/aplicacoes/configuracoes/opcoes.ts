@@ -28,7 +28,7 @@ const RESUMOS: Record<Pele, string> = {
   windows: 'Barra embaixo, de ponta a ponta',
   macos: 'Barra no topo e dock solta',
   linux: 'Barra no topo e lançador ao lado',
-  android: 'Gaveta de aplicativos e busca embaixo',
+  android: 'Gaveta de aplicativos e cartões lado a lado',
   ios: 'Dock de vidro e Biblioteca de Apps'
 }
 

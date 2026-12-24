@@ -11,5 +11,5 @@ export interface RespostaDaCriacao { agora: number; arquivo: FichaDeArquivo; cha
 export interface RespostaDeSalvar { agora: number; arquivo: FichaDeArquivo }
 
 /** Um álbum público, com o que a galeria precisa. `proporcao`: largura dividida pela altura. */
-export interface Foto { id: string; proporcao: number }
+export interface Foto { id: string; proporcao: number; ano?: number }
 export interface Album { titulo: string; descricao: string; fotos: Foto[] }

@@ -1,0 +1,21 @@
+/*
+ * O que Android e iOS têm em comum: o que se move não embaça o que está atrás. Um desfoque da tela inteira é refeito a
+ * cada quadro e é o que mais pesa num celular. Aplicativo e lista levam um degradê com as cores do papel
+ * (`FundoDeCelular.vue`); ícone, dock e menu ficam com cor.
+ */
+html:is([data-so="android"], [data-so="ios"]) {
+  --fundo-icone: color-mix(in srgb, color-mix(in srgb, var(--papel-1) 88%, var(--destaque)) 90%, var(--texto-titulo));
+  --fundo-widget: color-mix(in srgb, color-mix(in srgb, var(--papel-1) 90%, var(--texto-titulo)) 66%, transparent);
+
+  --duracao-abrir: 340ms;
+  --duracao-fechar: 280ms;
+  --duracao-minimizar: 320ms;
+  --duracao-bloqueio: 440ms;
+}
+/* Arrastar de lado é da página: sem isto o navegador entende como "voltar". */
+html:is([data-so="android"], [data-so="ios"]),
+html:is([data-so="android"], [data-so="ios"]) body { overscroll-behavior: none; }
+html:is([data-so="android"], [data-so="ios"]),
+html:is([data-so="android"], [data-so="ios"]) [data-janela] {
+  --bg-menu: color-mix(in srgb, var(--papel-1) 91%, var(--texto-titulo));
+}

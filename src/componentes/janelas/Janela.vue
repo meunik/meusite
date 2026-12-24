@@ -6,6 +6,8 @@ import { CHAVE_DA_JANELA } from '@/composables/useJanelaAtual'
 import { useJanelaMovel } from '@/composables/useJanelaMovel'
 import { usePele } from '@/composables/usePele'
 import CabecalhoDeCelular from '@/componentes/celular/CabecalhoDeCelular.vue'
+import FundoDeCelular from '@/componentes/celular/FundoDeCelular.vue'
+import { useCartao } from '@/componentes/celular/useCartao'
 import { materialDaJanela } from '@/sistema/fundos'
 import { registrarErro } from '@/sistema/diagnostico'
 import { acharApp } from '@/sistema/registro'
@@ -28,13 +30,15 @@ const { movendo, iniciarArraste, iniciarRedimensionamento, aoTeclar } = useJanel
 const { ida, jaMinimizou, movimento, aoTerminarTransicao } = useAnimacaoDaJanela(() => janela, moldura)
 const { focarDentro, aoMontarAplicacao, aoReceberFoco } = useFocoDaJanela(() => janela, moldura)
 
+const cartao = useCartao(() => janela)
+
 const Aplicacao = aplicacaoAssincrona(janela.app)
 const celular = computed(() => pele.value.celular)
 const sobreposto = computed(() => !celular.value && acharApp(janela.app)?.cabecalho === 'sobreposto')
 const ativa = computed(() => store.ativa?.id === janela.id)
 const material = computed(() => preferencias.vestir(materialDaJanela(preferencias.fundo, ativa.value)))
 const maximizada = computed(() => store.ehMaximizada(janela))
-/** No celular só a da frente aparece: o vidro dela mostraria as outras. */
+/** No celular só a da frente aparece: as outras gastariam a placa de vídeo à toa. */
 const atras = computed(() => Boolean(celular.value) && !ativa.value && !janela.minimizada && janela.fase !== 'fechando')
 const falhou = computed(() => store.falhas.has(janela.id))
 const comMovimento = computed(() => movimento.value === 'normal')
@@ -57,6 +61,7 @@ provide(CHAVE_DA_JANELA, {
   definirTitulo: (titulo) => store.definirTitulo(janela.id, titulo),
   definirParte: (app) => store.definirParte(janela.id, app),
   definirInterna: (pagina) => store.definirInterna(janela.id, pagina),
+  definirNoAlto: (conteudo) => store.definirNoAlto(janela.id, conteudo),
   aoMontarConteudo: aoMontarAplicacao,
   fechar: () => { store.fechar(janela.id) },
   ativa
@@ -73,19 +78,20 @@ onErrorCaptured((erro) => {
 <template>
   <section
     ref="moldura"
-    class="janela pointer-events-auto absolute flex flex-col bg-janela vidro focus-visible:shadow-janela-ativa focus-visible:outline-none"
-    :class="celular ? 'pb-7 shadow-none' : [maximizada ? 'rounded-none' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
-    :style="estilo"
+    class="janela pointer-events-auto absolute flex flex-col focus-visible:shadow-janela-ativa focus-visible:outline-none"
+    :class="celular ? 'pb-7 shadow-none' : ['bg-janela vidro', maximizada ? 'rounded-none' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
+    :style="[estilo, cartao?.estilo]"
     v-bind="material"
     role="dialog"
     tabindex="-1"
     :aria-labelledby="`titulo-${janela.id}`"
-    :inert="janela.minimizada || janela.fase === 'fechando' || atras"
+    :inert="janela.minimizada || janela.fase === 'fechando' || atras || cartao !== null"
     :data-janela="janela.id"
     :data-app="janela.app"
     :data-parte="janela.parte"
     :data-ativa="ativa || undefined"
     :data-atras="atras || undefined"
+    :data-cartao="cartao?.estado"
     :data-do-icone="(celular && comMovimento) || undefined"
     :data-fase="janela.fase"
     :data-minimizada="janela.minimizada || undefined"
@@ -97,6 +103,7 @@ onErrorCaptured((erro) => {
     @focusin="aoReceberFoco"
     @transitionend="aoTerminarTransicao"
   >
+    <FundoDeCelular v-if="celular" />
     <!-- mousedown.prevent: pegar na barra de título não tira o cursor de onde a pessoa escrevia. -->
     <CabecalhoDeCelular v-if="celular" :janela="janela" :forma="celular.cabecalho" />
     <CabecalhoDeJanela

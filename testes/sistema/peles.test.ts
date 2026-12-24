@@ -63,8 +63,8 @@ describe('peles', () => {
   it('as duas de celular diferem em tudo o que é delas', () => {
     const { android, ios } = peles
     const campos = Object.keys(android.celular ?? {}) as (keyof NonNullable<typeof android.celular>)[]
-    expect(campos).toHaveLength(6)
-    expect(campos.filter((campo) => android.celular?.[campo] === ios.celular?.[campo])).toEqual([])
+    expect(campos).toHaveLength(7)
+    expect(campos.filter((campo) => JSON.stringify(android.celular?.[campo]) === JSON.stringify(ios.celular?.[campo]))).toEqual([])
     expect(android.bloqueio).not.toEqual(ios.bloqueio)
     expect([android.fundo, ios.fundo]).toEqual(['fosco', 'liquidGlass'])
   })

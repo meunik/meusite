@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import ListaReordenavel from '@/componentes/gestos/ListaReordenavel.vue'
-import AtalhoDeAplicativo from '@/componentes/sistema/AtalhoDeAplicativo.vue'
-import { useJanelasStore } from '@/stores/janelas'
 import { usePreferenciasStore } from '@/stores/preferencias'
-import type { DefinicaoApp } from '@/tipos/aplicacoes'
+import IconeNaTela from './IconeNaTela.vue'
+import type { ItemDaTela } from './naTela'
 
-/** Os fixos, sem nome embaixo. */
-defineProps<{ apps: DefinicaoApp[]; comFundo: boolean }>()
+/** Os fixos, sem nome embaixo: ficam no lugar enquanto as telas passam. */
+defineProps<{ apps: ItemDaTela[]; comFundo: boolean }>()
 
-const janelas = useJanelasStore()
 const preferencias = usePreferenciasStore()
 </script>
 
@@ -16,7 +14,7 @@ const preferencias = usePreferenciasStore()
   <nav
     aria-label="Barra de aplicativos"
     class="mx-auto w-full max-w-110 shrink-0"
-    :class="{ 'rounded-barra bg-(--fundo-barra) px-2 py-2.5 shadow-brilho vidro-barra': comFundo }"
+    :class="comFundo ? 'rounded-barra bg-(--fundo-barra) py-2 shadow-brilho' : 'px-1'"
   >
     <ListaReordenavel
       :itens="apps"
@@ -24,12 +22,10 @@ const preferencias = usePreferenciasStore()
       :rotulo="(app) => app.titulo"
       nome="Aplicativos na barra"
       orientacao="horizontal"
-      class="justify-around max-[22rem]:-mx-1.5"
+      class="justify-around"
       @reordenar="preferencias.definirOrdemDaBarra"
     >
-      <template #item="{ item }">
-        <AtalhoDeAplicativo :app="item" lugar="celular" sem-nome :title="item.titulo" :data-barra-app="item.id" @click="janelas.abrir(item.id)" />
-      </template>
+      <template #item="{ item }"><IconeNaTela :item="item" sem-nome :data-barra-app="item.id" /></template>
     </ListaReordenavel>
   </nav>
 </template>

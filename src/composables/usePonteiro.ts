@@ -1,5 +1,7 @@
 import { getCurrentScope, onScopeDispose, readonly, ref } from 'vue'
 import type { Ref } from 'vue'
+import { criarVelocimetro } from '@/componentes/gestos/velocidade'
+import type { Velocidade } from '@/componentes/gestos/velocidade'
 
 /** Enquanto espera o toque virar arraste, andar mais que isto é rolagem. */
 const TOLERANCIA_NO_TOQUE = 8
@@ -11,12 +13,12 @@ interface OpcoesDoPonteiro {
   limiar?: number
   /** Milissegundos com o dedo parado para virar arraste. Sem isto o toque segue o `limiar`. */
   esperaNoToque?: number
-  /** Recebe o evento de apertar. Devolver `false` desiste do gesto. */
-  aoIniciar?(evento: PointerEvent): boolean | void
+  /** Recebe o evento de apertar e quanto já andou. Devolver `false` desiste do gesto. */
+  aoIniciar?(evento: PointerEvent, distancia: { dx: number; dy: number }): boolean | void
   /** Distância desde o ponto em que apertou. */
   aoMover(distancia: { dx: number; dy: number; evento: PointerEvent }): void
   /** Só é chamada se o arraste chegou a começar. */
-  aoTerminar?(cancelado: boolean): void
+  aoTerminar?(cancelado: boolean, velocidade: Velocidade): void
 }
 
 interface Gesto {
@@ -36,6 +38,7 @@ export function usePonteiro(opcoes: OpcoesDoPonteiro): {
 } {
   const limiar = opcoes.limiar ?? 5
   const ativo = ref(false)
+  const velocimetro = criarVelocimetro()
   let gesto: Gesto | null = null
   let desarmarClique = () => {}
 
@@ -52,16 +55,17 @@ export function usePonteiro(opcoes: OpcoesDoPonteiro): {
   function iniciar(evento: PointerEvent) {
     if (gesto || evento.button !== 0 || !evento.isPrimary) return
     desarmarClique()
+    velocimetro.zerar()
     gesto = { inicio: evento, alvo: evento.currentTarget as Element | null, andou: false }
     for (const [tipo, ouvinte] of ouvintes) window.addEventListener(tipo, ouvinte, true)
-    if (evento.pointerType === 'touch' && opcoes.esperaNoToque) gesto.espera = setTimeout(ativar, opcoes.esperaNoToque)
-    else if (limiar === 0) ativar()
+    if (evento.pointerType === 'touch' && opcoes.esperaNoToque) gesto.espera = setTimeout(() => ativar(0, 0), opcoes.esperaNoToque)
+    else if (limiar === 0) ativar(0, 0)
   }
 
-  function ativar() {
+  function ativar(dx: number, dy: number) {
     if (!gesto) return
     gesto.espera = undefined
-    if (opcoes.aoIniciar?.(gesto.inicio) === false) return largar()
+    if (opcoes.aoIniciar?.(gesto.inicio, { dx, dy }) === false) return largar()
     ativo.value = true
     document.documentElement.dataset.arrastando = ''
     try {
@@ -85,7 +89,8 @@ export function usePonteiro(opcoes: OpcoesDoPonteiro): {
       return
     }
     if (distancia > 0 && distancia >= limiar) gesto.andou = true
-    if (!ativo.value && gesto.andou) ativar()
+    velocimetro.anotar(dx, dy, evento.timeStamp)
+    if (!ativo.value && gesto.andou) ativar(dx, dy)
     if (ativo.value) opcoes.aoMover({ dx, dy, evento })
   }
 
@@ -118,7 +123,7 @@ export function usePonteiro(opcoes: OpcoesDoPonteiro): {
     delete document.documentElement.dataset.arrastando
     if (alvo?.hasPointerCapture?.(inicio.pointerId)) alvo.releasePointerCapture(inicio.pointerId)
     if (andou) desarmarClique = engolirClique(apertado)
-    opcoes.aoTerminar?.(cancelado)
+    opcoes.aoTerminar?.(cancelado, velocimetro.ler())
   }
 
   const cancelar = () => encerrar(true, true)

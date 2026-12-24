@@ -25,15 +25,15 @@ export const ARRANJOS: Record<Bloqueio['relogio'], { tela: string; relogio: stri
     perfil: '',
     dica: ''
   },
-  gigante: {
-    tela: '',
-    relogio: 'text-[7rem]/[.86] font-light text-destaque-claro claro:text-destaque-escuro [&>span]:mt-5',
+  'pequeno-topo': {
+    tela: 'pt-[9vh] [@media(height<560px)]:gap-2 [@media(height<560px)]:py-4',
+    relogio: 'text-[3.5rem] font-normal [&>span]:mt-2 [&>span]:text-corpo',
     perfil: '',
     dica: ''
   },
   'data-antes': {
-    tela: '',
-    relogio: 'flex flex-col-reverse gap-1 text-[5.5rem] font-semibold [&>span]:mt-0 [&>span]:font-semibold',
+    tela: '[@media(height<560px)]:gap-2 [@media(height<560px)]:py-4',
+    relogio: 'flex flex-col-reverse gap-1 text-[4.75rem] font-semibold [&>span]:mt-0 [&>span]:font-semibold',
     perfil: '',
     dica: ''
   }

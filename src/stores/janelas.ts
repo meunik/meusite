@@ -13,8 +13,11 @@ import type { ArgsApp, Area, EstadoDaJanela, Geometria, Janela, RetratoDeJanela 
 /** Para onde vai o foco do teclado. `saindo`: a aplicação que fechou ou minimizou; o foco só anda se era dela. */
 export interface PedidoDeFoco { para: string | null; saindo: string | null }
 
+/** O que a aplicação põe no alto dela no celular: uma linha embaixo do nome e botões só de ícone. */
+export interface NoAlto { detalhe?: string; acoes?: { icone: string; rotulo: string; endereco?: string; aoTocar?: () => void }[] }
+
 /** Página aberta dentro da aplicação. No celular o nome vai para o cabeçalho, e voltar chama `voltar` antes de fechar a janela. */
-export interface PaginaInterna { titulo: string; voltar?: () => void }
+export interface PaginaInterna { titulo: string; voltar?: () => void; tituloPequeno?: boolean }
 
 export const useJanelasStore = defineStore('janelas', () => {
   const { ehCelular } = useAmbiente()
@@ -26,6 +29,7 @@ export const useJanelasStore = defineStore('janelas', () => {
   /** Ids das janelas cuja aplicação deu erro. */
   const falhas = reactive(new Set<string>())
   const internas = shallowReactive(new Map<string, PaginaInterna>())
+  const noAlto = shallowReactive(new Map<string, NoAlto>())
   /** Área de quando cada geometria foi escolhida: é o que deixa a janela voltar ao lugar quando a página cresce. */
   const areasDeOrigem = new Map<string, Area>()
   /** Canto da cascata em andamento e a última janela que nasceu nela. */
@@ -198,6 +202,10 @@ export const useJanelasStore = defineStore('janelas', () => {
     else internas.delete(id)
   }
 
+  function definirNoAlto(id: string, conteudo: NoAlto): void {
+    noAlto.set(id, conteudo)
+  }
+
   /** Um passo para trás, como nos celulares: da página de dentro para a anterior ou, sem ela, fecha. */
   function voltar(id: string): void {
     const pagina = internas.get(id)
@@ -231,12 +239,13 @@ export const useJanelasStore = defineStore('janelas', () => {
     janelas.value = janelas.value.filter((item) => item.id !== id)
     falhas.delete(id)
     internas.delete(id)
+    noAlto.delete(id)
     areasDeOrigem.delete(id)
   }
 
   return {
-    janelas, ativa, retratos, area, definirArea, achar, abrir, fechar, minimizar, maximizar, restaurar,
+    janelas, emCena, ativa, retratos, area, definirArea, achar, abrir, fechar, minimizar, maximizar, restaurar,
     alternarMaximizada, focar, acionarNaBarra, definirTitulo, definirParte, definirGeometria, concluirFase,
-    internas, definirInterna, voltar, irParaInicio, pedidoDeFoco, falhas, definirFalha, ehMaximizada, naTela, minimoDaJanela, trazer
+    internas, definirInterna, noAlto, definirNoAlto, voltar, irParaInicio, pedidoDeFoco, falhas, definirFalha, ehMaximizada, naTela, minimoDaJanela, trazer
   }
 })

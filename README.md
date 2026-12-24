@@ -161,9 +161,11 @@ Acrescente o id ao tipo `Pele` (`src/tipos/sistema.ts`), a definição em `src/s
 
 Android e iOS são peles de celular: o campo `celular` diz como são a tela inicial, a lista de aplicativos e o cabeçalho, e os componentes ficam em `src/componentes/celular/`. Nelas o site começa na tela inicial, mostra um aplicativo por vez e o voltar do aparelho volta uma tela (`retorno.ts`). O navegador é reconhecido em `detectarPele`; iPad e tablet Android ficam com a pele de computador. No computador, veja com `?so=android` ou `?so=ios` numa janela estreita. `tituloPequeno` no `registro.ts` da aplicação tira o título grande do iOS.
 
+No celular, nada que se move usa `backdrop-filter` nem `filter`: refazer o desfoque a cada quadro trava aparelhos de verdade. O fundo do aplicativo é um degradê com as cores do papel (`FundoDeCelular.vue`), e os gestos só mexem em `transform`, `translate` e `opacity`. Todo gesto parte de `usePuxada.ts`. Os aplicativos abertos em cartões são as próprias janelas, menores (`src/stores/abertos.ts` e `useCartao.ts`). Para pôr uma linha e botões no alto do aplicativo, use `definirNoAlto`, de `useJanelaAtual()`.
+
 ## Atualizar os dados
 
-Currículo (com os projetos), setup e aplicações ficam em `src/dados/json/`. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
+Currículo (com os projetos), setup e aplicações ficam em `src/dados/json/`. Os meses de início do tempo de profissão, que aparece no bloqueio do celular, ficam em `src/dados/carreira.ts`. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
 
 A tela de Projetos junta os `projetos` do currículo com as aplicações. Aplicação de **mesmo nome** que um projeto não se repete: dá a imagem e o botão que abre a página dela aqui dentro. No projeto, `icone` é opcional (sem ele, uma pasta) e `publicacao` (`{ "onde", "url" }`) cria o botão da loja.
 

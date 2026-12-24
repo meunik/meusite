@@ -29,10 +29,12 @@ export function criarFotos(buscar: typeof fetch = fetch, relogio: () => number =
   async function montar(): Promise<Album> {
     const { album } = await (await pedir('shared-links/me')).json() as { album: { id: string; albumName: string; description: string } }
     const meses = await (await pedir('timeline/buckets', { albumId: album.id })).json() as { timeBucket: string }[]
-    const baldes = await Promise.all(meses.map(async ({ timeBucket }) =>
-      await (await pedir('timeline/bucket', { albumId: album.id, timeBucket })).json() as Balde))
-    const fotos = baldes.flatMap(({ id, ratio, isImage, isTrashed }) =>
-      id.flatMap((item, i): Foto[] => (isImage[i] && !isTrashed[i] ? [{ id: item, proporcao: ratio[i] || 1 }] : [])))
+    const baldes = await Promise.all(meses.map(async ({ timeBucket }) => ({
+      ano: Number(timeBucket.slice(0, 4)) || undefined,
+      ...await (await pedir('timeline/bucket', { albumId: album.id, timeBucket })).json() as Balde
+    })))
+    const fotos = baldes.flatMap(({ ano, id, ratio, isImage, isTrashed }) =>
+      id.flatMap((item, i): Foto[] => (isImage[i] && !isTrashed[i] ? [{ id: item, proporcao: ratio[i] || 1, ano }] : [])))
     return { titulo: album.albumName, descricao: album.description.trim(), fotos }
   }
 

@@ -7,6 +7,7 @@ const ESPERA = 30_000
 const ehFoto = (valor: unknown): valor is Foto => {
   const foto = valor as Partial<Foto> | null
   return typeof foto?.id === 'string' && Number.isFinite(foto.proporcao) && foto.proporcao! > 0
+    && (foto.ano === undefined || Number.isInteger(foto.ano))
 }
 
 export async function pedirAlbum(): Promise<Album> {

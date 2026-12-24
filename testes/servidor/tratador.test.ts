@@ -78,7 +78,7 @@ describe('/api/arquivos', () => {
 describe('/api/fotos', () => {
   it('lista só as imagens e guarda a lista', async () => {
     const pedir = async () => (await fetch(`${base}/api/fotos`)).json()
-    expect(await pedir()).toEqual({ titulo: 'Fotos', descricao: 'Hobby.', fotos: [{ id: 'f1', proporcao: 1.5 }] })
+    expect(await pedir()).toEqual({ titulo: 'Fotos', descricao: 'Hobby.', fotos: [{ id: 'f1', proporcao: 1.5, ano: 2025 }] })
     const antes = pedidos.length
     await pedir()
     expect(pedidos).toHaveLength(antes)

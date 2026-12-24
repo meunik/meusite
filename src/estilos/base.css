@@ -62,6 +62,13 @@
 /* O material em uso (`estilos/materiais/`). Só em quem fica por cima de outra coisa. */
 @utility vidro { backdrop-filter: var(--vidro); }
 @utility vidro-barra { backdrop-filter: var(--vidro-barra); }
+/* No celular, no lugar do `vidro`: as cores do papel de parede, sem desfoque nenhum (ver `FundoDeCelular.vue`). */
+@utility fundo-de-celular {
+  background:
+    radial-gradient(120% 42% at 78% 44%, color-mix(in srgb, var(--destaque-escuro) 46%, transparent), transparent),
+    radial-gradient(90% 30% at 8% 22%, color-mix(in srgb, var(--destaque-escuro) 20%, transparent), transparent),
+    linear-gradient(var(--papel-1), var(--papel-2));
+}
 
 /* Texto por cima do papel de parede. */
 @utility sobre-papel {

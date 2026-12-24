@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue'
+import AplicativosAbertos from '@/componentes/celular/AplicativosAbertos.vue'
 import BarraDeGestos from '@/componentes/celular/BarraDeGestos.vue'
 import TelaInicial from '@/componentes/celular/TelaInicial.vue'
 import TodosOsAplicativos from '@/componentes/celular/TodosOsAplicativos.vue'
@@ -35,6 +36,7 @@ const lugarDaBarra = computed(() => (pele.value.barra.lado === 'esquerda' ? 'col
       <IconesDaArea v-else />
       <CamadaDeJanelas />
       <template v-if="pele.celular">
+        <AplicativosAbertos :forma="pele.celular.abertos" />
         <BarraDeGestos />
         <TodosOsAplicativos :forma="pele.celular.lista" />
       </template>

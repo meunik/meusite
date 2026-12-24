@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { onMounted, useTemplateRef, watch } from 'vue'
 import Botao from '@/componentes/base/Botao.vue'
+import { useJanelaAtual } from '@/composables/useJanelaAtual'
+import { usePele } from '@/composables/usePele'
 import { DADOS } from '@/dados'
 import { acharApp } from '@/sistema/registro'
 import { useJanelasStore } from '@/stores/janelas'
@@ -15,6 +17,12 @@ const janelas = useJanelasStore()
 const rolagem = useTemplateRef<HTMLElement>('rolagem')
 const atualizacao = DADOS.curriculo.configuracoes?.atualizacao
 const temImpressao = acharApp('impressao') !== null
+const pele = usePele()
+/** No celular a data e o botão vão para o alto do aplicativo. */
+useJanelaAtual().definirNoAlto({
+  detalhe: atualizacao && `Atualizado em ${atualizacao}`,
+  acoes: temImpressao ? [{ icone: 'lucide:printer', rotulo: 'Imprimir', aoTocar: () => janelas.abrir('impressao') }] : []
+})
 
 /** Rola só a janela (`scrollIntoView` rolaria também o que está em volta) e leva o foco junto. */
 function irParaSecao() {
@@ -31,7 +39,7 @@ watch(() => args, irParaSecao, { flush: 'post' })
 
 <template>
   <div class="flex min-h-0 flex-1 flex-col">
-    <div class="flex shrink-0 items-center gap-3 bg-secundario px-4 py-2 @xl:px-6">
+    <div v-if="!pele.celular" class="flex shrink-0 items-center gap-3 bg-secundario px-4 py-2 @xl:px-6">
       <p v-if="atualizacao" class="text-mini text-texto-secundario">Atualizado em {{ atualizacao }}</p>
       <Botao
         v-if="temImpressao"

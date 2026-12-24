@@ -52,7 +52,16 @@
     visibility 0s var(--tempo);
 }
 
-/* Celular: o aplicativo cresce do ícone dele e volta para lá ao fechar. */
+/*
+ * Celular: o aplicativo cresce do ícone dele e volta para lá ao fechar. Só anda o que a placa de vídeo move sozinha
+ * (transform e opacity); o canto redondo não anima, troca no fim.
+ */
+.janela[data-do-icone] {
+  will-change: transform, opacity;
+  transition: transform var(--tempo) var(--curva), opacity var(--tempo-opacidade) var(--curva), visibility 0s, border-radius 0s var(--tempo);
+}
+.janela[data-do-icone]:is([data-fase="abrindo"], [data-fase="fechando"], [data-minimizada], [data-cartao]) { transition-delay: 0s; }
+.janela[data-do-icone]:not([data-fase="fechando"]) { --tempo-opacidade: calc(var(--tempo) / 3); --curva: var(--ease-entrada); }
 .janela[data-do-icone]:is([data-fase="abrindo"], [data-fase="fechando"]) {
   border-radius: var(--raio-ao-abrir);
   transform: translate(var(--ida-x), var(--ida-y)) scale(var(--escala-minimizar));
@@ -63,6 +72,16 @@
   visibility: hidden;
   transition: visibility 0s var(--duracao-abrir);
 }
+
+/* Cartão dos aplicativos abertos: o lugar vem no `style` (`useCartao.ts`). */
+.janela[data-cartao] {
+  visibility: visible;
+  pointer-events: none;
+  border-radius: calc(var(--raio-cartao) / 0.7);
+  box-shadow: var(--shadow-flutuante);
+  transition: transform var(--duracao-media) var(--ease-entrada), opacity var(--duracao-media) var(--ease-suave);
+}
+.janela[data-cartao="mao"] { transition: none; }
 
 /* Segue o ponteiro sem atraso. Ao puxar uma maximizada, só o tamanho se acomoda. */
 .janela[data-movendo] { transition-property: transform, opacity, visibility; }

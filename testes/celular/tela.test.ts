@@ -1,7 +1,10 @@
 import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { separar } from '@/componentes/celular/naTela'
-import { ladoDoGesto } from '@/componentes/celular/useDeslizar'
+import { agrupar } from '@/componentes/celular/grupos'
+import { itensDaTela, separar } from '@/componentes/celular/naTela'
+import { modoDoGesto } from '@/componentes/celular/useGestosDoInicio'
+import { ladoDoGesto } from '@/componentes/celular/usePuxada'
+import { peles } from '@/sistema/peles'
 import { useJanelasStore } from '@/stores/janelas'
 import type { DefinicaoApp } from '@/tipos/aplicacoes'
 
@@ -12,19 +15,46 @@ const nada = { ordemDaBarra: [], ordemDosIcones: [], fixacaoTrocada: [] }
 const ids = ({ dock, grade }: ReturnType<typeof separar>) => [dock, grade].map((lista) => lista.map(({ id }) => id).join())
 
 describe('tela inicial', () => {
-  it('os fixos que cabem vão para a dock e o resto para a grade, sem repetir', () => {
-    expect(ids(separar(apps, nada, 5))).toEqual(['a,c,d', 'b,parte'])
-    expect(ids(separar(apps, nada, 2))).toEqual(['a,c', 'b,d,parte'])
+  it('quatro fixos vão para a dock e o resto para a grade, sem repetir', () => {
+    const muitos = [...apps, app('e', fixo), app('f', fixo)]
+    expect(ids(separar(muitos, nada))).toEqual(['a,c,d,e', 'b,parte,escondida,f'])
   })
 
   it('segue as ordens guardadas e o que foi desafixado', () => {
-    expect(ids(separar(apps, { ordemDaBarra: ['d', 'a'], ordemDosIcones: ['parte', 'c'], fixacaoTrocada: ['c'] }, 5))).toEqual(['d,a', 'parte,c,b'])
+    expect(ids(separar(apps, { ordemDaBarra: ['d', 'a'], ordemDosIcones: ['parte', 'c'], fixacaoTrocada: ['c'] }))).toEqual(['d,a', 'parte,c,b,escondida'])
   })
 })
 
-describe('gesto de deslizar', () => {
-  it.each([[0, -60, 'cima'], [10, 60, 'baixo'], [-60, 20, 'esquerda'], [60, -20, 'direita'], [30, 30, null], [0, 0, null]])('%i, %i: %s', (dx, dy, lado) => {
+describe('aplicativos do celular', () => {
+  it('as aplicações do JSON e as redes também têm ícone, e só as redes abrem fora', () => {
+    const todos = itensDaTela.map(({ id }) => id)
+    expect(todos).toEqual(expect.arrayContaining(['salemdeck', 'fileshare', 'qr', 'yd', 'rede-github', 'rede-linkedin', 'rede-instagram', 'rede-email']))
+    expect(itensDaTela.filter(({ endereco }) => endereco).every(({ id }) => id.startsWith('rede-'))).toBe(true)
+  })
+
+  it('a Biblioteca põe cada um em um grupo só', () => {
+    const agrupados = agrupar(itensDaTela).flatMap(({ itens }) => itens.map(({ id }) => id))
+    expect([...agrupados].sort()).toEqual(itensDaTela.map(({ id }) => id).sort())
+  })
+})
+
+describe('gestos da tela inicial', () => {
+  it.each([[0, -60, 'cima'], [10, 60, 'baixo'], [-60, 20, 'esquerda'], [60, -20, 'direita']])('%i, %i: %s', (dx, dy, lado) => {
     expect(ladoDoGesto(dx, dy)).toBe(lado)
+  })
+
+  it('Android: gaveta para cima e bloqueio para baixo, de qualquer altura', () => {
+    const forma = peles.android.celular!
+    expect([modoDoGesto('cima', forma, true, false), modoDoGesto('baixo', forma, true, false), modoDoGesto('baixo', forma, false, false)]).toEqual(['gaveta', 'bloqueio', 'bloqueio'])
+  })
+
+  it('iPhone: bloqueio de cima, busca do meio, e nada para cima', () => {
+    const forma = peles.ios.celular!
+    expect([modoDoGesto('cima', forma, true, false), modoDoGesto('baixo', forma, true, false), modoDoGesto('baixo', forma, false, false)]).toEqual([null, 'bloqueio', 'busca'])
+  })
+
+  it('de lado quem anda é a rolagem do navegador; o mouse precisa de ajuda', () => {
+    expect([modoDoGesto('esquerda', peles.android.celular!, true, false), modoDoGesto('esquerda', peles.android.celular!, true, true)]).toEqual([null, 'telas'])
   })
 })
 

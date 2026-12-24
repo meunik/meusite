@@ -1,37 +1,44 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue'
+import Botao from '@/componentes/base/Botao.vue'
 import Campo from '@/componentes/base/Campo.vue'
-import ItemDeLista from '@/componentes/base/ItemDeLista.vue'
-import AtalhoDeAplicativo from '@/componentes/sistema/AtalhoDeAplicativo.vue'
-import IconeDoAplicativo from '@/componentes/sistema/IconeDoAplicativo.vue'
 import { useMenu } from '@/componentes/sistema/useMenu'
-import { aplicacoes } from '@/sistema/registro'
 import { useJanelasStore } from '@/stores/janelas'
 import { simples } from '@/utilitarios/simples'
-import { useDeslizar } from './useDeslizar'
+import FundoDeCelular from './FundoDeCelular.vue'
+import IconeNaTela from './IconeNaTela.vue'
+import { itensDaTela } from './naTela'
+import { useFecharPuxando } from './useFecharPuxando'
 
-/** Todos em ordem alfabética, com busca: gaveta que sobe ou biblioteca que vem da direita. */
+/** Todos em ordem alfabética, com busca: a gaveta que sobe com o dedo ou, na pele com biblioteca, só a busca. */
 const { forma } = defineProps<{ forma: 'gaveta' | 'biblioteca' }>()
 
-const FORMAS = {
-  gaveta: { caixa: 'top-6 rounded-t-barra shadow-janela', entrada: 'translate-y-full', topo: 'touch-none' },
-  biblioteca: { caixa: 'top-0', entrada: 'translate-x-full', topo: '' }
-}
-const todos = aplicacoes.filter((app) => app.noMenu !== false).sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'))
+const todos = [...itensDaTela].sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR'))
 
 const janelas = useJanelasStore()
-const { aberto, buscando, fecharMenu } = useMenu()
+const { aberto, buscando, puxada, fecharMenu } = useMenu()
 const caixa = useTemplateRef<HTMLElement>('caixa')
 const campo = useTemplateRef<InstanceType<typeof Campo>>('campo')
 const busca = ref('')
 const achados = computed(() => todos.filter((app) => simples(app.titulo).includes(simples(busca.value))))
+const { aoApertar, aoTocar } = useFecharPuxando(useTemplateRef<HTMLElement>('rolagem'))
 
-const aoDeslizarNoTopo = useDeslizar({ baixo: () => { if (forma === 'gaveta') fecharMenu() } })
-const aoDeslizar = useDeslizar({ direita: () => { if (forma === 'biblioteca') fecharMenu() } })
+/** Fica montada, fora da tela: a primeira puxada não espera a lista nascer. Aparece na hora, senão não receberia o foco. */
+const parte = computed(() => puxada.value ?? (aberto.value ? 1 : 0))
+const estilo = computed(() => ({
+  ...(forma === 'gaveta' ? { translate: `0 ${(1 - parte.value) * 100}%` } : { translate: `0 ${(parte.value - 1) * 6}%`, opacity: parte.value }),
+  transitionDuration: puxada.value === null ? undefined : '0s'
+}))
 
-function escolher(id: string) {
+/** Fecha antes de abrir, para o aplicativo não nascer por baixo. Site abre em outra aba, e a lista fica. */
+function aoEscolher(endereco?: string) {
+  if (!endereco) fecharMenu(false)
+}
+function abrirPrimeiro() {
+  const [primeiro] = achados.value
+  if (!primeiro || primeiro.endereco) return
   fecharMenu(false)
-  janelas.abrir(id)
+  janelas.abrir(primeiro.id)
 }
 
 /** Aberta com um deslizar, o cursor não vai para a busca: o teclado cobriria metade da lista. */
@@ -45,48 +52,40 @@ watch(aberto, async (estaAberto) => {
 </script>
 
 <template>
-  <Transition
-    enter-active-class="transition duration-(--duracao-abrir) ease-entrada"
-    leave-active-class="transition duration-(--duracao-media) ease-saida"
-    :enter-from-class="FORMAS[forma].entrada"
-    :leave-to-class="FORMAS[forma].entrada"
+  <div
+    ref="caixa"
+    role="dialog"
+    tabindex="-1"
+    aria-label="Aplicativos"
+    :inert="!aberto"
+    :data-aberta="aberto || undefined"
+    class="absolute inset-0 isolate z-(--z-menu) flex touch-pan-y flex-col will-change-transform duration-(--duracao-abrir) ease-entrada"
+    :class="parte ? 'transition-[translate,opacity]' : 'invisible transition-[translate,opacity,visibility]'"
+    :style="estilo"
+    @keydown.esc="fecharMenu()"
+    @pointerdown="aoApertar"
+    @touchmove="aoTocar"
   >
-    <div
-      v-if="aberto"
-      ref="caixa"
-      role="dialog"
-      tabindex="-1"
-      aria-label="Aplicativos"
-      class="absolute inset-x-0 bottom-0 z-(--z-menu) flex touch-pan-y flex-col bg-menu vidro"
-      :class="FORMAS[forma].caixa"
-      @keydown.esc="fecharMenu()"
-      @pointerdown="aoDeslizar"
-    >
-      <div class="shrink-0 px-4 pt-3 pb-2" :class="FORMAS[forma].topo" @pointerdown="aoDeslizarNoTopo">
-        <span v-if="forma === 'gaveta'" class="mx-auto mb-3 block h-1 w-9 rounded-pilula bg-icone-normal" aria-hidden="true" />
-        <Campo
-          ref="campo"
-          v-model="busca"
-          class="[&>div]:min-h-12 [&>div]:rounded-pilula [&>div]:px-4 [&>div]:text-medio"
-          tipo="search"
-          rotulo="Buscar aplicativos"
-          dica="Buscar aplicativos"
-          icone="lucide:search"
-          @enviar="achados.length && escolher(achados[0].id)"
-        />
-      </div>
-      <div
-        class="rolagem min-h-0 flex-1 content-start px-4 pt-2 pb-8"
-        :class="forma === 'gaveta' && 'grid auto-rows-min grid-cols-[repeat(auto-fill,minmax(80px,1fr))] gap-y-3'"
-      >
-        <template v-for="app in achados" :key="app.id">
-          <AtalhoDeAplicativo v-if="forma === 'gaveta'" :app="app" lugar="celular" :data-aplicativo="app.id" @click="escolher(app.id)" />
-          <ItemDeLista v-else :titulo="app.titulo" class="min-h-14" :data-aplicativo="app.id" @click="escolher(app.id)">
-            <template #antes><IconeDoAplicativo :app="app" :tamanho="32" /></template>
-          </ItemDeLista>
-        </template>
-        <p v-if="!achados.length" role="status" class="col-span-full py-6 text-center text-texto-secundario">Nenhum aplicativo com esse nome.</p>
-      </div>
+    <FundoDeCelular />
+    <div class="mx-auto flex w-full max-w-180 shrink-0 items-center gap-1 px-4 pt-5 pb-3">
+      <Campo
+        ref="campo"
+        v-model="busca"
+        class="min-w-0 flex-1 [&>div]:min-h-12 [&>div]:rounded-pilula [&>div]:px-4 [&>div]:text-medio"
+        tipo="search"
+        rotulo="Buscar aplicativos"
+        dica="Buscar"
+        icone="lucide:search"
+        @enviar="abrirPrimeiro"
+      />
+      <Botao v-if="forma === 'biblioteca'" variante="fantasma" class="min-h-11! text-medio! font-normal! text-texto-destaque!" @click="fecharMenu()">Cancelar</Botao>
     </div>
-  </Transition>
+    <div
+      ref="rolagem"
+      class="rolagem mx-auto grid min-h-0 w-full max-w-180 flex-1 auto-rows-[108px] grid-cols-4 min-[480px]:grid-cols-[repeat(auto-fill,minmax(80px,1fr))] content-start px-4 pt-2 pb-10"
+    >
+      <IconeNaTela v-for="app in achados" :key="app.id" :item="app" :data-aplicativo="app.id" @click="aoEscolher(app.endereco)" />
+      <p v-if="!achados.length" role="status" class="col-span-full py-6 text-center text-texto-secundario">Nenhum aplicativo com esse nome.</p>
+    </div>
+  </div>
 </template>

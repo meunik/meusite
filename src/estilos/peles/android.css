@@ -1,4 +1,4 @@
-/* Ícones em círculo e gaveta de cantos largos. Sem barra de título: quem ocupa o alto é o cabeçalho do aplicativo. */
+/* Ícones de cantos bem redondos, como os da Samsung. Sem barra de título: quem ocupa o alto é o cabeçalho do aplicativo. */
 html[data-so="android"] {
   --altura-barra-superior: 0px;
   --espessura-barra: 0px;
@@ -6,8 +6,9 @@ html[data-so="android"] {
   --raio-janela: 0px;
   --raio-barra: 28px;
   --margem-barra: 0px;
-  --raio-icone: 999px;
+  --raio-icone: 21px;
   --raio-ao-abrir: 32px;
+  --raio-cartao: 40px;
   --fundo-barra: var(--bg-barra);
   --sombra-janela: 0 0 0 transparent;
   --sombra-janela-ativa: 0 0 0 transparent;

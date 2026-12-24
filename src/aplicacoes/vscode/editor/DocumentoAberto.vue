@@ -40,7 +40,7 @@ const visualizador = computed(() => {
     class="flex min-h-0 flex-1 flex-col"
   >
     <BoasVindas v-if="aba.editor === 'boas-vindas'" />
-    <Galeria v-else-if="aba.editor === 'galeria'" />
+    <Galeria v-else-if="aba.editor === 'galeria'" embutida />
     <template v-else>
       <!-- O quadro já traz o endereço na barra dele. -->
       <CaminhoDoArquivo v-if="!aba.endereco" :aba="aba" />

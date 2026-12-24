@@ -4,7 +4,7 @@ import Icone from '@/componentes/base/Icone.vue'
 import type { DefinicaoApp } from '@/tipos/aplicacoes'
 
 /** Desenho de um aplicativo: ícone, ou a imagem dele sobre fundo claro (que cai no genérico se não carregar). */
-const { app, tamanho = 24 } = defineProps<{ app: DefinicaoApp; tamanho?: number }>()
+const { app, tamanho = 24 } = defineProps<{ app: Pick<DefinicaoApp, 'icone' | 'imagem'>; tamanho?: number }>()
 
 const falhou = ref(false)
 watch(() => app.icone, () => { falhou.value = false })

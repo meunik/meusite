@@ -97,7 +97,7 @@ export interface DefinicaoDePele {
   }
   bloqueio: {
     arranjo: 'embaixo' | 'centro'
-    relogio: 'grande-embaixo' | 'grande-topo' | 'discreto-topo' | 'gigante' | 'data-antes'
+    relogio: 'grande-embaixo' | 'grande-topo' | 'discreto-topo' | 'pequeno-topo' | 'data-antes'
     saida: 'subir' | 'esmaecer' | 'subir-inteira'
   }
   /** O que a barra superior mostra; sem efeito quando `barraSuperior` é falso. */
@@ -135,15 +135,16 @@ export interface DefinicaoDePele {
 }
 
 export interface DefinicaoDeCelular {
-  /** Data no alto da tela inicial, com os ícones embaixo; sem ela, os ícones começam do alto. */
-  comData: boolean
-  /** `campo`: largo, embaixo da dock. `pilula`: pequena, em cima dela. */
-  busca: 'campo' | 'pilula'
-  /** Quantos aplicativos fixos cabem na dock; os outros ficam na grade. */
-  naDock: number
   dockComFundo: boolean
-  /** Todos os aplicativos: grade puxada de baixo ou lista que vem da direita. */
+  /** Entre as telas e a dock: só as bolinhas ou o botão de busca, que vira bolinhas enquanto a tela anda. */
+  indicador: 'bolinhas' | 'busca'
+  /** Todos os aplicativos: grade puxada de baixo ou uma última tela, com eles em grupos. */
   lista: 'gaveta' | 'biblioteca'
+  /** Puxar a tela inicial para baixo bloqueia; com `busca`, só da metade de cima: da outra, procura. */
+  puxarParaBaixo: 'bloqueio' | 'bloqueio-ou-busca'
+  /** Os aplicativos abertos: cartões separados, com "Fechar tudo", ou um por cima do outro. */
+  abertos: 'lado-a-lado' | 'empilhados'
+  fotos: { colunas: number; porAno: boolean }
   /** Dentro do aplicativo. `titulo-grande` encolhe ao rolar. */
   cabecalho: 'seta' | 'titulo-grande'
 }

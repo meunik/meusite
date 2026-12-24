@@ -62,12 +62,15 @@ export const peles: Record<Pele, DefinicaoDePele> = {
   android: {
     ...computadores.linux,
     id: 'android', nome: 'Android', barraSuperior: false, avisos: 'topo-centro', fundo: 'fosco',
-    bloqueio: { arranjo: 'embaixo', relogio: 'gigante', saida: 'subir' },
+    bloqueio: { arranjo: 'embaixo', relogio: 'pequeno-topo', saida: 'subir-inteira' },
     ajustes: {
       lateral: { comTitulo: false, perfil: 'depois-da-busca', icones: 'soltos', destacada: false, emUso: 'nenhum' },
       titulo: 'grande', grupo: 'titulo-fora', opcao: 'visto', comTelaAtual: false
     },
-    celular: { comData: true, busca: 'campo', naDock: 5, dockComFundo: false, lista: 'gaveta', cabecalho: 'seta' }
+    celular: {
+      dockComFundo: false, indicador: 'bolinhas', lista: 'gaveta', puxarParaBaixo: 'bloqueio', abertos: 'lado-a-lado',
+      fotos: { colunas: 4, porAno: true }, cabecalho: 'seta'
+    }
   },
   ios: {
     ...computadores.macos,
@@ -77,7 +80,10 @@ export const peles: Record<Pele, DefinicaoDePele> = {
       lateral: { comTitulo: false, perfil: 'antes-da-busca', icones: 'em-quadrados', destacada: false, emUso: 'nenhum' },
       titulo: 'grande', grupo: 'titulo-fora', opcao: 'etiqueta', comTelaAtual: false
     },
-    celular: { comData: false, busca: 'pilula', naDock: 4, dockComFundo: true, lista: 'biblioteca', cabecalho: 'titulo-grande' }
+    celular: {
+      dockComFundo: true, indicador: 'busca', lista: 'biblioteca', puxarParaBaixo: 'bloqueio-ou-busca', abertos: 'empilhados',
+      fotos: { colunas: 3, porAno: false }, cabecalho: 'titulo-grande'
+    }
   }
 }
 
