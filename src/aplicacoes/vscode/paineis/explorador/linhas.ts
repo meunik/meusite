@@ -4,15 +4,13 @@ import { achatar, paiDe } from '../../arquivos/arvore'
 import { useArquivosStore } from '../../stores/arquivos'
 import { PASTA_DO_GITHUB, type ItemDaArvore } from '../../tipos'
 
-export type TipoDeItem = ItemDaArvore['tipo']
-
-/** O que a árvore desenha, de cima para baixo: itens, o campo do nome novo e a situação do GitHub. */
+/** O que a árvore desenha, de cima para baixo: itens, o campo do nome da pasta nova e a situação do GitHub. */
 export type Linha =
   | { tipo: 'item'; chave: string; nivel: number; item: ItemDaArvore }
-  | { tipo: 'novo'; chave: string; nivel: number; novo: TipoDeItem }
+  | { tipo: 'novo'; chave: string; nivel: number }
   | { tipo: 'github'; chave: string; nivel: number }
 
-export function useLinhas(criando: Ref<TipoDeItem | null>): ComputedRef<Linha[]> {
+export function useLinhas(criando: Ref<boolean>): ComputedRef<Linha[]> {
   const arquivos = useArquivosStore()
   const github = useGithubStore()
 
@@ -29,8 +27,7 @@ export function useLinhas(criando: Ref<TipoDeItem | null>): ComputedRef<Linha[]>
     if (semRepositorios && arquivos.abertas.has(PASTA_DO_GITHUB) && arquivos.abertas.has(paiDe(PASTA_DO_GITHUB))) {
       depoisDaPasta(PASTA_DO_GITHUB, (nivel) => ({ tipo: 'github', chave: ':github', nivel }))
     }
-    const novo = criando.value
-    if (novo) depoisDaPasta(arquivos.destino, (nivel) => ({ tipo: 'novo', chave: ':novo', nivel, novo }))
+    if (criando.value) depoisDaPasta(arquivos.destino, (nivel) => ({ tipo: 'novo', chave: ':novo', nivel }))
     return linhas
   })
 }

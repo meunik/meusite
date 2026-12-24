@@ -5,4 +5,11 @@ services:
     container_name: meusite
     ports:
       - "9001:80"
+    volumes:
+      # Os arquivos que os visitantes salvam: sobrevivem à troca do container.
+      - meusite-dados:/dados
     restart: unless-stopped
+
+volumes:
+  meusite-dados:
+    name: meusite-dados

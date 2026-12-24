@@ -22,10 +22,12 @@ export default async (pagina) => {
   conferir('vscode.arquivo', (await r.ordem('Arquivos abertos')).includes('Setup.json'), await r.ordem('Arquivos abertos'))
   await visitar('abrir=impressao&impressao.layout=minimalista&impressao.ocultar=projetos,idiomas')
   conferir('impressao.layout e ocultar', /Minimalista, sem Projetos/.test(await texto('impressao')), (await texto('impressao')).slice(-200))
-  for (const [aba, titulo] of [['tema', 'Cores do tema'], ['fundo', 'Fundo das janelas'], ['papel', 'Papel de parede'], ['sistema', 'Sistema'], ['setup', 'Meu Setup'], ['aplicacoes', 'Aplicações']]) {
+  for (const [aba, titulo] of [['tema', 'Cores do tema'], ['fundo', 'Fundo das janelas'], ['papel', 'Papel de parede'], ['sistema', 'Sistema'], ['setup', 'Meu Setup'], ['projetos', 'Projetos']]) {
     await visitar(`abrir=configuracoes&configuracoes.aba=${aba}`); await r.esperar(400)
     conferir(`configuracoes.aba=${aba}`, await avaliar((nome) => { const alvo = [...document.querySelectorAll('[data-app=configuracoes] h2')].find((e) => e.innerText.trim() === nome); if (!alvo) return false; const { top } = alvo.getBoundingClientRect(); return top > 0 && top < innerHeight - 60 }, titulo))
   }
+  await visitar('abrir=aplicacoes')
+  conferir('o nome antigo ainda abre Projetos', Boolean(await r.janela('projetos')))
   await visitar('abrir=setup&setup.destaque=gpu'); await r.esperar(400)
   conferir('setup.destaque', await avaliar(() => /Radeon/.test(document.querySelector('[data-parte=setup] [data-destacada]')?.innerText ?? '')))
   await visitar('abrir=curriculo&curriculo.secao=formacao'); await r.esperar(600)

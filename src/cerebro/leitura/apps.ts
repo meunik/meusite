@@ -4,6 +4,10 @@ import { posicao, tem } from '../texto/clausulas'
 import { contem } from '../texto/normalizar'
 import { APELIDOS } from '../vocabulario/aplicacoes'
 import { REPOS } from '../vocabulario/assuntos'
+import { PEDIDO } from '../vocabulario/pedidos'
+
+/** "abre os projetos" é a tela; "mostra os projetos" e "que projetos ele tem?" pedem a lista. */
+const DE_JANELA = ['abre', 'abrir', 'abra', 'abri', 'open', ...PEDIDO.fechar, ...PEDIDO.minimizar, ...PEDIDO.maximizar]
 
 /** Apps citados, na ordem da frase. */
 export function appsCitados(c: Clausula): string[] {
@@ -12,9 +16,10 @@ export function appsCitados(c: Clausula): string[] {
     .filter((a) => a.em >= 0)
     .sort((a, b) => a.em - b.em)
     .map((a) => a.id)
-  // "o aplicativo de QR Code" é o QR Code, não o lançador
-  const especifico = achados.some((id) => id !== 'aplicacoes')
-  return especifico ? achados.filter((id) => id !== 'aplicacoes') : achados
+  if (!achados.length && tem(c, ['projetos']) && tem(c, DE_JANELA) && !tem(c, REPOS)) return ['projetos']
+  // "o aplicativo de QR Code" é o QR Code, não a tela de projetos
+  const especifico = achados.some((id) => id !== 'projetos')
+  return especifico ? achados.filter((id) => id !== 'projetos') : achados
 }
 
 function chamadaDeApp(id: string, arquivo?: string): ChamadaInterna {

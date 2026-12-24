@@ -61,6 +61,7 @@ const FRASES: FraseDoCurriculo[] = (() => {
   })
   CV.projetos.forEach((p) => {
     procurar(`${p.nome}: ${p.descricao}`, 'Projetos')
+    if (p.publicacao) procurar(`${p.nome}, publicado na ${p.publicacao.onde}`, 'Projetos')
   })
   return achadas
 })()

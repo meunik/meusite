@@ -1,10 +1,14 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { defineStore } from 'pinia'
+import { ocupar } from '@/sistema/diagnostico'
 import { useAvisosStore } from '@/stores/avisos'
 import { useGithubStore } from '@/stores/github'
 import { gravar, ler } from '@/utilitarios/armazenar'
+import { nomesDoEndereco } from '@/utilitarios/arquivoSalvo'
 import { useArquivosStore } from '../stores/arquivos'
 import { useEditorStore } from '../stores/editor'
+import { useSalvamentoStore } from '../stores/salvamento'
+import { useSalvosStore } from '../stores/salvos'
 import { PASTA_DO_GITHUB } from '../tipos'
 import type { Aba } from '../tipos'
 import { ABA_DE_BOAS_VINDAS, abaDoArquivo, abaFixa } from './abas'
@@ -35,8 +39,10 @@ export const useSessaoStore = defineStore('vscode-sessao', () => {
   /** A ativa da última visita está entre os ausentes; vale enquanto o visitante não escolher outra. */
   const ativaAusente = ref<string | null>(null)
   const pedido = ref<string | null>(null)
+  /** Os arquivos do endereço ainda estão vindo do servidor. */
+  const trazendo = ref(false)
 
-  const esperando = computed(() => github.estado !== 'erro' && (pedido.value !== null || ausentes.value.length > 0))
+  const esperando = computed(() => trazendo.value || (github.estado !== 'erro' && (pedido.value !== null || ausentes.value.length > 0)))
 
   function abaDe(caminho: string): Aba | null {
     const item = arquivos.achar(caminho)
@@ -48,6 +54,7 @@ export const useSessaoStore = defineStore('vscode-sessao', () => {
     void github.buscarRepositorios()
     if (iniciada) return
     iniciada = true
+    void soltarOsQueSairam()
     const sessao = ler<Sessao | null>(CHAVE, ehSessao, null, 20_000)
     if (sessao) trazerDeVolta(sessao)
     const nadaVoltou = !editor.abas.length && !ausentes.value.length
@@ -110,5 +117,31 @@ export const useSessaoStore = defineStore('vscode-sessao', () => {
     }
   }
 
-  return { esperando, iniciar, abrirCaminho }
+  /** O que foi apagado no servidor enquanto o visitante estava fora. */
+  async function soltarOsQueSairam(): Promise<void> {
+    for (const nome of await useSalvosStore().conferir()) void useSalvamentoStore().soltar(nome, `O arquivo "${nome}" não está mais no servidor.`)
+  }
+
+  /** Arquivos de 24 horas pedidos pelo endereço ou pelo chat. Quem não existe só gera aviso: abrir nunca cria. */
+  async function abrirSalvos(pedidos: unknown): Promise<void> {
+    const nomes = nomesDoEndereco((Array.isArray(pedidos) ? pedidos : [pedidos]).filter((nome) => typeof nome === 'string').map(encodeURIComponent).join('/'))
+    if (!nomes.length) return
+    trazendo.value = true
+    const liberar = ocupar()
+    try {
+      const feitos = await Promise.allSettled(nomes.map((nome) => useSalvosStore().buscar(nome)))
+      const abertos = nomes.filter((_, i) => feitos[i].status === 'fulfilled')
+      feitos.forEach((feito, i) => {
+        if (feito.status === 'rejected') useAvisosStore().avisar(`"${nomes[i]}": ${(feito.reason as Error).message}`, 'aviso', 8000)
+      })
+      abertos.forEach((nome) => arquivos.abrirArquivo(nome))
+      if (abertos.length) arquivos.abrirArquivo(abertos[0])
+      else if (!editor.abas.length) editor.abrir(ABA_DE_BOAS_VINDAS)
+    } finally {
+      trazendo.value = false
+      liberar()
+    }
+  }
+
+  return { esperando, trazendo, iniciar, abrirCaminho, abrirSalvos }
 })

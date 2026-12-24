@@ -1,5 +1,16 @@
 [
   {
+    "id": "salemdeck.com",
+    "hostname": "salemdeck.com",
+    "nome": "Salem",
+    "url": "https://salemdeck.com",
+    "icone": "salem.png",
+    "corFundo": null,
+    "posicao": 1,
+    "novo": true,
+    "personalizado": false
+  },
+  {
     "_id": "6959eca1b938a3c46a5044e1",
     "id": "cf_fileshare.marcospaulo.dev",
     "hostname": "fileshare.marcospaulo.dev",

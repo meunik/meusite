@@ -4,7 +4,7 @@ import BlocoDeFala from './BlocoDeFala.vue'
 
 defineProps<{ blocos: Bloco[] }>()
 
-const MARCACAO = '[&_strong]:font-bold [&_strong]:text-texto-titulo [&_code]:bg-linha-ativa [&_code]:text-[1em] [&_code]:text-cod-chave'
+const MARCACAO = '[&_strong]:font-bold [&_strong]:text-texto-titulo [&_:not(pre)>code]:bg-linha-ativa [&_:not(pre)>code]:text-[1em] [&_:not(pre)>code]:text-cod-chave'
 </script>
 
 <template>

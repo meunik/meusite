@@ -6,6 +6,7 @@ import { useBloqueioStore } from '@/stores/bloqueio'
 import { useJanelasStore } from '@/stores/janelas'
 import { usePreferenciasStore } from '@/stores/preferencias'
 import type { ArgsApp, Janela, ParametrosDaPagina } from '@/tipos/sistema'
+import { abrirArquivosDoEndereco } from './arquivosDoEndereco'
 import { avisosDosLimites, lerParametros } from './linksDiretos'
 
 const CHAT = 'marcos-code'
@@ -41,7 +42,7 @@ function aoEntrar(comandos: string[], avisos: string[]): void {
  * Primeira metade do arranque, antes de desenhar: preferências e bloqueio, para a tela já nascer certa.
  * Devolve a segunda, para quando a área de trabalho estiver montada e medida.
  */
-export function iniciar(busca: string): () => Promise<void> {
+export function iniciar(busca: string, caminho = '/'): () => Promise<void> {
   const parametros = lerParametros(busca)
   const bloqueio = useBloqueioStore()
   usePreferenciasStore().iniciar(parametros)
@@ -51,6 +52,7 @@ export function iniciar(busca: string): () => Promise<void> {
     try {
       abrirJanelas(parametros)
       bloqueio.aoDestravar(() => aoEntrar(parametros.comandos, avisosDosLimites(busca)))
+      void abrirArquivosDoEndereco(caminho)
       if (import.meta.env.DEV && new URLSearchParams(busca).get('teste') === '1') (await import('./paraTestes')).expor()
       await nextTick()
     } finally {

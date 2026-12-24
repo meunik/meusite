@@ -11,6 +11,7 @@ export const extensaoDe = (nome: string) => (nome.includes('.') ? nome.split('.'
 
 export function nomeDaLinguagem({ editor, titulo }: Aba): string {
   if (editor === 'boas-vindas') return ''
+  if (editor === 'galeria') return 'Álbum'
   if (editor === 'quadro') return 'Site'
   // Um repositório aparece com a extensão da linguagem dele, mas o que se lê é o README.
   if (editor === 'markdown') return 'Markdown'

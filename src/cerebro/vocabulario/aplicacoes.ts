@@ -2,6 +2,7 @@ import { abrirSecao } from './registro'
 import { DADOS } from '@/dados'
 import { idDaAplicacao } from '../conhecimento/aplicacoes'
 import { normalizar, tabela } from '../texto/normalizar'
+import { TELA_DE_PROJETOS } from './projetos'
 import { SETUP_GERAL } from './setup'
 
 const grupo = abrirSecao('aplicacoes')
@@ -14,7 +15,7 @@ export const APELIDOS: Record<string, string[]> = {
   impressao: grupo('impressao|imprimir curriculo|tela de impressao'),
   setup: SETUP_GERAL,
   fotos: grupo('foto|fotos|galeria|imagens|fotografias|album'),
-  aplicacoes: grupo('aplicacao|aplicacoes|aplicativos|apps'),
+  projetos: grupo('aplicacao|aplicacoes|aplicativos|apps').concat(TELA_DE_PROJETOS),
   configuracoes: grupo('configuracao|configuracoes|config|papel de parede|wallpaper|plano de fundo|preferencias')
 }
 
@@ -31,7 +32,7 @@ export const TITULOS = tabela({
   impressao: 'Imprimir currículo',
   setup: 'Meu Setup',
   fotos: 'Fotos',
-  aplicacoes: 'Aplicações',
+  projetos: 'Projetos',
   configuracoes: 'Configurações'
 })
 

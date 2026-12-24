@@ -1,0 +1,54 @@
+import { describe, expect, it } from 'vitest'
+import { projetos, semProjeto } from '@/aplicacoes/projetos/lista'
+import { DADOS } from '@/dados'
+import { acharApp } from '@/sistema/registro'
+import { conversar } from './cerebro/conversar'
+
+const acoesDe = async (...frases: string[]) =>
+  (await conversar(frases)).ultimo.acoes.map((acao) => [acao.tipo, 'app' in acao ? acao.app : 'alvo' in acao ? acao.alvo : ''])
+const falaDe = async (...frases: string[]) => (await conversar(frases)).ultimo.texto
+
+describe('tela de Projetos', () => {
+  it('traz todos os projetos e todas as aplicações, sem repetir nenhum', () => {
+    const nomes = [...projetos.map(({ nome }) => nome), ...semProjeto.map(({ app }) => app.titulo)]
+    expect(new Set(nomes).size).toBe(nomes.length)
+    expect(new Set(nomes)).toEqual(new Set([...DADOS.curriculo.projetos, ...DADOS.aplicacoes].map(({ nome }) => nome)))
+  })
+
+  it('o Salem é projeto, abre a página dele aqui dentro e aponta para a loja', () => {
+    const salem = projetos.find(({ nome }) => nome === 'Salem')
+    expect(salem?.aplicacao?.app.id).toBe('salemdeck')
+    expect(salem?.aplicacao?.endereco).toBe(salem?.url)
+    expect(salem?.publicacao?.url).toMatch(/^https:\/\/apps\.microsoft\.com\//)
+  })
+
+  it('o link com o nome antigo da tela continua valendo', () => {
+    expect(acharApp('aplicacoes')?.id).toBe('projetos')
+  })
+})
+
+describe('o chat e os projetos', () => {
+  it.each(['abre os projetos', 'abre a tela de projetos', 'abre as aplicações', '/projetos', '/aplicacoes'])('%s abre a tela', async (frase) => {
+    expect(await acoesDe(frase)).toEqual([['abrir', 'projetos']])
+  })
+
+  it('"fecha os projetos" fecha a tela, e perguntar por eles só responde', async () => {
+    expect(await acoesDe('abre os projetos', 'fecha os projetos')).toEqual([['fechar', 'projetos']])
+    for (const frase of ['que projetos ele tem?', 'mostra os projetos']) expect(await acoesDe(frase)).toEqual([])
+  })
+
+  it('"abre os projetos dele no github" continua sendo sobre os repositórios', async () => {
+    expect(await falaDe('abre os projetos dele no github')).toContain('github.com/meunik')
+  })
+
+  it.each(['me fala do salem', 'qual o link do salem?', 'em que o salem foi feito?'])('%s fala só do Salem', async (frase) => {
+    const fala = await falaDe(frase)
+    for (const parte of ['Go, C#', 'salemdeck.com', 'Microsoft Store']) expect(fala).toContain(parte)
+    expect(fala).not.toContain('SeilaColor')
+  })
+
+  it('tecnologia e loja que só aparecem em projeto contam como dado', async () => {
+    for (const frase of ['ele sabe c#?', 'ele usa go?', 'ele usa sqlite?', 'ele tem algo na microsoft store?']) expect(await falaDe(frase), frase).toContain('Salem')
+    expect(await falaDe('ele usa c++?')).toContain('Não encontrei')
+  })
+})

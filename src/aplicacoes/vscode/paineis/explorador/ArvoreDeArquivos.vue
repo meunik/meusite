@@ -3,13 +3,13 @@ import { nextTick, onActivated, useTemplateRef, watch } from 'vue'
 import { useArquivosStore } from '../../stores/arquivos'
 import { useEditorStore } from '../../stores/editor'
 import ItemDaArvore from './ItemDaArvore.vue'
-import { useLinhas, type TipoDeItem } from './linhas'
-import NovoItem from './NovoItem.vue'
+import { useLinhas } from './linhas'
+import NovaPasta from './NovaPasta.vue'
 import SituacaoDoGithub from './SituacaoDoGithub.vue'
 import { useTeclasDaArvore } from './useTeclasDaArvore'
 
-/** O campo de nome novo que está aberto, se há um. */
-const criando = defineModel<TipoDeItem | null>('criando', { required: true })
+/** O campo do nome da pasta nova está aberto. */
+const criando = defineModel<boolean>('criando', { required: true })
 
 const arquivos = useArquivosStore()
 const editor = useEditorStore()
@@ -30,7 +30,7 @@ watch(() => arquivos.selecionado, (caminho) => {
 onActivated(() => mostrar(arquivos.selecionado))
 
 async function terminarDeCriar() {
-  criando.value = null
+  criando.value = false
   await nextTick()
   if (document.activeElement === document.body) focar()
 }
@@ -53,7 +53,7 @@ async function terminarDeCriar() {
         :no-tab="noTab === linha.item.caminho"
         @focusin="lembrar(linha.item.caminho)"
       />
-      <NovoItem v-else-if="linha.tipo === 'novo'" :key="linha.novo" :novo="linha.novo" :nivel="linha.nivel" @fim="terminarDeCriar" />
+      <NovaPasta v-else-if="linha.tipo === 'novo'" :nivel="linha.nivel" @fim="terminarDeCriar" />
       <SituacaoDoGithub v-else :nivel="linha.nivel" />
     </template>
   </div>

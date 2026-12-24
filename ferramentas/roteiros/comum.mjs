@@ -3,7 +3,7 @@
 export const CAMPO = '[data-app="marcos-code"] [role=combobox]'
 export const APPS = ['marcos-code', 'vscode', 'curriculo', 'fotos', 'impressao', 'configuracoes']
 /** As que são páginas de Configurações: sem janela nem lugar na barra. */
-export const PARTES = ['setup', 'aplicacoes']
+export const PARTES = ['setup', 'projetos']
 
 export const daBarra = (app) => `[data-barra-app="${app}"]`
 /** A janela da aplicação, ou a de Configurações com ela à mostra. */

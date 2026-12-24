@@ -12,7 +12,7 @@ const doSetup = [
 ]
 const proprios = [
   'app:marca', 'app:marcos-code', 'app:vscode', 'app:curriculo', 'app:impressao', 'app:setup',
-  'app:fotos', 'app:aplicacoes', 'app:aplicacao', 'app:configuracoes', 'nome-que-nao-existe'
+  'app:fotos', 'app:projetos', 'app:aplicacao', 'app:configuracoes', 'nome-que-nao-existe'
 ]
 </script>
 

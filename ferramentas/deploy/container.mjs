@@ -5,15 +5,16 @@
 const CONTAINER_DA_V2 = 'vscode2-app'
 const SEGUNDOS_DE_ESPERA = 20
 
-/** Tira do docker-compose.yml a imagem, o nome do container e as portas. */
+/** Tira do docker-compose.yml a imagem, o nome do container, as portas e o volume, se houver. */
 export function lerCompose(texto) {
   const imagem = /^\s*image:\s*["']?([\w./-]+:[\w.-]+)["']?\s*$/m.exec(texto)?.[1]
   const nome = /^\s*container_name:\s*["']?([\w.-]+)["']?\s*$/m.exec(texto)?.[1]
   const portas = /^\s*-\s*["']?(\d+):(\d+)["']?\s*$/m.exec(texto)
+  const volume = /^\s*-\s*["']?([\w.-]+:\/[\w./-]+)["']?\s*$/m.exec(texto)?.[1]
   if (!imagem || !nome || !portas) {
     throw new Error('O docker-compose.yml precisa ter image (com tag), container_name e uma porta no formato "9001:80".')
   }
-  return { imagem, nome, porta: Number(portas[1]), portaInterna: Number(portas[2]) }
+  return { imagem, nome, porta: Number(portas[1]), portaInterna: Number(portas[2]), volume }
 }
 
 async function exigir(rodar, comando) {
@@ -39,7 +40,8 @@ async function esperarResposta(rodar, { porta }) {
 
 /** Põe a imagem nova no ar e devolve o comando que volta à versão anterior (vazio se não havia nenhuma). */
 export async function trocarContainer(rodar, alvo, pacote) {
-  const { imagem, nome, porta, portaInterna } = alvo
+  const { imagem, nome, porta, portaInterna, volume } = alvo
+  const comVolume = volume ? ` -v ${volume}` : ''
   const anterior = `${nome}-anterior`
   await exigir(rodar, `docker load -i ${pacote}`)
 
@@ -54,7 +56,7 @@ export async function trocarContainer(rodar, alvo, pacote) {
   }
 
   try {
-    await exigir(rodar, `docker run -d --name ${nome} -p ${porta}:${portaInterna} --restart unless-stopped ${imagem}`)
+    await exigir(rodar, `docker run -d --name ${nome} -p ${porta}:${portaInterna}${comVolume} --restart unless-stopped ${imagem}`)
     await esperarResposta(rodar, alvo)
   } catch (erro) {
     await rodar(`docker rm -f ${nome}`)

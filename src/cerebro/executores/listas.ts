@@ -2,12 +2,15 @@ import type { ContextoCompleto, Parametros, RespostaDaFerramenta } from '../tipo
 import { DADOS } from '@/dados'
 import { idDaAplicacao } from '../conhecimento/aplicacoes'
 import { link, lista, semProtocolo, texto } from '../fala/blocos'
+import { falaDoProjeto } from '../fala/contexto'
 import { linkAplicacao, repositorioDele } from '../fala/links'
 import { trechosCom } from '../fala/trechos'
 
 export function listarAplicacoes(p: Parametros): RespostaDaFerramenta {
   const uma = DADOS.aplicacoes.find((item) => idDaAplicacao(item) === p.aplicacao)
   if (uma) {
+    const projeto = DADOS.curriculo.projetos.find(({ nome }) => nome === uma.nome)
+    if (projeto) return { fala: falaDoProjeto(projeto, false), sugestoes: [`Abre o ${uma.nome}`, 'Que projetos ele tem?'] }
     return {
       fala: [
         texto(`Entre as aplicações públicas do Marcos consta ${linkAplicacao(uma)}. Sobre ela, os dados só trazem o nome e o endereço.`)
@@ -17,7 +20,7 @@ export function listarAplicacoes(p: Parametros): RespostaDaFerramenta {
   }
   const emLoja = trechosCom('app store').slice(0, 1)
   return {
-    fala: [texto('As aplicações públicas do Marcos, abertas no navegador:'), lista(DADOS.aplicacoes.map(linkAplicacao))].concat(
+    fala: [texto('As aplicações públicas do Marcos:'), lista(DADOS.aplicacoes.map(linkAplicacao))].concat(
       emLoja.length ? [texto('Sobre lojas de aplicativos, o currículo registra:'), lista(emLoja)] : []
     ),
     sugestoes: DADOS.aplicacoes.map((item) => `Abre o ${item.nome}`)

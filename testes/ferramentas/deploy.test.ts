@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest'
 import { conferirPorta, lerCompose, trocarContainer } from '../../ferramentas/deploy/container.mjs'
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
-const ALVO = { imagem: 'meusite:3.0.0', nome: 'meusite', porta: 9001, portaInterna: 80 }
+const ALVO = { imagem: 'meusite:3.0.0', nome: 'meusite', porta: 9001, portaInterna: 80, volume: 'meusite-dados:/dados' }
 
 /** Um servidor de mentira: guarda os comandos e responde pelo começo de cada um. */
 function servidor(respostas: Record<string, { code?: number; stdout?: string; stderr?: string }>) {
@@ -41,6 +41,7 @@ describe('deploy', () => {
     const { comandos, rodar } = servidor({ 'docker ps': { stdout: 'vscode2-app\n' }, ...SEM_CONTAINER })
     expect(await trocarContainer(rodar, ALVO, '/tmp/x.tar')).toBe('docker stop meusite && docker start vscode2-app')
     expect(comandos).toContain('docker stop vscode2-app')
+    expect(comandos).toContain('docker run -d --name meusite -p 9001:80 -v meusite-dados:/dados --restart unless-stopped meusite:3.0.0')
     expect(comandos.filter((comando) => /docker (rm|rmi|rename)\b/.test(comando))).toEqual([])
   })
 

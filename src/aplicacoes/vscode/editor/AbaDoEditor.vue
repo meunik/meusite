@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import Icone from '@/componentes/base/Icone.vue'
 import type { Aba } from '../tipos'
-import { idDaAba, idDoDocumento } from './abas'
+import { dicaDaAba, idDaAba, idDoDocumento } from './abas'
 import IconeDaAba from './IconeDaAba.vue'
 
-/** Uma aba da faixa. O botão do meio fecha; arrastar é da lista em volta. */
-defineProps<{ aba: Aba; ativa: boolean; arrastando: boolean }>()
+/** Uma aba da faixa. O botão do meio fecha; `pendente` troca o X por uma bolinha até o mouse chegar perto; arrastar é da lista em volta. */
+defineProps<{ aba: Aba; ativa: boolean; arrastando: boolean; pendente?: boolean }>()
 const emit = defineEmits<{ ativar: []; fechar: [] }>()
 
 const aoSoltarOutroBotao = ({ button }: MouseEvent) => { if (button === 1) emit('fechar') }
@@ -14,7 +14,7 @@ const aoSoltarOutroBotao = ({ button }: MouseEvent) => { if (button === 1) emit(
 <template>
   <!-- O mousedown do botão do meio ligaria a rolagem automática do navegador. -->
   <div
-    class="flex h-9 max-w-52 items-center border-t-2 border-r border-r-borda-secundaria transition-colors duration-(--duracao-rapida)"
+    class="group flex h-9 max-w-52 items-center border-t-2 border-r border-r-borda-secundaria transition-colors duration-(--duracao-rapida)"
     :class="[
       ativa ? 'border-t-aba-borda-ativa bg-principal text-aba-texto-ativo' : 'border-t-transparent bg-secundario text-aba-texto hover:text-aba-texto-ativo',
       arrastando && 'shadow-flutuante'
@@ -30,7 +30,7 @@ const aoSoltarOutroBotao = ({ button }: MouseEvent) => { if (button === 1) emit(
       :aria-controls="ativa ? idDoDocumento(aba.caminho) : undefined"
       :tabindex="ativa ? 0 : -1"
       :data-foco-inicial="ativa || undefined"
-      :title="aba.endereco ?? aba.caminho"
+      :title="dicaDaAba(aba)"
       class="flex h-full min-w-0 items-center gap-2 pr-1 pl-3 -outline-offset-2"
       @click="emit('ativar')"
     >
@@ -46,7 +46,8 @@ const aoSoltarOutroBotao = ({ button }: MouseEvent) => { if (button === 1) emit(
       class="mx-1 flex size-6 shrink-0 items-center justify-center rounded-pequeno hover:bg-hover hover:text-texto-titulo"
       @click="emit('fechar')"
     >
-      <Icone nome="lucide:x" :tamanho="14" />
+      <span v-if="pendente" class="size-2.5 rounded-full bg-current group-hover:hidden" aria-label="Não salvo" />
+      <Icone nome="lucide:x" :tamanho="14" :class="{ 'hidden group-hover:block': pendente }" />
     </button>
   </div>
 </template>

@@ -10,7 +10,8 @@ const CHAVE_DOS_RECENTES = 'vscode.recentes'
 const ehListaDeTextos = (valor: unknown): valor is string[] =>
   Array.isArray(valor) && valor.every((item) => typeof item === 'string')
 
-const ehArquivo = (aba: Aba) => aba.editor !== 'boas-vindas' && aba.editor !== 'quadro'
+const SEM_ARQUIVO = ['boas-vindas', 'quadro', 'galeria']
+const ehArquivo = (aba: Aba) => !SEM_ARQUIVO.includes(aba.editor) && !aba.caminho.startsWith('rascunho:')
 
 /** Abas abertas, aba ativa, recentes e painel lateral. O caminho é a identidade da aba. */
 export const useEditorStore = defineStore('vscode-editor', () => {
@@ -45,6 +46,12 @@ export const useEditorStore = defineStore('vscode-editor', () => {
     if (ativa.value === caminho) ativa.value = (abas.value[indice] ?? abas.value[indice - 1])?.caminho ?? null
   }
 
+  /** Põe outra aba no mesmo lugar: o rascunho que foi salvo, o arquivo que venceu. */
+  function trocar(caminho: string, nova: Aba): void {
+    abas.value = abas.value.map((aba) => (aba.caminho === caminho ? nova : aba))
+    if (ativa.value === caminho) ativa.value = nova.caminho
+  }
+
   function fecharTodas(): void {
     abas.value = []
     ativa.value = null
@@ -66,5 +73,5 @@ export const useEditorStore = defineStore('vscode-editor', () => {
     painel.value = painel.value === id ? null : id
   }
 
-  return { abas, ativa, abaAtiva, recentes, painel, abrir, ativar, fechar, fecharTodas, reordenar, definirAbas, alternarPainel }
+  return { abas, ativa, abaAtiva, recentes, painel, abrir, ativar, fechar, trocar, fecharTodas, reordenar, definirAbas, alternarPainel }
 })

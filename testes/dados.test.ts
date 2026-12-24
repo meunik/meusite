@@ -50,8 +50,9 @@ describe('DADOS', () => {
     expect(problemas(DADOS[nome], FORMATOS[nome], nome)).toEqual([])
   })
 
-  it('toda aplicação abre por https', () => {
+  it('toda aplicação e toda loja abrem por https', () => {
     for (const app of DADOS.aplicacoes) expect(app.url).toMatch(/^https:\/\//)
+    for (const { publicacao } of DADOS.curriculo.projetos) if (publicacao) expect(publicacao.url).toMatch(/^https:\/\//)
   })
 
   it('github bate com o currículo', () => {

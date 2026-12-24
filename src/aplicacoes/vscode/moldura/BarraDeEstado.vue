@@ -7,6 +7,7 @@ import { useGithubStore } from '@/stores/github'
 import { nomeDaLinguagem } from '../editor/linguagens'
 import { useArquivosStore } from '../stores/arquivos'
 import { useEditorStore } from '../stores/editor'
+import PrazoDoArquivo from './PrazoDoArquivo.vue'
 
 const editor = useEditorStore()
 const arquivos = useArquivosStore()
@@ -19,7 +20,7 @@ const repositorios = computed(() => {
 })
 const linguagem = computed(() => (editor.abaAtiva ? nomeDaLinguagem(editor.abaAtiva) : ''))
 const modo = computed(() => {
-  if (!linguagem.value || editor.abaAtiva?.editor === 'quadro') return ''
+  if (!linguagem.value || editor.abaAtiva?.endereco) return ''
   return arquivos.achar(editor.abaAtiva!.caminho)?.editavel ? 'Editando' : 'Somente leitura'
 })
 </script>
@@ -34,6 +35,7 @@ const modo = computed(() => {
       <Icone nome="mdi:github" :tamanho="14" />
       <span class="truncate">GitHub: {{ repositorios }}</span>
     </LinkExterno>
+    <PrazoDoArquivo />
     <span v-if="linguagem">{{ linguagem }}</span>
     <span v-if="modo">{{ modo }}</span>
   </footer>

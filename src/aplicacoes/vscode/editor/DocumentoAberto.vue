@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import Botao from '@/componentes/base/Botao.vue'
 import EstadoVazio from '@/componentes/base/EstadoVazio.vue'
+import Galeria from '@/componentes/fotos/Galeria.vue'
 import QuadroExterno from '@/componentes/conteudo/QuadroExterno.vue'
 import { useGithubStore } from '@/stores/github'
 import { useArquivosStore } from '../stores/arquivos'
@@ -21,7 +22,7 @@ const arquivos = useArquivosStore()
 const github = useGithubStore()
 const item = computed(() => arquivos.achar(aba.caminho))
 const repo = computed(() => github.itens.find(({ nome }) => nome === item.value?.repo))
-const ehArquivo = aba.editor !== 'quadro' && aba.editor !== 'boas-vindas'
+const ehArquivo = !aba.endereco && aba.editor !== 'boas-vindas'
 const { texto, estado, carregar } = useConteudo(ehArquivo ? aba.caminho : null)
 
 const visualizador = computed(() => {
@@ -39,6 +40,7 @@ const visualizador = computed(() => {
     class="flex min-h-0 flex-1 flex-col"
   >
     <BoasVindas v-if="aba.editor === 'boas-vindas'" />
+    <Galeria v-else-if="aba.editor === 'galeria'" />
     <template v-else>
       <!-- O quadro já traz o endereço na barra dele. -->
       <CaminhoDoArquivo v-if="!aba.endereco" :aba="aba" />

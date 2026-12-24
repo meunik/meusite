@@ -58,46 +58,30 @@ describe('abrir', () => {
   })
 })
 
-describe('criar', () => {
+describe('criar pasta', () => {
   it.each([
     ['', 'Escreva'], ['   ', 'Escreva'], ['a/b', 'barra'], ['a\\b', 'barra'], ['x'.repeat(61), '60'], ['..', 'permitido'],
     ['extensao:qr', 'permitido'], ['boas-vindas', 'permitido'], ['readme.MD', 'Já existe'], ['SRC', 'Já existe']
   ])('recusa %j', (nome, motivo) => {
     const arquivos = useArquivosStore()
     const antes = arquivos.todos.length
-    const resultado = arquivos.criar('arquivo', nome)
+    const resultado = arquivos.criarPasta(nome)
     expect(resultado.ok).toBe(false)
     expect(resultado.motivo).toContain(motivo)
     expect(arquivos.todos).toHaveLength(antes)
   })
 
-  it('aceita 60 letras e tira espaço das pontas', () => {
-    const arquivos = useArquivosStore()
-    expect(arquivos.criar('arquivo', ` ${'x'.repeat(60)} `)).toEqual({ ok: true })
-    expect(arquivos.achar('x'.repeat(60))?.criadoPeloVisitante).toBe(true)
-  })
-
-  it('dentro de pasta fechada, abre a pasta e o arquivo, que é editável', () => {
+  it('entra na pasta selecionada, que se abre, e vira o destino; não abre aba', () => {
     const arquivos = useArquivosStore()
     arquivos.recolherTodas()
     arquivos.selecionado = 'src/composables'
-    expect(arquivos.criar('arquivo', 'novo.ts').ok).toBe(true)
+    expect(arquivos.criarPasta(` ${'x'.repeat(60)} `)).toEqual({ ok: true })
     expect(arquivos.abertas.has('src') && arquivos.abertas.has('src/composables')).toBe(true)
-    expect(useEditorStore().ativa).toBe('src/composables/novo.ts')
-    expect(arquivos.achar('src/composables/novo.ts')?.editavel).toBe(true)
-    expect(arquivos.criar('arquivo', 'NOVO.ts').ok).toBe(false)
-  })
-
-  it('pasta criada vira o destino; sem seleção, vai para a raiz', () => {
-    const arquivos = useArquivosStore()
-    arquivos.criar('pasta', 'rascunhos')
-    expect(arquivos.destino).toBe('rascunhos')
-    expect(useEditorStore().abas).toHaveLength(0)
-    arquivos.criar('arquivo', 'a.txt')
-    expect(arquivos.achar('rascunhos/a.txt')).not.toBeNull()
+    expect(arquivos.destino).toBe(`src/composables/${'x'.repeat(60)}`)
     arquivos.selecionado = null
-    arquivos.criar('arquivo', 'a.txt')
-    expect(arquivos.achar('a.txt')).not.toBeNull()
+    expect(arquivos.criarPasta('rascunhos').ok).toBe(true)
+    expect(arquivos.achar('rascunhos')?.tipo).toBe('pasta')
+    expect(useEditorStore().abas).toHaveLength(0)
   })
 })
 

@@ -8,7 +8,7 @@ import { Cerebro } from './apoio'
 import { APARELHOS, EM_PARTES, PREMISSAS, ROTEIRO, VARIACOES, VISITANTES } from './frases'
 import { emJson, gravarTesteDoEsboco, lerEsboco, type Gravacao } from './esboco'
 import { MUDANCAS as MUDANCAS_ANTERIORES } from './mudancas'
-import { comNovaRedacao } from './redacao'
+import { comNovaRedacao, comTelaDeProjetos } from './redacao'
 import { MUDANCAS_DA_PRESENCA } from './mudancasDaPresenca'
 
 /** A mesma entrada no esboço e no porte tem de dar a mesma fala, as mesmas ações, sugestões e chamadas. */
@@ -29,13 +29,20 @@ function fraseDe({ funcao, argumentos }: Gravacao): unknown {
 /** As listas de chamadas que o porte devolveu, para reusar a própria lista onde o esboço reusou a dele. */
 const listasDoPorte = new Map<Gravacao, unknown[]>()
 
+/** As chamadas escritas à mão no teste do esboço usam o id antigo da tela. As outras voltam como vieram, a mesma lista. */
+function comIdNovo(chamadas: unknown[]): unknown[] {
+  const antes = JSON.stringify(chamadas)
+  const depois = antes && comTelaDeProjetos(antes)
+  return depois === antes ? chamadas : JSON.parse(depois)
+}
+
 async function doPorte(gravada: Gravacao): Promise<string> {
   const { funcao, origem } = gravada
   const [entrada, contexto] = gravada.argumentos
   if (funcao === 'interpretar') return emJson(Cerebro.interpretar(entrada, contexto))
   const lista = origem ? listasDoPorte.get(origem) : undefined
   const resposta =
-    funcao === 'executar' ? Cerebro.executar(lista ?? (entrada as unknown[]), contexto) : await Cerebro.responder(entrada, contexto)
+    funcao === 'executar' ? Cerebro.executar(lista ?? comIdNovo(entrada as unknown[]), contexto) : await Cerebro.responder(entrada, contexto)
   listasDoPorte.set(gravada, resposta.chamadas)
   return emJson(resposta)
 }
@@ -149,8 +156,8 @@ it('catálogo, comandos, boas-vindas e fala de falha são os mesmos', () => {
     return Array.isArray(valor) ? valor.filter((v) => !topicosExtras.includes(v)) : valor
   }
   const doPorte = JSON.stringify(FERRAMENTAS.slice(0, esboco.FERRAMENTAS.length), semExtras)
-  assert.deepEqual(JSON.parse(doPorte), JSON.parse(JSON.stringify(esboco.FERRAMENTAS)))
-  assert.equal(emJson(Cerebro.comandos()), emJson(esboco.Cerebro.comandos()))
+  assert.deepEqual(JSON.parse(doPorte), JSON.parse(comTelaDeProjetos(JSON.stringify(esboco.FERRAMENTAS))))
+  assert.equal(emJson(Cerebro.comandos()), comTelaDeProjetos(emJson(esboco.Cerebro.comandos())))
   assert.equal(emJson(Cerebro.boasVindas()), emJson(esboco.Cerebro.boasVindas()))
 })
 

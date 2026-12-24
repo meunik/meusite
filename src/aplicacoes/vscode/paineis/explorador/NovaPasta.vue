@@ -2,13 +2,12 @@
 import { computed, onMounted, ref, useTemplateRef } from 'vue'
 import Campo from '@/componentes/base/Campo.vue'
 import Icone from '@/componentes/base/Icone.vue'
-import { iconeDaPasta, iconeDoArquivo } from '@/icones/arquivos'
+import { iconeDaPasta } from '@/icones/arquivos'
 import { useArquivosStore } from '../../stores/arquivos'
 import GuiasDeRecuo from './GuiasDeRecuo.vue'
-import type { TipoDeItem } from './linhas'
 
-/** O nome do arquivo ou da pasta, escrito na própria árvore. Enter ou sair do campo cria; Esc ou vazio cancela. */
-const { novo } = defineProps<{ novo: TipoDeItem; nivel: number }>()
+/** O nome da pasta, escrito na própria árvore. Enter ou sair do campo cria; Esc ou vazio cancela. */
+defineProps<{ nivel: number }>()
 const emit = defineEmits<{ fim: [] }>()
 
 const arquivos = useArquivosStore()
@@ -26,7 +25,7 @@ function encerrar() {
 
 function confirmar() {
   if (encerrado || recusa.value) return
-  if (nome.value.trim()) arquivos.criar(novo, nome.value)
+  if (nome.value.trim()) arquivos.criarPasta(nome.value)
   encerrar()
 }
 
@@ -47,12 +46,12 @@ onMounted(() => {
   <div ref="moldura" role="none" class="relative py-0.5 pr-2" :style="{ paddingLeft: `${26 + nivel * 12}px` }" @keydown.stop @focusout="aoSair">
     <GuiasDeRecuo :nivel="nivel" />
     <div class="flex items-center gap-1.5">
-      <Icone :nome="novo === 'pasta' ? iconeDaPasta(nome) : iconeDoArquivo(nome)" />
+      <Icone :nome="iconeDaPasta(nome)" />
       <Campo
         ref="campo"
         v-model="nome"
-        :rotulo="novo === 'pasta' ? 'Nome da nova pasta' : 'Nome do novo arquivo'"
-        :dica="novo === 'pasta' ? 'nova-pasta' : 'novo-arquivo.txt'"
+        rotulo="Nome da nova pasta"
+        dica="nova-pasta"
         densidade="compacta"
         class="min-w-0 flex-1"
         @enviar="confirmar"

@@ -58,9 +58,12 @@ export const FALAS_DE_EMPREGO: Record<string, (p: Parametros) => Bloco[]> = {
     )
 }
 
+const naLoja = ({ publicacao }: Projeto): Bloco[] =>
+  publicacao ? [texto(`Publicado na ${link(publicacao.onde, publicacao.url)}.`)] : []
+
 export function falaDoProjeto(p: Projeto, pediuLink: boolean): Bloco[] {
   const endereco = link(semProtocolo(p.url), p.url)
-  if (pediuLink) return [texto(`**${p.nome}** fica fora desta página. Clique para abrir em outra aba: ${endereco}`)]
+  if (pediuLink) return [texto(`**${p.nome}** fica fora desta página. Clique para abrir em outra aba: ${endereco}`), ...naLoja(p)]
   const tecnologias = p.tecnologias?.length ? [texto(`Tecnologias: ${p.tecnologias.map(nomeDaTecnologia).join(', ')}.`)] : []
-  return [titulo(p.nome), texto(`${p.descricao}.`), ...tecnologias, texto(endereco)]
+  return [titulo(p.nome), texto(`${p.descricao}.`), ...tecnologias, texto(endereco), ...naLoja(p)]
 }

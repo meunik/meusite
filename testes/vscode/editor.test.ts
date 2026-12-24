@@ -106,7 +106,7 @@ describe('abas', () => {
       const { caminho } = abaDaAplicacao(aplicacao)
       expect(abaFixa(caminho)?.endereco).toBe(aplicacao.url)
     }
-    expect(abaFixa('extensao:fotos')?.endereco).toBe(DADOS.fotos.url)
+    expect(abaFixa('extensao:fotos')).toMatchObject({ editor: 'galeria', endereco: DADOS.fotos.url })
     for (const caminho of ['__proto__', 'constructor', 'extensao:x', '']) expect(abaFixa(caminho)).toBeNull()
   })
 

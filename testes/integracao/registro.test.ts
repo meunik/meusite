@@ -9,9 +9,9 @@ describe('registro das aplicações', () => {
     expect(daBarra(aplicacoes, []).map(({ id }) => id)).toEqual(['marcos-code', 'vscode', 'curriculo', 'fotos', 'configuracoes'])
   })
 
-  it('Meu Setup e Aplicações moram em Configurações, e continuam com ícone na área de trabalho', () => {
+  it('Meu Setup e Projetos moram em Configurações, e continuam com ícone na área de trabalho', () => {
     const partes = aplicacoes.filter(({ dentroDe }) => dentroDe)
-    expect(partes.map(({ id, dentroDe }) => [id, dentroDe])).toEqual([['setup', 'configuracoes'], ['aplicacoes', 'configuracoes']])
+    expect(partes.map(({ id, dentroDe }) => [id, dentroDe])).toEqual([['setup', 'configuracoes'], ['projetos', 'configuracoes']])
     expect(partes.every(({ naArea }) => naArea !== false)).toBe(true)
   })
 

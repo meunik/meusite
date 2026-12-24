@@ -42,7 +42,7 @@ describe('virtual:icones', () => {
 
   it('traz a logo com a cor do tema e os 8 ícones de aplicação', () => {
     expect(icones['app:marca'].corpo).toContain('var(--destaque)')
-    for (const id of ['marcos-code', 'vscode', 'curriculo', 'impressao', 'setup', 'fotos', 'aplicacoes', 'configuracoes']) {
+    for (const id of ['marcos-code', 'vscode', 'curriculo', 'impressao', 'setup', 'fotos', 'projetos', 'configuracoes']) {
       expect(icones[`app:${id}`]?.corpo, id).toContain('currentColor')
     }
   })

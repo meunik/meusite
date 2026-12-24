@@ -9,12 +9,14 @@ services:
     ports: !override
       - "9001:5180"
     environment:
+      PASTA_DE_DADOS: /dados
       # Pasta do Windows dentro do container não avisa quando muda: o Vite precisa ir olhar.
       CHOKIDAR_USEPOLLING: "1"
       CHOKIDAR_INTERVAL: "400"
     volumes:
       - ./src:/app/src:ro
       - ./public:/app/public:ro
+      - ./servidor:/app/servidor:ro
       - ./ferramentas:/app/ferramentas:ro
       - ./index.html:/app/index.html:ro
       - ./vite.config.ts:/app/vite.config.ts:ro

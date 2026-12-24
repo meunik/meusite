@@ -18,6 +18,11 @@ export function pares(itens: [string, string][]): Bloco {
   return { tipo: 'pares', itens }
 }
 
+/** Mostrado como está: serve para texto de fora. */
+export function codigo(t: string, linguagem: string): Bloco {
+  return { tipo: 'codigo', texto: t, linguagem }
+}
+
 export function link(rotulo: string, url: string): string {
   return `[${rotulo}](${url})`
 }
@@ -46,6 +51,7 @@ export function falaEmTexto(fala: Bloco[]): string {
     .map((bloco) => {
       if (bloco.tipo === 'lista') return bloco.itens.map((i) => `- ${textoPuro(i)}`).join('\n')
       if (bloco.tipo === 'pares') return bloco.itens.map((i) => `${textoPuro(i[0])}: ${textoPuro(i[1])}`).join('\n')
+      if (bloco.tipo === 'codigo') return bloco.texto
       return textoPuro(bloco.texto)
     })
     .join('\n')

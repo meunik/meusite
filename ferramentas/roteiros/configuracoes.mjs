@@ -1,4 +1,4 @@
-// Configurações: páginas, busca, Setup e Aplicações lá dentro, o chat falando com elas, e a janela estreita com uma coluna só.
+// Configurações: páginas, busca, Setup e Projetos lá dentro, o chat falando com elas, e a janela estreita com uma coluna só.
 // Uso: captura.mjs "github=falha" <saida.png> --animado --so=windows --passos=ferramentas/roteiros/configuracoes.mjs
 import { controle, criarRoteiro, daBarra } from './comum.mjs'
 
@@ -12,13 +12,13 @@ export default async (pagina) => {
   const html = () => avaliar(() => ({ ...document.documentElement.dataset }))
   await r.destravar('Enter')
 
-  conferir('na barra: Configurações sim, Setup e Aplicações não', await avaliar(() => [...document.querySelectorAll('[data-barra-app]')].map((e) => e.dataset.barraApp).join(' ')) === 'marcos-code vscode curriculo fotos configuracoes')
+  conferir('na barra: Configurações sim, Setup e Projetos não', await avaliar(() => [...document.querySelectorAll('[data-barra-app]')].map((e) => e.dataset.barraApp).join(' ')) === 'marcos-code vscode curriculo fotos configuracoes')
   await clicar(r.icone('setup')); await assentar()
   conferir('ícone do Setup abre a página', (await titulo()) === 'Meu Setup' && Boolean(await janela('setup')))
-  await clicar(r.icone('aplicacoes')); await assentar()
-  conferir('ícone de Aplicações troca de página na mesma janela', (await titulo()) === 'Aplicações' && !(await janela('setup')) && (await r.janelas()).length === 2, await r.janelas())
+  await clicar(r.icone('projetos')); await assentar()
+  conferir('ícone de Projetos troca de página na mesma janela', (await titulo()) === 'Projetos' && !(await janela('setup')) && (await r.janelas()).length === 2, await r.janelas())
   await clicar(daBarra('configuracoes')); await assentar(); await clicar(daBarra('configuracoes')); await assentar()
-  conferir('minimizar e voltar mantém a página', (await titulo()) === 'Aplicações')
+  conferir('minimizar e voltar mantém a página', (await titulo()) === 'Projetos')
 
   await clicar(`${JANELA} [data-ir-para=fundo]`); await esperar(200)
   conferir('lista leva à página', (await titulo()) === 'Fundo das janelas')

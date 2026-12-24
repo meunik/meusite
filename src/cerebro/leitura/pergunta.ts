@@ -102,8 +102,8 @@ export function lerPergunta(c: Clausula): ChamadaInterna[] | null {
     return [curriculo(tem(c, ['cada', 'empresa', 'empresas', 'ficou']) ? 'experiencia' : 'resumo')]
   }
 
-  if (tem(c, NOMES_PROJETOS)) return [curriculo('projetos')]
   if (daAplicacao) return [chamada('listar_aplicacoes', { aplicacao: idDaAplicacao(daAplicacao) })]
+  if (tem(c, NOMES_PROJETOS)) return [curriculo('projetos')]
   if (tem(c, ['celular'])) return verificar(['mobile'])
   if (tem(c, REPOS)) return [chamada('listar_repositorios')]
 

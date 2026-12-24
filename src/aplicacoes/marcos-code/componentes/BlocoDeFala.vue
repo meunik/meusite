@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import Pares from '@/componentes/base/Pares.vue'
+import CodigoColorido from '@/componentes/conteudo/CodigoColorido.vue'
 import TextoMarcado from '@/componentes/conteudo/TextoMarcado.vue'
 import type { Bloco } from '@/tipos/cerebro'
 
-/** Um bloco da resposta: título, texto, lista ou pares de rótulo e valor. */
+/** Um bloco da resposta: título, texto, lista, pares de rótulo e valor ou o texto de um arquivo. */
 defineProps<{ bloco: Bloco }>()
 
 const ITEM = 'relative pl-[2ch] before:absolute before:left-0 before:text-texto-destaque before:content-["-"] not-first:mt-1'
@@ -18,5 +19,6 @@ const ITEM = 'relative pl-[2ch] before:absolute before:left-0 before:text-texto-
     <template #rotulo="{ rotulo }"><TextoMarcado class="text-terminal-suave" :texto="rotulo" /></template>
     <template #valor="{ valor }"><TextoMarcado class="text-texto-titulo @min-[520px]:text-terminal-texto" :texto="valor" /></template>
   </Pares>
+  <CodigoColorido v-else-if="bloco.tipo === 'codigo'" :codigo="bloco.texto" :linguagem="bloco.linguagem" :numeros="false" class="max-h-80" />
   <TextoMarcado v-else marca="p" :texto="bloco.texto" />
 </template>

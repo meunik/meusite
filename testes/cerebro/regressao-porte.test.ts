@@ -79,8 +79,9 @@ it('falaDeFalha diz o motivo que o sistema deu', () => {
 it('nada em src/cerebro depende de Vue, Pinia, DOM ou janela, e nenhum arquivo passa de 200 linhas', () => {
   const fontes = import.meta.glob<string>('../../src/cerebro/**/*.ts', { query: '?raw', import: 'default', eager: true })
   for (const [arquivo, codigo] of Object.entries(fontes)) {
+    // `arquivoSalvo` são só as regras do nome de um arquivo, em funções puras
     const importados = [...codigo.matchAll(/from '([^']+)'/g)].map((m) => m[1])
-    for (const de of importados) assert.match(de, /^(\.|@\/(dados|tipos)(\/|$))/, `${arquivo} importa ${de}`)
+    for (const de of importados) assert.match(de, /^(\.|@\/(dados|tipos)(\/|$)|@\/utilitarios\/arquivoSalvo$)/, `${arquivo} importa ${de}`)
     assert.doesNotMatch(codigo, /\b(window|document|localStorage|navigator|globalThis)\./, arquivo)
     assert.doesNotMatch(codigo, /\bany\b|@ts-|console\.log/, arquivo)
     assert.ok(codigo.split('\n').length <= 201, `${arquivo} é longo demais`)

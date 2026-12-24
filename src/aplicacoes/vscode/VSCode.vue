@@ -4,12 +4,14 @@ import { useJanelaAtual } from '@/composables/useJanelaAtual'
 import type { ArgsApp } from '@/tipos/sistema'
 import AreaDoEditor from './editor/AreaDoEditor.vue'
 import FaixaDeAbas from './editor/FaixaDeAbas.vue'
+import { useEndereco } from './editor/endereco'
 import { useSessaoStore } from './editor/sessao'
 import BarraDeAtividades from './moldura/BarraDeAtividades.vue'
 import BarraDeEstado from './moldura/BarraDeEstado.vue'
 import PainelLateral from './moldura/PainelLateral.vue'
 import { usePainel } from './moldura/usePainel'
 import { useEditorStore } from './stores/editor'
+import { useSalvarEVencer } from './editor/useSalvarEVencer'
 
 const { args } = defineProps<{ args: ArgsApp }>()
 
@@ -20,8 +22,13 @@ const raiz = useTemplateRef<HTMLElement>('raiz')
 const { gaveta, largura, maximo, recolher } = usePainel(raiz, focarNoEditor)
 
 // Antes do primeiro desenho: o foco inicial da janela precisa da aba já na tela.
-sessao.iniciar(Boolean(args.arquivo))
-watch(() => args, ({ arquivo }) => sessao.abrirCaminho(arquivo), { immediate: true })
+sessao.iniciar(Boolean(args.arquivo || args.arquivos))
+watch(() => args, ({ arquivo, arquivos }) => {
+  sessao.abrirCaminho(arquivo)
+  void sessao.abrirSalvos(arquivos)
+}, { immediate: true })
+useEndereco()
+useSalvarEVencer(janela.ativa)
 watch(() => editor.abaAtiva?.titulo, (titulo) => janela.definirTitulo(titulo ? `${titulo} · VSCode` : 'VSCode'), { immediate: true })
 
 /** A aba ativa ou, sem nenhuma, o botão da área vazia. */

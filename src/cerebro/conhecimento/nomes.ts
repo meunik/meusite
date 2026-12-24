@@ -1,4 +1,4 @@
-import type { Experiencia } from '@/tipos/dominio'
+import type { Experiencia, Projeto } from '@/tipos/dominio'
 import type { Nome } from '../texto/presenca'
 import { nomeDaTecnologia } from '@/dados/tecnologias'
 import { REGISTROS } from './aparelhos'
@@ -9,9 +9,12 @@ import { unicos } from '../texto/listas'
 
 /** Os conjuntos de nomes dos dados que `presenca` consulta. */
 
-export function tecnologiasDe(exp: Experiencia): Nome[] {
-  return exp.stacks.map(nomeDaTecnologia).map((nome) => HABILIDADES.find((h) => h.nome === nome) ?? { nome })
-}
+const nomesDos = (icones: string[]): Nome[] =>
+  icones.map(nomeDaTecnologia).map((nome) => HABILIDADES.find((h) => h.nome === nome) ?? { nome })
+
+export const tecnologiasDe = (exp: Experiencia): Nome[] => nomesDos(exp.stacks)
+
+export const tecnologiasDoProjeto = (projeto: Projeto): Nome[] => nomesDos(projeto.tecnologias)
 
 export const textoDe = (exp: Experiencia) => [exp.cargo, exp.descricao, ...exp.realizacoes].join(' ')
 

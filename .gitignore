@@ -1,5 +1,9 @@
 node_modules/
 dist/
+dist-servidor/
+
+# Arquivos salvos pelos visitantes, quando o site roda fora do Docker
+.dados/
 
 # Estado de trabalho da equipe e arquivos temporários
 .ai/

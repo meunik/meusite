@@ -7,7 +7,8 @@ import { lerVisitante } from './texto/correcao'
 import { semAcento } from './texto/normalizar'
 import { APELIDOS } from './vocabulario/aplicacoes'
 
-type Item = Comando & { vira: [ferramenta: string, parametros?: Parametros] }
+/** `antigo`: o nome que o comando já teve, e que ainda vale. */
+type Item = Comando & { antigo?: string; vira: [ferramenta: string, parametros?: Parametros] }
 
 export const COMANDOS: Item[] = [
   { comando: '/ajuda', descricao: 'O que dá para perguntar e todos os comandos', exemplo: '/ajuda', vira: ['ajuda'] },
@@ -15,9 +16,10 @@ export const COMANDOS: Item[] = [
   { comando: '/setup', descricao: 'Mostra as peças do PC e os periféricos', exemplo: '/setup', vira: ['mostrar_setup'] },
   { comando: '/fotos', descricao: 'Abre as fotos', exemplo: '/fotos', vira: ['abrir_app', { app: 'fotos' }] },
   { comando: '/vscode', descricao: 'Abre o VSCode', exemplo: '/vscode', vira: ['abrir_app', { app: 'vscode' }] },
-  { comando: '/aplicacoes', descricao: 'Abre as aplicações públicas', exemplo: '/aplicacoes', vira: ['abrir_app', { app: 'aplicacoes' }] },
+  { comando: '/projetos', antigo: '/aplicacoes', descricao: 'Abre os projetos e as aplicações', exemplo: '/projetos', vira: ['abrir_app', { app: 'projetos' }] },
   { comando: '/imprimir', descricao: 'Imprime o currículo; aceita o modelo', exemplo: '/imprimir moderno', vira: ['imprimir_curriculo'] },
   { comando: '/repos', descricao: 'Lista os repositórios públicos do GitHub', exemplo: '/repos', vira: ['listar_repositorios'] },
+  { comando: '/arquivos', descricao: 'Lista os arquivos salvos no VSCode', exemplo: '/arquivos', vira: ['listar_arquivos'] },
   {
     comando: '/contato',
     descricao: 'Mostra como falar com o Marcos',
@@ -39,7 +41,7 @@ export function lerComando(texto: string): ChamadaInterna {
   const partes = texto.split(/\s+/)
   const nome = semAcento(partes[0].toLowerCase())
   const resto = partes.slice(1).join(' ')
-  const achado = COMANDOS.find((item) => item.comando === nome)
+  const achado = COMANDOS.find((item) => item.comando === nome || item.antigo === nome)
   if (!achado) {
     // o texto volta para a tela dentro de `código`: só letras, números e hífen passam
     const limpo = partes[0].slice(1).replace(/[^\p{L}\p{N}_-]/gu, '')

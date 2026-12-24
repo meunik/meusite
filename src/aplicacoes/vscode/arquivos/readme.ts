@@ -12,7 +12,7 @@ const DESCRICOES = new Map([
   ['impressao', 'escolha o modelo e as seções, confira e imprima.'],
   ['setup', 'as peças do PC e os periféricos.'],
   ['fotos', 'a galeria de fotos.'],
-  ['aplicacoes', `${DADOS.aplicacoes.map((a) => a.nome).join(', ')}.`],
+  ['projetos', `${[...new Set([...DADOS.curriculo.projetos, ...DADOS.aplicacoes].map(({ nome }) => nome))].join(', ')}.`],
   ['configuracoes', 'tema, fundo das janelas, papel de parede e sistema.']
 ])
 

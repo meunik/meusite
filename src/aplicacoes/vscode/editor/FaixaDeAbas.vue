@@ -1,19 +1,22 @@
 <script setup lang="ts">
 import { nextTick, onMounted, watch } from 'vue'
 import ListaReordenavel from '@/componentes/gestos/ListaReordenavel.vue'
+import { useArquivosStore } from '../stores/arquivos'
 import { useEditorStore } from '../stores/editor'
+import { useSalvamentoStore } from '../stores/salvamento'
 import { idDaAba } from './abas'
 import AbaDoEditor from './AbaDoEditor.vue'
 
 /** `fechou`: uma aba saiu daqui e o foco precisa de lugar. */
 const emit = defineEmits<{ fechou: [] }>()
 const editor = useEditorStore()
+const arquivos = useArquivosStore()
+const salvamento = useSalvamentoStore()
 
 const botaoDa = (caminho: string | null) => (caminho === null ? null : document.getElementById(idDaAba(caminho)))
 
 function fechar(caminho: string) {
-  editor.fechar(caminho)
-  emit('fechou')
+  if (salvamento.fechar(caminho)) emit('fechou')
 }
 
 function rolar(evento: WheelEvent) {
@@ -55,6 +58,7 @@ watch(() => editor.ativa, mostrarAtiva)
 </script>
 
 <template>
+  <!-- `self`: só a área livre ao lado das abas cria arquivo; dois cliques numa aba não. -->
   <ListaReordenavel
     v-if="editor.abas.length"
     :itens="editor.abas"
@@ -65,6 +69,7 @@ watch(() => editor.ativa, mostrarAtiva)
     role="tablist"
     class="rolagem h-9 shrink-0 overflow-y-hidden bg-secundario [scrollbar-width:none]"
     @reordenar="editor.reordenar"
+    @dblclick.self="salvamento.criarRascunho()"
     @wheel="rolar"
     @keydown="aoTeclar"
   >
@@ -73,6 +78,7 @@ watch(() => editor.ativa, mostrarAtiva)
         :aba="item"
         :ativa="item.caminho === editor.ativa"
         :arrastando="arrastando"
+        :pendente="arquivos.pendente(item.caminho)"
         @ativar="editor.ativar(item.caminho)"
         @fechar="fechar(item.caminho)"
       />

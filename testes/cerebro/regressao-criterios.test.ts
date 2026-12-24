@@ -110,7 +110,7 @@ it('CA-27 impressão sem modelo usa o padrão', async () => {
 
 it('CA-29 /ajuda lista todos os comandos', async () => {
   const { texto } = await falar('/ajuda')
-  const esperados = '/ajuda /curriculo /setup /fotos /vscode /aplicacoes /imprimir /repos /contato /tema /config /sobre /limpar'.split(' ')
+  const esperados = '/ajuda /curriculo /setup /fotos /vscode /projetos /imprimir /repos /arquivos /contato /tema /config /sobre /limpar'.split(' ')
   assert.deepEqual(
     Cerebro.comandos().map((x) => x.comando),
     esperados
@@ -124,10 +124,11 @@ it('CA-30 comandos de barra', async () => {
     '/setup': c('mostrar_setup'),
     '/fotos': app('fotos'),
     '/vscode': app('vscode'),
-    '/aplicacoes': app('aplicacoes'),
+    '/projetos': app('projetos'),
     '/imprimir': c('imprimir_curriculo'),
     '/imprimir moderno': c('imprimir_curriculo', { layout: 'moderno' }),
     '/repos': c('listar_repositorios'),
+    '/arquivos': c('listar_arquivos'),
     '/contato': cv('contato'),
     '/tema': c('trocar_tema'),
     '/tema light': c('trocar_tema', { tema: 'light' }),

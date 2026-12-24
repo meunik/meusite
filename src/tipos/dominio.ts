@@ -51,6 +51,10 @@ export interface Projeto {
   descricao: string
   tecnologias: string[]
   url: string
+  /** Quando não há aplicação de mesmo nome, que já traz a imagem dela. */
+  icone?: string
+  /** A loja em que está publicado, se `url` for outra página. */
+  publicacao?: { onde: string; url: string }
 }
 
 export interface Idioma {

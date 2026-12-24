@@ -9,7 +9,7 @@ export const APPS = [
   'impressao',
   'setup',
   'fotos',
-  'aplicacoes',
+  'projetos',
   ...DADOS.aplicacoes.map(idDaAplicacao),
   'configuracoes'
 ]

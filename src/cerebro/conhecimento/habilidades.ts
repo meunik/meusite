@@ -4,6 +4,7 @@ import { nomeDaTecnologia } from '@/dados/tecnologias'
 import { CV } from './dados'
 import { unicos } from '../texto/listas'
 import { normalizar } from '../texto/normalizar'
+import { LOJAS } from '../vocabulario/projetos'
 import { ABREVIACOES, OUTRAS_TECNOLOGIAS } from '../vocabulario/tecnologias'
 
 const grupo = abrirSecao('habilidades')
@@ -48,7 +49,7 @@ export const TECNOLOGIAS = (() => {
   lista = unicos(lista).filter((t) => t !== 'vscode')
   grupo(lista.join('|'))
   // escrito junto ("reactnative") é a mesma tecnologia. Fica fora do grupo: não é palavra do vocabulário
-  lista = unicos(lista.concat(HABILIDADES.flatMap((h) => h.apelidos).filter((a) => a.includes(' ')).map(junto)))
+  lista = unicos(lista.concat(LOJAS, HABILIDADES.flatMap((h) => h.apelidos).filter((a) => a.includes(' ')).map(junto)))
   return lista.sort((a, b) => b.length - a.length) // o mais longo primeiro: "react native" antes de "react"
 })()
 

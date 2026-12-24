@@ -11,7 +11,7 @@ const imagemDe = (arquivo?: string | null) =>
 export const ABA_DE_BOAS_VINDAS: Aba = { caminho: 'boas-vindas', titulo: 'Bem-vindo', icone: 'app:vscode', editor: 'boas-vindas' }
 
 export const ABA_DE_FOTOS: Aba = {
-  caminho: 'extensao:fotos', titulo: DADOS.fotos.titulo, icone: 'lucide:camera', editor: 'quadro', endereco: DADOS.fotos.url
+  caminho: 'extensao:fotos', titulo: DADOS.fotos.titulo, icone: 'lucide:camera', editor: 'galeria', endereco: DADOS.fotos.url
 }
 
 /** O id da aplicação é a primeira parte do `hostname`: 'fileshare', 'yd', 'qr'. */
@@ -41,6 +41,10 @@ function editorDoItem({ nome, editor, editavel }: ItemDaArvore): TipoDeEditor {
 export function abaDoArquivo(item: ItemDaArvore): Aba {
   return { caminho: item.caminho, titulo: item.nome, icone: iconeDoArquivo(item.nome), editor: editorDoItem(item) }
 }
+
+/** O que aparece com o mouse parado: o caminho, ou o endereço de um site. */
+export const dicaDaAba = ({ endereco, caminho, titulo }: Aba) =>
+  endereco ?? (caminho.startsWith('rascunho:') ? `${titulo} (não salvo)` : caminho)
 
 /** Ligam a aba ao conteúdo dela, para leitores de tela. */
 export const idDaAba = (caminho: string) => `vscode-aba-${encodeURIComponent(caminho)}`

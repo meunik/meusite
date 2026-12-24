@@ -1,4 +1,5 @@
 import type { AplicacaoPublicada, Curriculo, Dados, Setup } from '@/tipos/dominio'
+import { FOTOS } from './fotos'
 import curriculo from './json/curriculo.json'
 import setup from './json/setup.json'
 import aplicacoes from './json/aplicacoes.json'
@@ -42,7 +43,7 @@ export const DADOS: Dados = congelar({
   ],
 
   github: { usuario: 'meunik', perfil: 'https://github.com/meunik' },
-  fotos: { titulo: 'Fotos', url: 'https://fotos.marcospaulo.dev/s/fotos' },
+  fotos: FOTOS,
 
   // Única informação que não vem dos JSON: está no pedido do Marcos (DEMANDA.md da fase 1).
   notas: {

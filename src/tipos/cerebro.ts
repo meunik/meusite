@@ -1,13 +1,16 @@
 import type { ArgsApp, RetratoDeJanela } from './sistema'
+import type { FichaDeArquivo } from './arquivos'
 import type { ListaDeRepositorios } from './github'
 
 export interface Chamada { ferramenta: string; parametros: Record<string, unknown> }
 
-/** Todo texto de bloco é markdown em linha; nunca HTML. */
+/** Todo texto de bloco é markdown em linha, menos o de `codigo`; nunca HTML. */
 export type Bloco =
   | { tipo: 'texto' | 'titulo'; texto: string }
   | { tipo: 'lista'; itens: string[] }
   | { tipo: 'pares'; itens: [string, string][] }
+  /** Texto cru, de fora: aparece como está, sem marcação. `linguagem` só dá a cor. */
+  | { tipo: 'codigo'; texto: string; linguagem: string }
 
 export type Acao =
   | { tipo: 'abrir'; app: string; args?: ArgsApp; rotulo: string }
@@ -24,6 +27,9 @@ export interface Resposta {
   memoria: Memoria
 }
 
+/** Os arquivos que os visitantes salvaram. `textos`: só os que a resposta vai mostrar, pelo nome em minúsculas. */
+export interface ArquivosDoChat { estado: 'ok' | 'erro'; agora: number; itens: FichaDeArquivo[]; textos: Record<string, string> }
+
 export interface ContextoDoChat {
   janelas?: RetratoDeJanela[]
   tema?: string
@@ -34,6 +40,9 @@ export interface ContextoDoChat {
   repositorios?: ListaDeRepositorios
   /** Espera a lista por até 6 s. */
   carregarRepositorios?: () => Promise<ListaDeRepositorios>
+  arquivos?: ArquivosDoChat
+  carregarArquivos?: () => Promise<ArquivosDoChat>
+  lerArquivo?: (nome: string) => Promise<string>
   historico?: { de: 'visitante' | 'assistente'; texto: string }[]
   memoria?: Memoria
   agora?: number

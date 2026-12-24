@@ -4,7 +4,9 @@ import { DADOS } from '.'
 const GRAFIAS = new Map([
   ['vscode', 'VS Code'],
   ['css3', 'CSS3'],
-  ['json', 'JSON']
+  ['json', 'JSON'],
+  ['csharp', 'C#'],
+  ['sqlite', 'SQLite']
 ])
 
 const NOMES_DAS_HABILIDADES = new Map(

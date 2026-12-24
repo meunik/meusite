@@ -26,6 +26,8 @@ export function useDestravar(): { aoClicar: (evento: MouseEvent) => void } {
 
   function aoApertar(evento: KeyboardEvent) {
     if (!destrava(evento)) return
+    // O L do Ctrl+L, ainda segurado depois de soltar o Ctrl, não pode desfazer o bloqueio.
+    if (evento.repeat) return engolir(evento)
     segurada = true
     engolir(evento)
     bloqueio.destravar()

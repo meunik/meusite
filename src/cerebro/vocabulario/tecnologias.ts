@@ -36,6 +36,7 @@ export const GRAFIA = tabela({
   lgpd: 'LGPD',
   ios: 'iOS',
   'app store': 'App Store',
+  'microsoft store': 'Microsoft Store',
   'google play': 'Google Play',
   devops: 'DevOps',
   mongodb: 'MongoDB',

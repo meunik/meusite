@@ -16,6 +16,6 @@
     "noUnusedParameters": true,
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src/**/*.ts", "src/**/*.vue", "testes/**/*.ts", "ferramentas/*.ts", "vite.config.ts"],
+  "include": ["src/**/*.ts", "src/**/*.vue", "testes/**/*.ts", "servidor/**/*.ts", "ferramentas/*.ts", "vite.config.ts"],
   "exclude": ["esboco", "dist", "node_modules"]
 }

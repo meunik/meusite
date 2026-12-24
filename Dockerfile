@@ -18,7 +18,14 @@ RUN npm run build
 
 FROM nginx:alpine
 
+# O Node atende só o /api/: os arquivos de 24 horas do VSCode e o álbum de fotos (servidor/).
+RUN apk add --no-cache nodejs \
+  && mkdir /dados && chown nginx:nginx /dados
+ENV PASTA_DE_DADOS=/dados NODE_ENV=production
+
 COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=755 ferramentas/container/40-servidor.sh /docker-entrypoint.d/
+COPY --from=build /app/dist-servidor /servidor
 COPY --from=build /app/dist /usr/share/nginx/html
 
 EXPOSE 80

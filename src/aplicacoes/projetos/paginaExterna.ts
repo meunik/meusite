@@ -7,8 +7,9 @@ type Pagina = Pick<DefinicaoApp, 'id' | 'titulo' | 'icone' | 'imagem' | 'apelido
 export function paginaExterna({ endereco, ...pagina }: Pagina): DefinicaoApp {
   const app: DefinicaoApp = {
     ...pagina,
-    largura: 1000,
-    altura: 680,
+    largura: 1200,
+    altura: 980,
+    ampla: true,
     larguraMinima: 420,
     alturaMinima: 360,
     async componente() {

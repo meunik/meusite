@@ -1,9 +1,9 @@
 import type { Empresa } from '../tipos'
 import type { Bloco } from '@/tipos/cerebro'
-import type { Experiencia } from '@/tipos/dominio'
+import type { Experiencia, Projeto } from '@/tipos/dominio'
 import { CV } from '../conhecimento/dados'
 import { nomeCurto } from '../conhecimento/empresas'
-import { NOMES_DE_PECAS, NOMES_DE_TECNOLOGIAS, tecnologiasDe, textoDe } from '../conhecimento/nomes'
+import { NOMES_DE_PECAS, NOMES_DE_TECNOLOGIAS, tecnologiasDe, tecnologiasDoProjeto, textoDe } from '../conhecimento/nomes'
 import { HABILIDADES, abreviado, habilidadeExata } from '../conhecimento/habilidades'
 import { lista, texto } from './blocos'
 import { falaDoTexto, mostrarTermo, temSinonimo, trechosCom, trechosSobre } from './trechos'
@@ -69,6 +69,10 @@ function naoEncontrei(nome: string, proximos: string[]): Bloco[] {
   return proximos.length ? fala.concat(texto('O mais próximo que achei:'), lista(proximos)) : fala
 }
 
+/** O nome como está nos projetos: "sqlite" vira "SQLite". */
+const daTecnologia = (termo: string, projetos: Projeto[]) =>
+  presenca(termo, projetos.flatMap(tecnologiasDoProjeto)).nomes[0]
+
 /** A ressalva vem de ressalvaDoTermo: vazia só quando a mensagem inteira era "ele conhece X?" e o "Sim" vale. */
 function falaHabilidade(termoPedido: string, ressalva: string): Bloco[] {
   const n = abreviado(termoPedido)
@@ -103,6 +107,11 @@ function falaHabilidade(termoPedido: string, ressalva: string): Bloco[] {
   const nome = nomeNosDados(termoPedido)
   const usadas = CV.experiencia.filter((e) => presenca(n, tecnologiasDe(e)).situacao === 'consta')
   if (usadas.length) return [texto(`**${nome}** aparece entre as tecnologias destas experiências:`), comPeriodo(usadas)].concat(fecho)
+  const projetos = CV.projetos.filter((p) => tecnologiasDoProjeto(p).some((t) => presenca(n, [t]).situacao === 'consta'))
+  if (projetos.length) {
+    const itens = projetos.map((p) => `**${p.nome}**: ${p.descricao}`)
+    return [texto(`**${daTecnologia(n, projetos) ?? nome}** aparece entre as tecnologias destes projetos:`), lista(itens)].concat(fecho)
+  }
   const trechos = trechosCom(n)
   if (trechos.length) return [texto(`**${nome}** aparece no currículo:`), lista(trechos)].concat(fecho)
   if (conhecida.situacao !== 'ausente') return [texto(`O que consta nas tecnologias do currículo é ${emNegrito(conhecida.nomes)}. ${FECHO[ressalva] || SEM_NIVEL}`)]

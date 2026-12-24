@@ -4,7 +4,7 @@ import { APPS, PARTES, criarRoteiro, daBarra } from './comum.mjs'
 
 const PEDIDOS = {
   vscode: 'abre o vscode', curriculo: 'mostra o curriculo', setup: 'me mostra o setup', fotos: 'abre as fotos',
-  aplicacoes: 'abre as aplicações', impressao: 'imprime o curriculo', configuracoes: 'abre as configurações',
+  projetos: 'abre os projetos', impressao: 'imprime o curriculo', configuracoes: 'abre as configurações',
 }
 
 export default async (pagina) => {
@@ -43,12 +43,12 @@ export default async (pagina) => {
     await r.fechar(app)
   }
 
-  // Mover e redimensionar.
+  // Mover e redimensionar. Para cima: a janela é alta, e para baixo a alça iria para trás da barra.
   await clicar(r.icone('fotos')); await assentar()
   const parada = await janela('fotos')
-  await arrastar('[data-app=fotos] [data-cabecalho]', { dx: 60, dy: 40 }); await assentar()
+  await arrastar('[data-app=fotos] [data-cabecalho]', { dx: 60, dy: -20 }); await assentar()
   const movida = await janela('fotos')
-  conferir('arrastar move', movida.x - parada.x === 60 && movida.y - parada.y === 40, [parada, movida])
+  conferir('arrastar move', movida.x - parada.x === 60 && movida.y - parada.y === -20, [parada, movida])
   await arrastar({ x: movida.x + movida.largura - 2, y: movida.y + movida.altura - 2 }, { dx: -90, dy: -70 }); await assentar()
   const menor = await janela('fotos')
   conferir('alça redimensiona', movida.largura - menor.largura === 90 && movida.altura - menor.altura === 70, [movida, menor])

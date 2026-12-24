@@ -34,6 +34,7 @@ export function completarContexto(contexto?: ContextoDoChat | null): ContextoCom
       .map((f) => ({ id: String(f.id), nome: String(f.nome || f.id), vidro: Boolean(f.vidro) })),
     apps: listaOu(c.apps, APPS_PADRAO),
     repositorios: { estado: repos?.estado || 'nao-carregado', itens: listaOu(repos?.itens, []), erro: repos?.erro || null },
+    arquivos: c.arquivos ?? { estado: 'erro', agora: 0, itens: [], textos: {} },
     pergunta: typeof c.pergunta === 'string' ? c.pergunta.trim() : '',
     memoria: c.memoria ?? memoriaVazia()
   }

@@ -1,8 +1,8 @@
 # meusite: o portfólio como um sistema operacional
 
-Portfólio do Marcos em Vue 3, Pinia, Tailwind 4 e TypeScript, na versão 3. Começa numa tela de bloqueio e abre uma área de trabalho com o **Marcos Code** (um chat que responde sobre o Marcos e controla a página), VSCode, Currículo, Impressão, Meu Setup, Fotos, Aplicações e Configurações. O visual acompanha o sistema de quem visita: Windows, macOS ou Linux.
+Portfólio do Marcos em Vue 3, Pinia, Tailwind 4 e TypeScript, na versão 3. Começa numa tela de bloqueio e abre uma área de trabalho com o **Marcos Code** (um chat que responde sobre o Marcos e controla a página), VSCode, Currículo, Impressão, Meu Setup, Fotos, Projetos e Configurações. O visual acompanha o sistema de quem visita: Windows, macOS ou Linux.
 
-Não tem servidor próprio: o build é estático e os dados do currículo vão dentro dele.
+O currículo, o setup e os projetos vão dentro do build, que é estático. Um servidor pequeno (`servidor/`) cuida do que não pode ir: os arquivos que os visitantes salvam no VSCode e o álbum de fotos.
 
 ## Instalar
 
@@ -31,7 +31,7 @@ Ele instala exatamente o que está no `package-lock.json`, sem alterá-lo. As ve
 | Subir no Docker igual à produção | `docker compose -f docker-compose.yml up -d --build` |
 | Publicar em `https://marcospaulo.dev` | `npm run deploy` |
 
-Qualquer servidor de arquivos serve o `dist/`. Ele espera ficar na raiz do endereço, não numa subpasta.
+O `build` gera também o `dist-servidor/`. O `dev` e o `preview` já trazem o `/api/` junto; no container, o nginx entrega o `dist/` e repassa o `/api/` para o Node. Servido sozinho, o `dist/` funciona, mas sem salvar arquivos e sem fotos. Ele espera ficar na raiz do endereço, não numa subpasta.
 
 ## Publicar
 
@@ -40,7 +40,7 @@ Qualquer servidor de arquivos serve o `dist/`. Ele espera ficar na raiz do ender
 
 O script constrói a imagem aqui, envia por SSH e troca o container `meusite` no servidor, na porta 9001. Se o novo não responder em 20 tentativas, o anterior volta ao ar sozinho. No fim, ele mostra o comando para voltar à versão anterior, que fica parada no servidor.
 
-Imagem, nome do container e porta vêm do `docker-compose.yml`. Versão nova: mude a tag da imagem ali e o `version` do `package.json`. `npm run deploy -- --no-push` só constrói a imagem.
+Imagem, nome do container, porta e volume vêm do `docker-compose.yml`. O volume `meusite-dados` guarda os arquivos dos visitantes e sobrevive à troca do container. Versão nova: mude a tag da imagem ali e o `version` do `package.json`. `npm run deploy -- --no-push` só constrói a imagem.
 
 ## Pastas
 
@@ -54,11 +54,12 @@ src/
   dados/json/        os fatos sobre o Marcos
   estilos/           tokens.css, base.css, papeis.css, temas/, materiais/, peles/
   icones/desenhos/   ícones próprios (app:<nome>)
-  servicos/          API do GitHub
+  servicos/          API do GitHub, arquivos de 24 horas e fotos
   sistema/           listas de temas, papéis, peles e aplicações; ações
   stores/            Pinia: janelas, preferências, bloqueio, conversa, avisos, GitHub
   tipos/  utilitarios/
   vitrine/           catálogo dos componentes, só em desenvolvimento
+servidor/            o /api/: arquivos de 24 horas e fotos (Node, sem dependências)
 ferramentas/         captura, padrões, ícones, deploy e roteiros de navegador
 testes/              Vitest
 public/              arquivos servidos como estão (ícone da página)
@@ -148,7 +149,7 @@ defineProps<{ args: ArgsApp }>()
 </template>
 ```
 
-Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `ampla`, `fixoNaBarra`, `naArea`, `noMenu`, `cabecalho`, `dentroDe`. Com `dentroDe: 'configuracoes'` ela vira uma página de Configurações, como Meu Setup e Aplicações: mantém ícone, link e nome no chat, mas não tem janela própria nem lugar na barra. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
+Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `ampla`, `fixoNaBarra`, `naArea`, `noMenu`, `cabecalho`, `dentroDe`. Com `dentroDe: 'configuracoes'` ela vira uma página de Configurações, como Meu Setup e Projetos: mantém ícone, link e nome no chat, mas não tem janela própria nem lugar na barra. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
 
 ### Um papel de parede
 
@@ -160,9 +161,25 @@ Acrescente o id ao tipo `Pele` (`src/tipos/sistema.ts`), a definição em `src/s
 
 ## Atualizar os dados
 
-Currículo, setup e aplicações ficam em `src/dados/json/`. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
+Currículo (com os projetos), setup e aplicações ficam em `src/dados/json/`. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
+
+A tela de Projetos junta os `projetos` do currículo com as aplicações. Aplicação de **mesmo nome** que um projeto não se repete: dá a imagem e o botão que abre a página dela aqui dentro. No projeto, `icone` é opcional (sem ele, uma pasta) e `publicacao` (`{ "onde", "url" }`) cria o botão da loja.
 
 O teste aponta campo obrigatório vazio ou fora do formato e ícone que não exista nos conjuntos. Ele também pergunta ao chat sobre cada nome que está nos dados. Os testes de `testes/cerebro/` usam uma foto fixa dos dados (`testes/cerebro/fatos/`), que não precisa acompanhar as mudanças.
+
+## Os arquivos de 24 horas
+
+Dois cliques na área livre ao lado das abas do VSCode criam um arquivo, que só entra no DIRETÓRIO depois de salvo com `Ctrl+S`. Salvo, ele vai para o servidor, ganha um endereço (`/teste.txt/`; dois abertos, `/teste.txt/teste/`) e qualquer pessoa pode ler, inclusive pelo chat.
+
+- Dura 24 horas a partir do primeiro salvamento. A barra de baixo mostra quanto falta.
+- Só o navegador que criou pode salvar por cima. Os outros leem e podem salvar uma cópia com outro nome.
+- Abrir um endereço nunca cria arquivo: se não existe, a página avisa.
+- O DIRETÓRIO mostra os que este navegador criou ou abriu; `/arquivos`, no chat, lista todos.
+- Limites: 100 KB por arquivo, 300 arquivos ao mesmo tempo, 20 novos e 600 salvamentos por hora por visitante.
+
+Cada um é um `.json` em `/dados`, no container (em `.dados/`, no `npm run dev`). **Para tirar um do ar antes da hora, apague o `.json` dele**; o nome do arquivo está dentro.
+
+As regras do nome ficam em `src/utilitarios/arquivoSalvo.ts`, e valem na página e no servidor. Item novo na raiz do VSCode precisa entrar nos nomes reservados dali; o teste cobra.
 
 ## O Marcos Code
 
@@ -195,13 +212,18 @@ Exemplo: `http://localhost:5180/?abrir=impressao&impressao.layout=moderno&impres
 
 | Onde | Teclas |
 |---|---|
+| Em qualquer lugar | `Ctrl+L` bloqueia a tela; `Ctrl+P` abre Imprimir currículo e, com ela na frente, imprime a folha |
 | Bloqueio | Qualquer tecla entra; Tab percorre as redes |
 | Barra de título | Setas movem, Shift+setas redimensionam, Enter maximiza e restaura |
 | Barra, ícones e abas do VSCode | Shift+setas mudam a ordem |
 | Abas do VSCode | Setas trocam, Delete fecha |
+| Texto do VSCode | `Ctrl+S` salva |
+| Foto aberta | Setas trocam, Esc fecha |
 | Divisas do VSCode | Setas redimensionam |
 | Chat | Seta para cima repete a última mensagem; `/` lista os comandos |
 | Menu | Setas, Enter, Esc |
+
+Com o foco dentro de um site embutido, a tecla é dele e os atalhos não chegam à página.
 
 ## Ferramentas de conferência
 
@@ -220,6 +242,8 @@ npm run captura -- "github=falha" .ai/tmp/fim.png 1440 900 --animado --passos=fe
 | Roteiro | O que faz |
 |---|---|
 | `janelas`, `abrir` | Abrir, minimizar, maximizar, mover, redimensionar, fechar |
+| `arquivos` | Criar, salvar, endereço, outro visitante, chat, `Ctrl+L` e `Ctrl+P` (passe `--so=windows`). Deixa dois arquivos `roteiro` no servidor por 24 horas |
+| `fotos` | A grade, a foto aberta e a aba do VSCode |
 | `menu-da-barra` | Botão direito na barra: janela, fixar e desafixar (passe `--so`) |
 | `impressao` | Modelo e seções trocados por clique, chat e link; também em `390 844` |
 | `recrutador` | Bloqueio, perguntas, currículo e PDF |
@@ -238,20 +262,14 @@ O cabeçalho de cada arquivo traz os parâmetros que ele espera.
 
 Repositórios e README do GitHub (60 consultas por hora por visitante, sem login), a foto do perfil, Fotos e as aplicações externas. Sem rede cada um avisa, e o resto continua funcionando.
 
-### Fotos: falta um ajuste no seu servidor
+### Fotos
 
-`fotos.marcospaulo.dev` hoje recusa ser mostrado dentro de outra página, e a janela oferece "Abrir em outra aba". Para aparecer ali dentro, mude os cabeçalhos no servidor de fotos:
-
-1. `Content-Security-Policy`: acrescente o endereço do portfólio em `frame-ancestors` (e `http://localhost:5180` para desenvolver).
-2. `X-Frame-Options`: remova.
-3. `Cross-Origin-Resource-Policy`: `cross-origin`.
-
-No código não muda nada.
+`fotos.marcospaulo.dev` recusa ser aberto dentro de outra página (`X-Frame-Options` e `Cross-Origin-Resource-Policy`, que o Immich manda sempre). Por isso a galeria é daqui: o `servidor/fotos.ts` busca a lista e as imagens reduzidas do link público que está em `src/dados/fotos.ts`. Foto nova no álbum aparece em até 10 minutos, sem publicar de novo.
 
 ## Limites conhecidos
 
 - Precisa de navegador de 2024 em diante (usa `light-dark()` no CSS). Conferido só no Chrome.
 - O sistema é adivinhado pelo navegador; quem quiser troca em Configurações.
 - Tema, papel, sistema, ordens e abas do VSCode ficam guardados no navegador do visitante. Posição de janela e conversa, não.
-- No VSCode dá para criar arquivos e editar os de texto, mas tudo volta ao começo ao recarregar.
+- No VSCode, o que não foi salvo com `Ctrl+S` se perde ao recarregar. Mexer nos arquivos que já vêm com a página não muda a página: salvar ali cria uma cópia de 24 horas.
 - O chat entende o que as regras preveem. Fora disso, diz que não sabe ou pergunta de volta.

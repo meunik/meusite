@@ -2,6 +2,7 @@ import type { Executor } from '../tipos'
 import { tabela } from '../texto/normalizar'
 import { abrirApp } from './acoes'
 import { trocarFundo, trocarTema } from './aparencia'
+import { EXECUTORES_DE_ARQUIVOS } from './arquivos'
 import { EXECUTORES_DE_CONVERSA } from './contexto'
 import { ajuda, comandoDesconhecido, limparConversa, naoEntendi, saudar, semInformacao, sobreAssistente } from './conversa'
 import { consultarCurriculo, mostrarCurriculo, verificarHabilidade } from './curriculo'
@@ -33,5 +34,6 @@ export const EXECUTORES = tabela<Executor>({
   comando_desconhecido: comandoDesconhecido,
   trocar_fundo: trocarFundo,
   ...EXECUTORES_DE_CONVERSA,
-  ...EXECUTORES_DE_SITUACOES
+  ...EXECUTORES_DE_SITUACOES,
+  ...EXECUTORES_DE_ARQUIVOS
 })

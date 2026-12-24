@@ -93,10 +93,10 @@ describe('pesquisa', () => {
   })
 
   it('aplicações: por nome e endereço, e todas sem termo', () => {
-    expect(EXTENSOES.map(({ id }) => id)).toEqual(['fileshare', 'yd', 'qr'])
+    expect(EXTENSOES.map(({ id }) => id)).toEqual(['salemdeck', 'fileshare', 'yd', 'qr'])
     expect(EXTENSOES.every(({ imagem }) => imagem)).toBe(true)
     expect(pesquisarExtensoes('youtube', EXTENSOES).map(({ id }) => id)).toEqual(['yd'])
     expect(pesquisarExtensoes('qr.marcos', EXTENSOES).map(({ id }) => id)).toEqual(['qr'])
-    expect(pesquisarExtensoes('', EXTENSOES)).toHaveLength(3)
+    expect(pesquisarExtensoes('', EXTENSOES)).toHaveLength(EXTENSOES.length)
   })
 })

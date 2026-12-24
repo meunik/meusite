@@ -3,6 +3,8 @@
 *.tar
 node_modules
 dist
+dist-servidor
+.dados
 .git
 .ai
 .claude

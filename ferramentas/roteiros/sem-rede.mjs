@@ -3,7 +3,7 @@
 // Uso: captura.mjs "" <saida.png> --endereco=http://127.0.0.1:5197 --animado --passos=ferramentas/roteiros/sem-rede.mjs
 import { criarRoteiro, daBarra, daJanela } from './comum.mjs'
 
-const LOCAIS = { vscode: /Olá, sou Marcos/, curriculo: /SPDM/, setup: /i7-13700F/, aplicacoes: /FileShare/, impressao: /Moderno/, configuracoes: /SeilaColor/ }
+const LOCAIS = { vscode: /Olá, sou Marcos/, curriculo: /SPDM/, setup: /i7-13700F/, projetos: /Salem[\s\S]*FileShare/, impressao: /Moderno/, configuracoes: /SeilaColor/ }
 
 export default async (pagina) => {
   const r = criarRoteiro(pagina)
@@ -20,7 +20,7 @@ export default async (pagina) => {
 
   conferir('chat responde', /Desenvolvedor Full Stack/.test((await r.mandar('quem é o marcos?')).fala))
   for (const [app, texto] of Object.entries(LOCAIS)) {
-    await r.mandar(`abre ${app === 'impressao' ? 'a impressão' : app === 'aplicacoes' ? 'as aplicações' : app === 'configuracoes' ? 'as configurações' : `o ${app}`}`)
+    await r.mandar(`abre ${app === 'impressao' ? 'a impressão' : app === 'projetos' ? 'os projetos' : app === 'configuracoes' ? 'as configurações' : `o ${app}`}`)
     await assentar()
     const corpo = await avaliar((onde) => document.querySelector(onde)?.innerText ?? '', daJanela(app))
     conferir(`${app}: abre com o conteúdo`, texto.test(corpo), corpo.slice(0, 160))
@@ -34,8 +34,8 @@ export default async (pagina) => {
   }
   await r.mandar('muda pro tema claro')
   conferir('tema troca', (await avaliar(() => document.documentElement.dataset.tema)) === 'light')
-  await r.clicar(daBarra('fotos')); await assentar(); await r.esperar(9000)
-  conferir('fotos avisa', /pode não ter carregado/.test(await avaliar(() => document.querySelector('[data-app=fotos]')?.innerText ?? '')))
+  await r.clicar(daBarra('fotos')); await assentar(); await r.esperar(1000)
+  conferir('fotos avisa', /Não foi possível carregar as fotos/.test(await avaliar(() => document.querySelector('[data-app=fotos]')?.innerText ?? '')))
   await capturar('semrede-fotos.png')
   return r.resultado()
 }

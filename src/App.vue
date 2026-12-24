@@ -5,14 +5,16 @@ import { iniciar } from '@/arranque/iniciar'
 import TelaDeBloqueio from '@/componentes/bloqueio/TelaDeBloqueio.vue'
 import AreaDeTrabalho from '@/componentes/sistema/AreaDeTrabalho.vue'
 import PapelDeParede from '@/componentes/sistema/PapelDeParede.vue'
+import { useAtalhos } from '@/composables/useAtalhos'
 import { useAmbiente } from '@/composables/useAmbiente'
 import { useBloqueioStore } from '@/stores/bloqueio'
 import { usePreferenciasStore } from '@/stores/preferencias'
 
-const abrirPedidos = iniciar(location.search)
+const abrirPedidos = iniciar(location.search, location.pathname)
 const bloqueio = useBloqueioStore()
 const preferencias = usePreferenciasStore()
 const { movimento } = useAmbiente()
+useAtalhos()
 
 /**
  * Por baixo do bloqueio a área já está montada e com as janelas abertas: a passagem só a revela.

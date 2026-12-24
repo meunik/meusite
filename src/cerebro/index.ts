@@ -1,11 +1,13 @@
 import type { Acao, Bloco, Chamada, ContextoDoChat, Resposta } from '@/tipos/cerebro'
 import type { ResultadoDeAcao } from '@/tipos/sistema'
+import { comListaDeArquivos, comTextosDosArquivos } from './arquivos'
 import { CV } from './conhecimento/dados'
 import { lembrar, memoriaVazia } from './conversa/lembrar'
 import { resolver } from './conversa/resolver'
 import { executar } from './executar'
 import { texto, titulo } from './fala/blocos'
 import { interpretar } from './interpretar'
+import { lerPedidoDeArquivo } from './leitura/arquivos'
 import { esperarRepositorios } from './repositorios'
 import { completarContexto } from './validacao/contexto'
 
@@ -23,6 +25,9 @@ const NAO_ENTENDI: Chamada = { ferramenta: 'nao_entendi', parametros: {} }
 /** A pergunta por extenso e as chamadas dela, depois de ver se a mensagem depende da anterior. */
 function escolher(mensagem: string, contexto: ContextoDoChat): { pergunta: string; chamadas: Chamada[] } {
   const comando = mensagem.trim().startsWith('/')
+  // O nome do arquivo é de um visitante: não pode ser lido como pergunta sobre o Marcos, nem agora nem na conferência.
+  const deArquivo = comando ? null : lerPedidoDeArquivo(mensagem, contexto.arquivos?.itens.map(({ nome }) => nome) ?? [])
+  if (deArquivo) return { pergunta: '', chamadas: deArquivo }
   const continuacao = comando ? null : resolver(mensagem, contexto.memoria ?? memoriaVazia(), contexto)
   if (continuacao?.tipo === 'sem-antecedente') {
     const { sobre, topico } = continuacao
@@ -38,9 +43,11 @@ function escolher(mensagem: string, contexto: ContextoDoChat): { pergunta: strin
 /** Nunca rejeita. Um erro interno não apaga a conversa: a memória volta como entrou. */
 export async function responder(textoVisitante: unknown, contextoDoChat?: ContextoDoChat | null): Promise<Resposta> {
   try {
-    const contexto = { ...contextoDoChat }
-    const { pergunta, chamadas } = escolher(String(textoVisitante ?? ''), contexto)
-    const resposta = executar(chamadas, { ...(await esperarRepositorios(chamadas, contexto)), pergunta })
+    const mensagem = String(textoVisitante ?? '')
+    const contexto = await comListaDeArquivos(mensagem, { ...contextoDoChat })
+    const { pergunta, chamadas } = escolher(mensagem, contexto)
+    const completo = await comTextosDosArquivos(chamadas, await esperarRepositorios(chamadas, contexto))
+    const resposta = executar(chamadas, { ...completo, pergunta })
     const { tema, fundo } = completarContexto(contexto)
     const feito = { resposta, tema, fundo }
     return { ...resposta, memoria: lembrar(resposta.memoria, resposta.chamadas, contexto.agora ?? Date.now(), feito) }

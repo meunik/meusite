@@ -1,16 +1,18 @@
 import { DADOS } from '@/dados'
-import { paginaExterna } from '../aplicacoes/paginaExterna'
+import type { DefinicaoApp } from '@/tipos/aplicacoes'
 
-/**
- * O servidor de fotos hoje recusa ser embutido: o `QuadroExterno` explica e oferece abrir em outra aba.
- * No dia em que o servidor liberar, a galeria aparece aqui sem mudar este arquivo; o que falta está no `useQuadro.ts`.
- */
-export default paginaExterna({
+/** Galeria própria: a página do servidor de fotos recusa ser aberta dentro de outra (`servidor/fotos.ts`). */
+export default {
   id: 'fotos',
   titulo: DADOS.fotos.titulo,
-  endereco: DADOS.fotos.url,
   icone: 'app:fotos',
+  componente: () => import('@/componentes/fotos/Galeria.vue'),
+  largura: 1200,
+  altura: 980,
+  ampla: true,
+  larguraMinima: 380,
+  alturaMinima: 360,
   apelidos: ['ft', 'foto'],
   ordem: 60,
   fixoNaBarra: true
-})
+} satisfies DefinicaoApp

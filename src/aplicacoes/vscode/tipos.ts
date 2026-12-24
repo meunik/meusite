@@ -1,6 +1,6 @@
 /** Contrato entre a moldura e o editor (T-211) e os painéis e arquivos (T-212). */
 
-export type TipoDeEditor = 'markdown' | 'codigo' | 'texto' | 'quadro' | 'boas-vindas'
+export type TipoDeEditor = 'markdown' | 'codigo' | 'texto' | 'quadro' | 'galeria' | 'boas-vindas'
 
 export type IdPainel = 'explorador' | 'pesquisa' | 'git' | 'extensoes'
 
@@ -15,19 +15,19 @@ export interface ItemDaArvore {
   editavel?: boolean
   /** Nome do repositório no GitHub (`Repo.nome`); o conteúdo é o README dele. */
   repo?: string
-  /** Não volta quando a página recarrega. */
-  criadoPeloVisitante?: boolean
+  /** `rascunho`: novo, ainda sem salvar, fora da árvore. `salvo`: está no servidor e dura 24 horas; o caminho é o nome. */
+  origem?: 'rascunho' | 'salvo'
 }
 
 export interface Aba {
-  /** Caminho na árvore, `extensao:<id>` ou 'boas-vindas'. */
+  /** Caminho na árvore, `rascunho:<n>`, `extensao:<id>` ou 'boas-vindas'. */
   caminho: string
   titulo: string
   /** Nome para `<Icone>` ou, com `imagem: true`, endereço da imagem. */
   icone: string
   imagem?: boolean
   editor: TipoDeEditor
-  /** Só nas abas de editor 'quadro'. */
+  /** Só nas abas de editor 'quadro' e 'galeria'. */
   endereco?: string
 }
 

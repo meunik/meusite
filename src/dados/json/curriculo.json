@@ -244,7 +244,24 @@
   ],
   "projetos": [
     {
+      "nome": "Salem",
+      "descricao": "Controle remoto gratuito do PC com Windows, pelo celular ou tablet na rede local",
+      "tecnologias": [
+        "devicon:go",
+        "devicon:csharp",
+        "devicon:vuejs",
+        "devicon:tailwindcss",
+        "devicon:sqlite"
+      ],
+      "url": "https://salemdeck.com",
+      "publicacao": {
+        "onde": "Microsoft Store",
+        "url": "https://apps.microsoft.com/detail/9PDS4QSGBM7P"
+      }
+    },
+    {
       "nome": "SeilaColor",
+      "icone": "devicon:vscode",
       "descricao": "Tema dark com acentos rosa para VS Code",
       "tecnologias": [
         "devicon:vscode",
@@ -255,6 +272,7 @@
     },
     {
       "nome": "Meu Site Pessoal",
+      "icone": "app:marca",
       "descricao": "Portfolio interativo que simula o VS Code",
       "tecnologias": [
         "devicon:vscode",

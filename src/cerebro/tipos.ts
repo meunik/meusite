@@ -1,4 +1,4 @@
-import type { Acao, Bloco, Memoria } from '@/tipos/cerebro'
+import type { Acao, ArquivosDoChat, Bloco, Memoria } from '@/tipos/cerebro'
 import type { Experiencia } from '@/tipos/dominio'
 import type { ListaDeRepositorios } from '@/tipos/github'
 import type { RetratoDeJanela } from '@/tipos/sistema'
@@ -124,6 +124,7 @@ export interface ContextoCompleto {
   fundos: FundoDoChat[]
   apps: string[]
   repositorios: ListaDeRepositorios
+  arquivos: ArquivosDoChat
   /** O texto original. Sem ele, nada é confirmado nem negado. */
   pergunta: string
   memoria: Memoria

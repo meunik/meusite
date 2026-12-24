@@ -12,6 +12,11 @@ export const useBloqueioStore = defineStore('bloqueio', () => {
   const { duracao } = useAmbiente()
   let espera: (() => void)[] = []
 
+  /** Volta a tela de bloqueio por cima de tudo; as janelas continuam como estão. */
+  function bloquear(): void {
+    if (estado.value === 'livre') estado.value = 'bloqueada'
+  }
+
   /** Começa a passagem. Fora de `bloqueada` não faz nada: tecla repetida não a reinicia. */
   function destravar(): void {
     if (estado.value !== 'bloqueada') return
@@ -42,5 +47,5 @@ export const useBloqueioStore = defineStore('bloqueio', () => {
     if (typeof document !== 'undefined') document.documentElement.dataset.bloqueio = valor
   }, { immediate: true, flush: 'sync' })
 
-  return { estado, destravar, concluir, aoDestravar }
+  return { estado, bloquear, destravar, concluir, aoDestravar }
 })
