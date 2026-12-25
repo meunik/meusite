@@ -5,6 +5,8 @@ import Icone from './Icone.vue'
 const { nivel = 2, tamanho, variante = 'normal' } = defineProps<{
   titulo: string
   icone?: string
+  /** Quantos itens a seção tem, ao lado do título: continua à vista quando o título é cortado. */
+  quantidade?: number
   nivel?: 2 | 3
   /** Tamanho do título; sem isto, vem do nível. */
   tamanho?: 'mini' | 'corpo' | 'medio' | 'grande'
@@ -52,10 +54,12 @@ const tamanhoDoTitulo = computed(() => {
             :class="{ 'rotate-90': aberta }"
           />
           <span class="truncate">{{ titulo }}</span>
+          <span v-if="quantidade !== undefined" class="shrink-0 font-normal text-texto-secundario">({{ quantidade }})</span>
         </button>
         <span v-else class="flex items-center gap-2">
           <Icone v-if="icone" :nome="icone" :tamanho="18" class="text-icone-ativo" />
           <span class="truncate">{{ titulo }}</span>
+          <span v-if="quantidade !== undefined" class="shrink-0 font-normal text-texto-secundario">({{ quantidade }})</span>
         </span>
       </component>
       <slot name="acoes" />

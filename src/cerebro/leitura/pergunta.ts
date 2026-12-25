@@ -3,6 +3,7 @@ import { DADOS } from '@/dados'
 import { idDaAplicacao } from '../conhecimento/aplicacoes'
 import { ehAtual, nomeCurto } from '../conhecimento/empresas'
 import { INSTITUICOES, NOMES_PROJETOS } from '../conhecimento/formacao'
+import { trabalhosCitados } from '../conhecimento/trabalhos'
 import { trechosCom } from '../fala/trechos'
 import { LIMITE_CHAMADAS, chamada, curriculo, semInfo, verificar } from './chamadas'
 import { empresasCitadas } from './empresas'
@@ -29,10 +30,15 @@ import {
 } from '../vocabulario/assuntos'
 import { TEMPO, TRABALHO } from '../vocabulario/empregos'
 import { AJUDA, ASSISTENTE, FORA, MANOBRA } from '../vocabulario/perguntas'
+import { PROJETOS_DE_TRABALHO } from '../vocabulario/projetos'
 import { SETUP_GERAL } from '../vocabulario/setup'
 
 /** Pergunta. Devolve chamadas ou null quando nada casou. */
 export function lerPergunta(c: Clausula): ChamadaInterna[] | null {
+  const trabalhos = trabalhosCitados(c.frase)
+  if (trabalhos.length) return [chamada('consultar_trabalho', { trabalhos })]
+  if (tem(c, PROJETOS_DE_TRABALHO) || /(^| )(projetos|sistemas) .*(no|do|pelo) trabalho( |$)/.test(c.frase)) return [chamada('consultar_trabalho')]
+
   const tecnologias = tecnologiasCitadas(c)
 
   if (tem(c, ['por que', 'porque', 'motivo', 'motivos']) && tem(c, ['contratar', 'contrato', 'contrataria'])) return [curriculo('resumo')]

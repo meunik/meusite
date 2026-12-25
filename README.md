@@ -169,6 +169,8 @@ Currículo (com os projetos), setup e aplicações ficam em `src/dados/json/`. O
 
 A tela de Projetos junta os `projetos` do currículo com as aplicações. Aplicação de **mesmo nome** que um projeto não se repete: dá a imagem e o botão que abre a página dela aqui dentro. No projeto, `icone` é opcional (sem ele, uma pasta) e `publicacao` (`{ "onde", "url" }`) cria o botão da loja.
 
+Os **projetos de trabalho** ficam em `trabalhos.json`, por empresa. São sistemas de clientes e empregadores: só o que cada um faz e onde o Marcos atuou, sem link, imagem, endereço nem nome de pessoas (o teste barra endereço). `papel` diz o tamanho da participação, e `situacao` só entra quando o sistema ainda não está em uso. Aparecem na tela de Projetos e no chat, e não no currículo nem na impressão.
+
 O teste aponta campo obrigatório vazio ou fora do formato e ícone que não exista nos conjuntos. Ele também pergunta ao chat sobre cada nome que está nos dados. Os testes de `testes/cerebro/` usam uma foto fixa dos dados (`testes/cerebro/fatos/`), que não precisa acompanhar as mudanças.
 
 ## Os arquivos de 24 horas

@@ -3,9 +3,10 @@ import EstadoVazio from '@/componentes/base/EstadoVazio.vue'
 import Secao from '@/componentes/base/Secao.vue'
 import CartaoDeAplicacao from './componentes/CartaoDeAplicacao.vue'
 import CartaoDeProjeto from './componentes/CartaoDeProjeto.vue'
+import ProjetosDeTrabalho from './componentes/ProjetosDeTrabalho.vue'
 import { projetos, semProjeto } from './lista'
 
-/** O que o Marcos fez: os projetos e, depois, as aplicações que estão no ar. */
+/** O que o Marcos fez: os projetos dele, as aplicações que estão no ar e os sistemas em que atuou no trabalho. */
 </script>
 
 <template>
@@ -28,6 +29,7 @@ import { projetos, semProjeto } from './lista'
           <CartaoDeAplicacao v-for="publicada in semProjeto" :key="publicada.app.id" v-bind="publicada" />
         </ul>
       </Secao>
+      <ProjetosDeTrabalho />
     </div>
   </div>
 </template>

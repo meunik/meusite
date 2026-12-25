@@ -3,6 +3,7 @@ import type { Bloco } from '@/tipos/cerebro'
 import type { Experiencia, Projeto } from '@/tipos/dominio'
 import { CV } from '../conhecimento/dados'
 import { nomeCurto } from '../conhecimento/empresas'
+import { trabalhosSobre } from '../conhecimento/trabalhos'
 import { NOMES_DE_PECAS, NOMES_DE_TECNOLOGIAS, tecnologiasDe, tecnologiasDoProjeto, textoDe } from '../conhecimento/nomes'
 import { HABILIDADES, abreviado, habilidadeExata } from '../conhecimento/habilidades'
 import { lista, texto } from './blocos'
@@ -120,6 +121,9 @@ function falaHabilidade(termoPedido: string, ressalva: string): Bloco[] {
   // "digital" sozinho não faz de "marketing digital" um disco: a peça tem de casar com tudo o que foi dito
   const pecas = presenca(n, NOMES_DE_PECAS.filter((p) => casaTudo(n, p)))
   if (pecas.situacao !== 'ausente') return [texto(`**${nome}** não consta entre as tecnologias do currículo. No setup dele consta ${emNegrito(pecas.nomes)}.`)].concat(fecho)
+  const doTrabalho = SEM_NOME.test(n) ? [] : trabalhosSobre(n)
+  if (doTrabalho.length)
+    return [texto(`**${nome}** aparece nestes projetos de trabalho:`), lista(doTrabalho.map((t) => `**${t.nome}** (${t.empresa}): ${t.descricao}`))].concat(fecho)
   if (SEM_NOME.test(n)) return [texto('Não reconheci uma tecnologia na pergunta.')].concat(fecho)
   return naoEncontrei(nome, doTexto.trechos)
 }

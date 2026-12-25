@@ -1,8 +1,9 @@
-import type { AplicacaoPublicada, Curriculo, Dados, Setup } from '@/tipos/dominio'
+import type { AplicacaoPublicada, Curriculo, Dados, Setup, TrabalhosDaEmpresa } from '@/tipos/dominio'
 import { FOTOS } from './fotos'
 import curriculo from './json/curriculo.json'
 import setup from './json/setup.json'
 import aplicacoes from './json/aplicacoes.json'
+import trabalhos from './json/trabalhos.json'
 
 /**
  * A única fonte de fatos sobre o Marcos. Para mudar um fato, edite o JSON dele em `json/`
@@ -22,6 +23,7 @@ export const DADOS: Dados = congelar({
   curriculo: curriculo satisfies Curriculo,
   setup: setup satisfies Setup,
   aplicacoes: aplicacoes satisfies AplicacaoPublicada[],
+  trabalhos: trabalhos satisfies TrabalhosDaEmpresa[],
 
   layoutsImpressao: [
     { id: 'classico', nome: 'Clássico', descricao: 'Uma coluna, tipografia sóbria, compatível com ATS.' },

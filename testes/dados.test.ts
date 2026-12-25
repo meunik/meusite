@@ -9,7 +9,7 @@ const caminho = (relativo: string) => fileURLToPath(new URL(relativo, import.met
 /** O que a tela e o chat precisam: 'texto', 'texto?' (pode faltar ou ficar vazio); [item] é lista com ao menos um. */
 type Formato = string | [Formato] | { [chave: string]: Formato }
 
-const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes', Formato> = {
+const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes' | 'trabalhos', Formato> = {
   curriculo: {
     informacoesPessoais: { nome: 'texto', sobreNome: 'texto', cargo: 'texto', email: 'texto', foto: 'texto', resumo: 'texto' },
     links: [{ tipo: 'texto', titulo: 'texto', url: 'texto?', icone: 'texto?' }],
@@ -28,7 +28,11 @@ const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes', Formato> = {
     perifericos: [{ nome: 'texto', categoria: 'texto' }],
     outrosDispositivos: [{ nome: 'texto' }]
   },
-  aplicacoes: [{ id: 'texto', nome: 'texto', url: 'texto', icone: 'texto' }]
+  aplicacoes: [{ id: 'texto', nome: 'texto', url: 'texto', icone: 'texto' }],
+  trabalhos: [{
+    empresa: 'texto',
+    projetos: [{ nome: 'texto', icone: 'texto', papel: 'texto', periodo: 'texto', situacao: 'texto?', descricao: 'texto', atuacao: 'texto', tecnologias: ['texto'] }]
+  }]
 }
 
 /** Lista os campos fora do formato, com o caminho de cada um. */
@@ -46,13 +50,19 @@ function problemas(valor: unknown, formato: Formato, onde: string): string[] {
 }
 
 describe('DADOS', () => {
-  it.each(['curriculo', 'setup', 'aplicacoes'] as const)('%s tem o formato que a tela e o chat esperam', (nome) => {
+  it.each(['curriculo', 'setup', 'aplicacoes', 'trabalhos'] as const)('%s tem o formato que a tela e o chat esperam', (nome) => {
     expect(problemas(DADOS[nome], FORMATOS[nome], nome)).toEqual([])
   })
 
   it('toda aplicação e toda loja abrem por https', () => {
     for (const app of DADOS.aplicacoes) expect(app.url).toMatch(/^https:\/\//)
     for (const { publicacao } of DADOS.curriculo.projetos) if (publicacao) expect(publicacao.url).toMatch(/^https:\/\//)
+  })
+
+  it('projeto de trabalho não se repete e não traz endereço nenhum', () => {
+    const nomes = DADOS.trabalhos.flatMap(({ projetos }) => projetos.map(({ nome }) => nome))
+    expect(new Set(nomes).size).toBe(nomes.length)
+    expect(JSON.stringify(DADOS.trabalhos)).not.toMatch(/https?:|www\.|@|smsrio|\d+\.\d+\.\d+\.\d+/i)
   })
 
   it('github bate com o currículo', () => {

@@ -7,3 +7,6 @@ export const TELA_DE_PROJETOS = grupo('tela de projetos|tela dos projetos|pagina
 
 /** Lojas em que os projetos dele estão, além das que já são habilidade. */
 export const LOJAS = grupo('microsoft store')
+
+/** Do trabalho, e não os projetos pessoais. */
+export const PROJETOS_DE_TRABALHO = grupo('projetos de trabalho|projetos do trabalho|projetos no trabalho|projetos profissionais|sistemas internos|sistemas do trabalho')

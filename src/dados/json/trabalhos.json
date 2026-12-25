@@ -1,0 +1,265 @@
+[
+  {
+    "empresa": "Complexo Regulador do Município do Rio de Janeiro",
+    "projetos": [
+      {
+        "nome": "Documentos Jurídicos",
+        "icone": "lucide:scale",
+        "papel": "Backend e interface",
+        "periodo": "2022 a 2026",
+        "descricao": "Controla mandados judiciais e ofícios de pacientes que buscam atendimento pela Justiça, da entrada ao encerramento.",
+        "atuacao": "Desenvolvi o backend da primeira versão a partir de 2022, com PDF, tramitações, permissões por perfil e relatórios. Em 2026 reescrevi o sistema, com um novo backend em Laravel e uma nova interface, com evoluções do caso, histórico de ações e gráficos.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:tailwindcss", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Monitora Câncer",
+        "icone": "lucide:ribbon",
+        "papel": "Criação da interface e backend",
+        "periodo": "2026",
+        "descricao": "Reúne dados de sistemas oficiais de saúde, monta a linha do tempo de cada paciente com câncer de mama e indica quem contatar primeiro.",
+        "atuacao": "Criei a interface: painel com indicadores, filtros que podem ser salvos, ficha da paciente e modo de privacidade. No backend, fiz a alta administrativa, o cadastro manual de exames e as permissões.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:tailwindcss"]
+      },
+      {
+        "nome": "Portal de Urgência e Emergência",
+        "icone": "lucide:siren",
+        "papel": "Reescrita da interface e backend",
+        "periodo": "2025 a 2026",
+        "descricao": "Mostra a situação das unidades de urgência: especialidades, leitos de emergência e maternidades.",
+        "atuacao": "Refiz a interface em Vue 3, com painel de leitos, atualização automática e listagens unificadas. Iniciei o backend em Laravel e fiz nele o cache das consultas e a exportação para Excel.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:tailwindcss"]
+      },
+      {
+        "nome": "Sistema de Ambulâncias",
+        "icone": "lucide:ambulance",
+        "papel": "Reescrita da interface",
+        "periodo": "2026",
+        "situacao": "Em desenvolvimento",
+        "descricao": "Cuida do pedido de ambulância de urgência de ponta a ponta: solicitação, regulação, liberação e acompanhamento.",
+        "atuacao": "Conduzo a reescrita da interface, com conversa entre as equipes, mapa da rota, permissões por perfil e atualização em tempo real.",
+        "tecnologias": ["devicon:vuejs", "devicon:tailwindcss"]
+      },
+      {
+        "nome": "Agendamento de Ambulância",
+        "icone": "lucide:calendar-clock",
+        "papel": "Criação da interface",
+        "periodo": "2026",
+        "situacao": "Em desenvolvimento",
+        "descricao": "As unidades de saúde pedem o transporte agendado de pacientes, e a regulação autoriza ou nega.",
+        "atuacao": "Criei a interface: formulário que muda conforme o tipo de transferência, tela de avaliação, integração com o backend e testes automatizados.",
+        "tecnologias": ["devicon:vuejs", "devicon:tailwindcss"]
+      },
+      {
+        "nome": "Matriz de Trabalho NR",
+        "icone": "lucide:clipboard-list",
+        "papel": "Criação e backend",
+        "periodo": "2022 a 2024",
+        "descricao": "Registra a rotina diária dos Núcleos de Regulação por unidade e plantão, com relatórios para os gestores.",
+        "atuacao": "Criei a interface e desenvolvi o backend: formulário diário, inspeção de ambulâncias, relatórios com exportação para Excel e quadro de avisos.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "APAC-OCI",
+        "icone": "lucide:file-check",
+        "papel": "Evolução",
+        "periodo": "2024 a 2026",
+        "descricao": "Pedido e autorização de procedimentos ambulatoriais do SUS, em um formulário por etapas.",
+        "atuacao": "Evoluí a interface: regras dos procedimentos, histórico de alterações, bloqueio de pedido repetido, filtro por unidade e extração de dados.",
+        "tecnologias": ["devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Notificação de Acidentes",
+        "icone": "lucide:car-front",
+        "papel": "Criação da interface e backend",
+        "periodo": "2024 a 2026",
+        "descricao": "Ficha de atendimento a vítimas de acidentes com transportes terrestres, do local do acidente ao desfecho.",
+        "atuacao": "Criei a interface: formulário com as lesões por região do corpo, listagem e controle dos registros desativados. No backend, trabalhei na extração para Excel e nas regras das notificações.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Formulário TRS",
+        "icone": "lucide:droplets",
+        "papel": "Criação da interface e backend",
+        "periodo": "2024 a 2026",
+        "descricao": "Solicitação de vaga para Terapia Renal Substitutiva, do pedido da unidade ao desfecho do paciente.",
+        "atuacao": "Criei a interface: formulário com anexos, avaliação, definição de turno, histórico e listagem paginada no servidor. Também iniciei o backend, com as solicitações, os anexos e o PDF.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Portal da Subsecretaria Geral",
+        "icone": "lucide:landmark",
+        "papel": "Desenvolvimento",
+        "periodo": "2025 a 2026",
+        "descricao": "Portal com protocolos, manuais, rede credenciada e transparência para cidadãos, profissionais e prestadores.",
+        "atuacao": "Desenvolvi a transparência das filas de cirurgias eletivas, com busca por unidade e procedimento, e a área administrativa. No backend, fiz a exportação da fila e a proteção das rotas.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Internação APS",
+        "icone": "lucide:bed",
+        "papel": "Manutenção e reescrita",
+        "periodo": "2024 a 2026",
+        "situacao": "Nova versão em desenvolvimento",
+        "descricao": "As unidades da Atenção Primária pedem a internação de pacientes e trocam mensagens com a regulação até a finalização.",
+        "atuacao": "Mantive a primeira versão e reescrevi a interface na nova: listagem com filtros, mensagens em formato de conversa e anexos por arrastar e soltar.",
+        "tecnologias": ["devicon:vuejs", "devicon:tailwindcss", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Notificação de Amputação",
+        "icone": "lucide:file-heart",
+        "papel": "Backend e evolução da interface",
+        "periodo": "2023 a 2026",
+        "descricao": "Registro de casos de amputação em etapas, com listagem, edição e exportação.",
+        "atuacao": "Desenvolvi o backend em Laravel, com validação, permissões, listagem e consulta por unidade. Na interface, reorganizei os formulários e acrescentei a busca de pacientes e novos campos na exportação.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Notificareg",
+        "icone": "lucide:message-square-warning",
+        "papel": "Modernização e novo backend",
+        "periodo": "2024 a 2025",
+        "descricao": "Registro de ocorrências ligadas às solicitações reguladas, com respostas e encerramento.",
+        "atuacao": "Modernizei um sistema de 2018: fiz o novo backend em Laravel e, na interface, o login por JWT, os anexos, o novo layout e a exportação para Excel.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Teleatendimento",
+        "icone": "lucide:headset",
+        "papel": "Criação da interface",
+        "periodo": "2022 a 2023",
+        "descricao": "Apoia quem liga para o paciente com procedimento agendado: confirma o cadastro, passa orientações e registra desistências.",
+        "atuacao": "Criei a interface: validação de cadastro, lista de conferência da ligação e filas atualizadas em tempo real.",
+        "tecnologias": ["devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Dashboard Vaga Zero",
+        "icone": "lucide:gauge",
+        "papel": "Criação da interface",
+        "periodo": "2023 a 2024",
+        "descricao": "Painel com a quantidade de vagas zero e a situação de cada unidade, atualizado a cada poucos segundos.",
+        "atuacao": "Criei a interface: quadro por unidade, totais e cores por situação.",
+        "tecnologias": ["devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Monitoramento de Solicitações SER",
+        "icone": "lucide:hourglass",
+        "papel": "Criação",
+        "periodo": "2024 a 2026",
+        "descricao": "Mostra as solicitações paradas há mais tempo no sistema estadual de regulação, por faixa de dias.",
+        "atuacao": "Criei a interface, com filtros por tipo e por rede, tela cheia e exportação para Excel, e o backend que consulta as solicitações.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Suporte do minhasaude.rio",
+        "icone": "lucide:life-buoy",
+        "papel": "Criação da interface e backend",
+        "periodo": "2024 a 2025",
+        "descricao": "Consulta do cadastro do paciente e dos vínculos dele com as unidades de saúde.",
+        "atuacao": "Criei a interface de consulta, com os dados do cadastro e dos vínculos, e refiz a busca do paciente no backend.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Censo de Equipamentos",
+        "icone": "lucide:stethoscope",
+        "papel": "Manutenção",
+        "periodo": "2024 a 2025",
+        "descricao": "Cadastro e situação dos equipamentos das unidades de saúde, com patrimônio e contrato de manutenção.",
+        "atuacao": "Assumi a manutenção da interface: validação periódica, contratos, permissões e adaptação para telas menores.",
+        "tecnologias": ["devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Portal minhasaude.rio",
+        "icone": "lucide:heart-pulse",
+        "papel": "Colaboração",
+        "periodo": "2023 a 2026",
+        "descricao": "Portal do cidadão com vacinas, exames, receitas, solicitações e carteirinhas.",
+        "atuacao": "Colaborei em partes da interface, como a carteirinha de autismo, o aviso de novidades e a validação de documentos, e em ajustes no backend, como o envio de anexos das carteirinhas.",
+        "tecnologias": ["devicon:php", "devicon:vuejs", "devicon:bootstrap"]
+      },
+      {
+        "nome": "Portal de Transparência SISREG",
+        "icone": "lucide:chart-column",
+        "papel": "Colaboração",
+        "periodo": "2024 a 2025",
+        "descricao": "Dados da regulação para o cidadão: solicitações, tempo de espera e oferta de vagas.",
+        "atuacao": "Colaborei com as páginas de pacientes regulados e em fila, a página administrativa e a correção do tempo médio de espera.",
+        "tecnologias": ["devicon:vuejs", "devicon:bootstrap"]
+      }
+    ]
+  },
+  {
+    "empresa": "B2Fly",
+    "projetos": [
+      {
+        "nome": "Programa de Recomendações de Compliance",
+        "icone": "lucide:shield-check",
+        "papel": "Criação",
+        "periodo": "2025",
+        "descricao": "O Compliance de uma empresa registra recomendações, os responsáveis respondem com anexos e o time aprova ou reprova.",
+        "atuacao": "Desenvolvi o sistema inteiro: níveis de permissão, lembretes por e-mail, painel com gráficos, exportação em Excel e PDF e login único corporativo.",
+        "tecnologias": ["devicon:laravel", "devicon:vuejs", "devicon:typescript", "devicon:tailwindcss"]
+      },
+      {
+        "nome": "ERP para Associação",
+        "icone": "lucide:receipt",
+        "papel": "Evolução",
+        "periodo": "2023 a 2026",
+        "descricao": "Gestão financeira e de associados: cadastro, boletos, inadimplência e contas a pagar.",
+        "atuacao": "Evoluí o sistema: baixa administrativa, anexos e relatório em contas a pagar, correção dos boletos e listagens grandes paginadas no servidor.",
+        "tecnologias": ["devicon:laravel", "devicon:php", "devicon:jquery", "devicon:mysql"]
+      },
+      {
+        "nome": "App do Colaborador",
+        "icone": "lucide:smartphone",
+        "papel": "Colaboração",
+        "periodo": "2025 a 2026",
+        "descricao": "Aplicativo e portal dos funcionários de uma empresa, com atestados, treinamentos, comunicados e crachá virtual.",
+        "atuacao": "Levei o app para o celular: geração das versões Android e iOS, notificações e crachá nas carteiras do Google e da Apple.",
+        "tecnologias": ["devicon:react", "devicon:typescript"]
+      },
+      {
+        "nome": "Leitor de Atestados com IA",
+        "icone": "lucide:scan-text",
+        "papel": "Criação",
+        "periodo": "2025",
+        "situacao": "Protótipo",
+        "descricao": "Recebe a foto ou o PDF de um atestado médico e extrai os dados com inteligência artificial.",
+        "atuacao": "Criei a API que lê o documento e o aplicativo que envia o arquivo e mostra o resultado.",
+        "tecnologias": ["devicon:laravel", "devicon:reactnative", "devicon:docker"]
+      },
+      {
+        "nome": "Importador de RH",
+        "icone": "lucide:file-spreadsheet",
+        "papel": "Criação",
+        "periodo": "2021",
+        "descricao": "Importa planilhas de colaboradores, compara com a base e aponta o que não confere.",
+        "atuacao": "Desenvolvi os importadores, as conferências e o relatório de divergências.",
+        "tecnologias": ["devicon:laravel", "devicon:php"]
+      }
+    ]
+  },
+  {
+    "empresa": "22º Ofício de Notas",
+    "projetos": [
+      {
+        "nome": "Site Institucional",
+        "icone": "lucide:globe",
+        "papel": "Criação",
+        "periodo": "2025 a 2026",
+        "descricao": "Site do cartório, com serviços, pedido de atendimento, notícias e contato, e um painel para a equipe.",
+        "atuacao": "Desenvolvi o site inteiro: páginas, painel interno, SEO e adequação à LGPD.",
+        "tecnologias": ["devicon:laravel", "devicon:vuejs", "devicon:typescript", "devicon:tailwindcss", "devicon:mysql", "devicon:docker"]
+      },
+      {
+        "nome": "Atos Notariais",
+        "icone": "lucide:stamp",
+        "papel": "Criação",
+        "periodo": "2026",
+        "situacao": "Em homologação",
+        "descricao": "Acompanha cada ato do cartório, da elaboração ao acervo, com anexos, conversa entre a equipe e auditoria.",
+        "atuacao": "Desenvolvi o sistema: fluxo dos atos, permissões, atualização em tempo real, criptografia dos anexos e testes automatizados.",
+        "tecnologias": ["devicon:laravel", "devicon:vuejs", "devicon:typescript", "devicon:tailwindcss", "devicon:mysql", "devicon:docker"]
+      }
+    ]
+  }
+]

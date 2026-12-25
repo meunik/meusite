@@ -1,4 +1,5 @@
 import type { Component } from 'vue'
+import { DADOS } from '@/dados'
 import { aplicacaoAssincrona } from '@/componentes/janelas/aplicacaoAssincrona'
 import { fundos } from '@/sistema/fundos'
 import { papeis } from '@/sistema/papeis'
@@ -38,7 +39,7 @@ const proprias: Pagina[] = [
 /** Aplicação nova com `dentroDe: 'configuracoes'` já aparece; aqui só entra o que é enfeite dela na lista. */
 const DETALHES = new Map<string, Pick<Pagina, 'icone' | 'cor' | 'palavras'>>([
   ['setup', { icone: 'lucide:cpu', cor: 'bg-aviso', palavras: ['Processador', 'Placa de vídeo', 'Memória', 'Monitores', 'Periféricos'] }],
-  ['projetos', { icone: 'lucide:folder-code', cor: 'bg-erro', palavras: ['Aplicações', ...projetos.map(({ nome }) => nome), ...semProjeto.map(({ app }) => app.titulo)] }]
+  ['projetos', { icone: 'lucide:folder-code', cor: 'bg-erro', palavras: ['Aplicações', ...projetos.map(({ nome }) => nome), ...semProjeto.map(({ app }) => app.titulo), 'Trabalho', ...DADOS.trabalhos.flatMap(({ empresa, projetos: feitos }) => [empresa, ...nomes(feitos)])] }]
 ])
 
 const partes: Pagina[] = aplicacoes.filter((app) => app.dentroDe === 'configuracoes').map(({ id, titulo, icone }) => ({

@@ -27,6 +27,31 @@ describe('tela de Projetos', () => {
   })
 })
 
+describe('o chat e os projetos de trabalho', () => {
+  const trabalhos = DADOS.trabalhos.flatMap(({ empresa, projetos }) => projetos.map((projeto) => ({ ...projeto, empresa })))
+
+  it.each(trabalhos)('conhece $nome, sem negar e sem link', async ({ nome, empresa, atuacao }) => {
+    const simples = nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    for (const frase of [`me fala do ${nome}`, `o que é o ${simples}?`, `ele trabalhou no ${nome}?`, `qual o link do ${nome}?`]) {
+      const fala = await falaDe(frase)
+      for (const parte of [nome, empresa, atuacao]) expect(fala, frase).toContain(parte)
+      expect(fala, frase).not.toMatch(/https?:/)
+    }
+  })
+
+  it('aceita o singular e acha o assunto dentro dos textos', async () => {
+    expect(await falaDe('me fala do sistema de ambulancia')).toContain('Sistema de Ambulâncias')
+    expect(await falaDe('ele trabalhou com ambulancias?')).toContain('Agendamento de Ambulância')
+    expect(await falaDe('quais projetos ele fez no trabalho?')).toContain('Documentos Jurídicos')
+  })
+
+  it('"projetos de trabalho" lista todos, e a lista de projetos avisa que eles existem', async () => {
+    const fala = await falaDe('quais os projetos de trabalho dele?')
+    for (const { nome } of trabalhos) expect(fala).toContain(nome)
+    expect(await falaDe('que projetos ele tem?')).toContain(`${trabalhos.length} sistemas`)
+  })
+})
+
 describe('o chat e os projetos', () => {
   it.each(['abre os projetos', 'abre a tela de projetos', 'abre as aplicações', '/projetos', '/aplicacoes'])('%s abre a tela', async (frase) => {
     expect(await acoesDe(frase)).toEqual([['abrir', 'projetos']])

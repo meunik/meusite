@@ -22,8 +22,8 @@ async function construir(entrada: string, plugins = [pluginIcones(temporaria)]):
 }
 
 describe('virtual:icones', () => {
-  it('tem todo ícone citado nos três JSON', () => {
-    const citados = nomesNoTexto(JSON.stringify([DADOS.curriculo, DADOS.setup, DADOS.aplicacoes]))
+  it('tem todo ícone citado nos JSON', () => {
+    const citados = nomesNoTexto(JSON.stringify([DADOS.curriculo, DADOS.setup, DADOS.aplicacoes, DADOS.trabalhos]))
     expect(citados.length).toBeGreaterThan(40)
     expect(citados.filter((nome) => !Object.hasOwn(icones, nome))).toEqual([])
   })
@@ -65,7 +65,7 @@ describe('ícones dos dados se veem nos dois temas', () => {
     const [clara, escura] = [luz(a), luz(b)].sort((x, y) => y - x)
     return (clara + 0.05) / (escura + 0.05)
   }
-  const nomes = [...new Set(nomesNoTexto(JSON.stringify([DADOS.curriculo, DADOS.setup])))]
+  const nomes = [...new Set(nomesNoTexto(JSON.stringify([DADOS.curriculo, DADOS.setup, DADOS.trabalhos])))]
 
   // O fundo é o --bg-campo de cada tema, o mais difícil, onde ficam as etiquetas.
   it.each([['escuro', '#333337', '$2'], ['claro', '#ececec', '$1']])('%s: a cor mais visível de cada um chega a 3:1', (_tema, fundo, lado) => {

@@ -5,6 +5,8 @@ import { valorDe } from '../conhecimento/atributos'
 import { CV } from '../conhecimento/dados'
 import { SUGESTOES, texto } from '../fala/blocos'
 import { FALAS_DE_EMPREGO, falaDoProjeto } from '../fala/contexto'
+import { falaDoTrabalho, falaDosTrabalhos } from '../fala/trabalhos'
+import { TRABALHOS } from '../conhecimento/trabalhos'
 import { esclarecimento } from '../fala/esclarecer'
 import { falaDoTexto, mostrarTermo, trechosSobre } from '../fala/trechos'
 import { nomeCurto } from '../conhecimento/empresas'
@@ -27,6 +29,14 @@ function consultarProjeto(p: Parametros): RespostaDaFerramenta {
   return {
     fala: pedidos.flatMap((projeto) => falaDoProjeto(projeto, !!p.pediu_link)),
     sugestoes: ['Que projetos ele tem?', 'Quais aplicações ele tem no ar?', 'Quais repositórios ele tem?']
+  }
+}
+
+function consultarTrabalho(p: Parametros): RespostaDaFerramenta {
+  const pedidos = TRABALHOS.filter(({ nome }) => p.trabalhos?.includes(nome))
+  return {
+    fala: pedidos.length ? pedidos.flatMap(falaDoTrabalho) : falaDosTrabalhos(),
+    sugestoes: ['Abre os projetos', 'Que projetos ele tem?', 'Onde ele trabalha hoje?']
   }
 }
 
@@ -61,6 +71,7 @@ export const EXECUTORES_DE_CONVERSA: Record<string, Executor> = {
   pedir_esclarecimento: pedirEsclarecimento,
   nada_mais: nadaMais,
   consultar_projeto: consultarProjeto,
+  consultar_trabalho: consultarTrabalho,
   buscar_no_texto: buscarNoTexto,
   comparar_setup: compararSetup
 }

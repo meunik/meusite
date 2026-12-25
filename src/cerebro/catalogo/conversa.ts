@@ -17,6 +17,7 @@ export type ParametrosDeConversa = {
   sobre?: SobreO
   nomes?: string[]
   projetos?: string[]
+  trabalhos?: string[]
   pediu_link?: boolean
   criterio?: 'maior' | 'menor'
   categoria?: 'monitores' | 'armazenamento'
@@ -26,6 +27,7 @@ export type ParametrosDeConversa = {
 
 const EMPRESAS = DADOS.curriculo.experiencia.map(nomeCurto)
 const PROJETOS = DADOS.curriculo.projetos.map((p) => p.nome)
+const TRABALHOS = DADOS.trabalhos.flatMap(({ projetos }) => projetos.map((p) => p.nome))
 const ASSUNTOS: SobreO[] = [...FAMILIAS_DE_ASSUNTO, 'geral']
 
 /** Parâmetros a mais de `consultar_curriculo`. */
@@ -71,6 +73,12 @@ export const FERRAMENTAS_DE_CONVERSA: Ferramenta[] = [
       pediu_link: { type: 'boolean', description: 'O visitante pediu para abrir o projeto, que fica fora desta página.' }
     }),
     exemplos: [ex('me fala do primeiro', { projetos: PROJETOS.slice(0, 1) }), ex('abre', { projetos: PROJETOS.slice(0, 1), pediu_link: true })]
+  },
+  {
+    nome: 'consultar_trabalho',
+    descricao: 'Mostra os sistemas de clientes e empregadores em que o Marcos atuou: o que cada um faz e a parte dele. Não têm link. Sem nomes, lista todos por empresa.',
+    parametros: esquema({ trabalhos: { type: 'array', items: { type: 'string', enum: TRABALHOS } } }),
+    exemplos: [ex('quais os projetos de trabalho dele?', {}), ex('em que sistemas internos ele atuou?', {}), ...TRABALHOS.slice(0, 1).map((nome) => ex(`me fala do ${nome}`, { trabalhos: [nome] }))]
   },
   {
     nome: 'buscar_no_texto',

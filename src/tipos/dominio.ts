@@ -168,6 +168,27 @@ export interface AplicacaoPublicada extends CamposMongo {
   personalizado: boolean
 }
 
+/* ------------------------- Projetos de trabalho ---------------------- */
+
+/** Sistema de cliente ou empregador: sem link nem imagem, só o que é e onde o Marcos atuou. */
+export interface Trabalho {
+  nome: string
+  icone: string
+  /** O tamanho da participação, em poucas palavras: "Criação", "Manutenção". */
+  papel: string
+  periodo: string
+  /** Só quando ainda não está em uso. */
+  situacao?: string
+  descricao: string
+  atuacao: string
+  tecnologias: string[]
+}
+
+export interface TrabalhosDaEmpresa {
+  empresa: string
+  projetos: Trabalho[]
+}
+
 /* ------------------------------- DADOS ------------------------------- */
 
 export interface LayoutDeImpressao {
@@ -186,6 +207,7 @@ export interface Dados {
   readonly curriculo: Curriculo
   readonly setup: Setup
   readonly aplicacoes: AplicacaoPublicada[]
+  readonly trabalhos: TrabalhosDaEmpresa[]
   readonly layoutsImpressao: LayoutDeImpressao[]
   readonly layoutPadrao: string
   readonly secoesCurriculo: SecaoDoCurriculo[]

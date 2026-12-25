@@ -43,6 +43,7 @@ const RECOLORIR = new Map<string, Record<string, string>>([
   ['devicon:git', { '#f34f29': 'light-dark(#e6431c, #f34f29)' }],
   ['devicon:mysql', { '#00618a': 'light-dark(#00618a, #4fb3e8)' }],
   ['devicon:jquery', { '#0868ac': 'light-dark(#0868ac, #4fa8e8)' }],
+  ['devicon:react', { '#61dafb': 'light-dark(#087ea4, #61dafb)' }],
   ['devicon:reactnative', { '#61dafb': 'light-dark(#087ea4, #61dafb)' }],
   ['devicon:tailwindcss', { '#38bdf8': 'light-dark(#0284c7, #38bdf8)' }],
   ['logos:claude-icon', { '#d97757': 'light-dark(#c4623f, #d97757)' }],

@@ -12,6 +12,7 @@ const PELA_PRESENCA = ['executores/aparencia', 'executores/impressao', 'fala/exp
 
 /** Não negam um nome: falam de data, de um campo vazio ou do que a página faz. */
 const SEM_NOME: Record<string, string> = {
+  'fala/trabalhos': 'nega o link e a imagem, que projeto de trabalho nunca tem, e a lista vazia',
   'conferencia/premissas': 'só emite; cada campo de situacoes/afirmacoes decide, os de nome pela presença',
   'executores/arquivos': 'fala de um arquivo de visitante, e não de um dado do Marcos',
   'executores/contexto': 'falta de detalhe além do que já foi dito, ou de medida para comparar',

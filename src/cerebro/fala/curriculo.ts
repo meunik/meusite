@@ -8,6 +8,7 @@ import { CV } from '../conhecimento/dados'
 import { link, lista, pares, semProtocolo, texto } from './blocos'
 import { falaPorEmpresa } from './experiencia'
 import { linkDe, nomeCompleto } from './links'
+import { chamadaDosTrabalhos } from './trabalhos'
 
 function falaFormacao(): Bloco {
   return lista(
@@ -56,7 +57,8 @@ export const FALAS_CURRICULO = tabela<(p: Parametros) => Bloco[]>({
   idiomas: () => [texto('Os idiomas que constam no currículo:'), pares(CV.idiomas.map((i) => [i.idioma, i.nivel]))],
   projetos: () => [
     texto('Os projetos que constam no currículo:'),
-    lista(CV.projetos.map((p) => `**${p.nome}**: ${p.descricao}. ${link(semProtocolo(p.url), p.url)}`))
+    lista(CV.projetos.map((p) => `**${p.nome}**: ${p.descricao}. ${link(semProtocolo(p.url), p.url)}`)),
+    ...chamadaDosTrabalhos()
   ],
   contato: () => [
     texto('Dá para falar com o Marcos por aqui:'),

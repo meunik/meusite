@@ -10,7 +10,7 @@ export function pluginFatosFixos(): Plugin {
     name: 'fatos-fixos',
     enforce: 'pre',
     resolveId(origem) {
-      const nome = /^\.\/json\/(curriculo|setup|aplicacoes)\.json$/.exec(origem)?.[1]
+      const nome = /^\.\/json\/(curriculo|setup|aplicacoes|trabalhos)\.json$/.exec(origem)?.[1]
       return nome ? fileURLToPath(new URL(`../testes/cerebro/fatos/${nome}.json`, import.meta.url)) : null
     }
   }

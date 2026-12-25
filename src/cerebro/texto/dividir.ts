@@ -33,7 +33,7 @@ export function dividir(texto: string): Clausula[] {
   const saida: Palavra[][] = []
   // "php.desde 2005": ponto colado entre duas palavras também separa, menos em nome de arquivo, site e tecnologia
   const separado = String(texto).replace(/(\p{L}{2,})\.(?=(\p{L}{2,}))/gu, (tudo, antes, depois) =>
-    /^(js|net|md|json|pdf|com|dev|br|org|io)$/i.test(depois) ? tudo : `${antes}. `
+    /^(js|net|md|json|pdf|com|dev|br|org|io|rio)$/i.test(depois) ? tudo : `${antes}. `
   )
   separado.split(/[?!;\n]+|\.(?=\s|$)/).forEach((frase) => {
     const pedacos: Palavra[][] = []

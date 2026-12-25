@@ -200,7 +200,7 @@ it('um erro interno devolve a memória que entrou: a conversa continua de onde e
 /* ---------- O resto do que se entende ---------- */
 
 it('exemplos das ferramentas da conversa, depois do que cada um supõe', async () => {
-  const antes: Record<string, string> = { pedir_esclarecimento: '/limpar', nada_mais: 'o que ele faz na spdm?', consultar_projeto: 'que projetos ele tem?', comparar_setup: 'quais monitores ele tem?' }
+  const antes: Record<string, string> = { pedir_esclarecimento: '/limpar', nada_mais: 'o que ele faz na spdm?', consultar_projeto: 'que projetos ele tem?', consultar_trabalho: '/limpar', comparar_setup: 'quais monitores ele tem?' }
   for (const { nome, exemplos } of FERRAMENTAS_DE_CONVERSA) {
     for (const e of exemplos) {
       const inicio = e.parametros.sobre === 'idioma' ? ['quais idiomas ele fala?'] : [antes[nome]]
