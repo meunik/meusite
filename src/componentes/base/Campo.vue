@@ -30,7 +30,14 @@ function aoTeclar(evento: KeyboardEvent) {
   if (evento.key === 'Escape') emit('cancelar')
 }
 
-defineExpose({ focar: () => entrada.value?.focus() })
+defineExpose({
+  focar: () => entrada.value?.focus(),
+  /** Põe o cursor no campo com as primeiras `quantas` letras selecionadas. */
+  selecionar: (quantas: number) => {
+    entrada.value?.focus()
+    entrada.value?.setSelectionRange(0, quantas)
+  }
+})
 </script>
 
 <template>

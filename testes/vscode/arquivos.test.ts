@@ -20,7 +20,7 @@ describe('árvore', () => {
       expect(achar(caminho)?.tipo, caminho).toBe('arquivo')
     }
     expect(achar('Profissional/GitHub')?.tipo).toBe('pasta')
-    expect(arvore.map(({ nome }) => nome)).toEqual(['Profissional', 'public', 'src', 'package.json', 'README.md', 'Setup.json'])
+    expect(arvore.map(({ nome }) => nome)).toEqual(['Arquivos', 'Profissional', 'public', 'src', 'package.json', 'README.md', 'Setup.json'])
   })
 
   it('mostra só o que está em pasta aberta', () => {
@@ -32,6 +32,8 @@ describe('árvore', () => {
     expect(visiveis()).toHaveLength(arquivos.arvore.length)
     arquivos.alternar('src')
     expect(visiveis()).toContain('src/main.ts')
+    arquivos.expandirTodas()
+    expect(visiveis()).toEqual(arquivos.todos.map(({ caminho }) => caminho))
   })
 
   it('revelar abre as pastas até o arquivo', () => {

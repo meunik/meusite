@@ -1,5 +1,6 @@
 import { DADOS } from '@/dados'
 import { aplicacoes } from '@/sistema/registro'
+import { PASTA_DOS_ARQUIVOS } from '@/utilitarios/arquivoSalvo'
 import { linkEmMarkdown } from './curriculo'
 
 /** Pedidos sugeridos no README; o editor os repete como botões, logo abaixo do texto. */
@@ -34,6 +35,7 @@ export function gerarReadme(): string {
     linhasDosApps.join('\n'),
     '## Os arquivos desta janela',
     [
+      `- \`${PASTA_DOS_ARQUIVOS}\`: os arquivos que os visitantes criam aqui. Qualquer pessoa pode ler e mudar, tudo aparece na hora para todos, e cada um dura 24 horas, ou mais 24 se alguém estiver com ele aberto no fim`,
       '- `Profissional/Curriculo.md`: o currículo em texto',
       `- \`Profissional/GitHub\`: um arquivo por repositório público de ${linkEmMarkdown(DADOS.github.usuario, DADOS.github.perfil)}`,
       '- `Setup.json`: as peças do setup como dados',

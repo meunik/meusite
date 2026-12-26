@@ -22,7 +22,7 @@ const ACOES = new Map([
 const janelas = useJanelasStore()
 const arquivos = useArquivosStore()
 const salvamento = useSalvamentoStore()
-const podeSalvar = computed(() => arquivos.achar(aba.caminho)?.origem === 'rascunho' || arquivos.pendente(aba.caminho))
+const podeSalvar = computed(() => arquivos.achar(aba.caminho)?.origem === 'rascunho' || salvamento.sePerde(aba.caminho))
 const acoes = computed(() => (ACOES.get(aba.caminho) ?? []).filter(({ app }) => acharApp(app)))
 </script>
 

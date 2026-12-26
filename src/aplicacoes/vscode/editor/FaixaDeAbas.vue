@@ -3,6 +3,7 @@ import { nextTick, onMounted, watch } from 'vue'
 import ListaReordenavel from '@/componentes/gestos/ListaReordenavel.vue'
 import { useArquivosStore } from '../stores/arquivos'
 import { useEditorStore } from '../stores/editor'
+import { useMenuStore } from '../stores/menu'
 import { useSalvamentoStore } from '../stores/salvamento'
 import { idDaAba } from './abas'
 import AbaDoEditor from './AbaDoEditor.vue'
@@ -12,6 +13,7 @@ const emit = defineEmits<{ fechou: [] }>()
 const editor = useEditorStore()
 const arquivos = useArquivosStore()
 const salvamento = useSalvamentoStore()
+const menu = useMenuStore()
 
 const botaoDa = (caminho: string | null) => (caminho === null ? null : document.getElementById(idDaAba(caminho)))
 
@@ -81,6 +83,7 @@ watch(() => editor.ativa, mostrarAtiva)
         :pendente="arquivos.pendente(item.caminho)"
         @ativar="editor.ativar(item.caminho)"
         @fechar="fechar(item.caminho)"
+        @contextmenu="menu.abrir(item.caminho, $event)"
       />
     </template>
   </ListaReordenavel>

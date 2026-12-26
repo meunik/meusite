@@ -1,4 +1,5 @@
 import { nextTick } from 'vue'
+import { aoSairDaAbertura } from '@/abertura/saida'
 import { marcarPronto } from '@/sistema/diagnostico'
 import { peles } from '@/sistema/peles'
 import { acharApp } from '@/sistema/registro'
@@ -32,7 +33,7 @@ function abrirJanelas({ abrir, args, comandos, maximizar, semChat }: ParametrosD
   if (ultima && maximizar) janelas.maximizar(ultima.id)
 }
 
-/** Só depois de destravar: antes disso ninguém veria as respostas nem os avisos, e nada na área aceita foco. */
+/** Só depois da abertura e de destravar: antes disso ninguém veria as respostas nem os avisos, e nada na área aceita foco. */
 function aoEntrar(comandos: string[], avisos: string[]): void {
   const janelas = useJanelasStore()
   avisos.forEach((texto) => useAvisosStore().avisar(texto, 'aviso', 8000))
@@ -54,7 +55,7 @@ export function iniciar(busca: string, caminho = '/'): () => Promise<void> {
   return async () => {
     try {
       abrirJanelas(parametros)
-      bloqueio.aoDestravar(() => aoEntrar(parametros.comandos, avisosDosLimites(busca)))
+      bloqueio.aoDestravar(() => aoSairDaAbertura(() => aoEntrar(parametros.comandos, avisosDosLimites(busca))))
       void abrirArquivosDoEndereco(caminho)
       if (import.meta.env.DEV && new URLSearchParams(busca).get('teste') === '1') (await import('./paraTestes')).expor()
       await nextTick()

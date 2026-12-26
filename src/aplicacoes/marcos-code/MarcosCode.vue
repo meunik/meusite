@@ -18,7 +18,7 @@ const campo = useTemplateRef('campo')
 const areaDaConversa = computed(() => lista.value?.elemento ?? null)
 
 const tela = useTela(areaDaConversa)
-const { enviar, receber, encerrar } = useConversa(tela)
+const { enviar, receber, receberAnexos, encerrar } = useConversa(tela)
 
 /** No celular o foco no campo abriria o teclado por cima da resposta. */
 function devolverFoco() {
@@ -35,9 +35,13 @@ onMounted(() => {
   // Em segundo plano, para a lista já estar pronta quando perguntarem. Nunca rejeita.
   void useGithubStore().buscarRepositorios()
   receber(args.comandos)
+  receberAnexos(args.anexos)
 })
 /** `args` é outro objeto a cada vez que alguém abre a janela de novo. */
-watch(() => args, ({ comandos }) => receber(comandos), { flush: 'post' })
+watch(() => args, ({ comandos, anexos }) => {
+  receber(comandos)
+  receberAnexos(anexos)
+}, { flush: 'post' })
 onBeforeUnmount(encerrar)
 </script>
 

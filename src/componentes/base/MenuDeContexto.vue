@@ -1,15 +1,30 @@
+<script lang="ts">
+export interface OpcaoDoMenu<Id extends string = string> {
+  id: Id
+  titulo: string
+  icone?: string
+  /** Aparece apagada e não pode ser escolhida. */
+  desativada?: boolean
+  /** Um traço antes dela. */
+  separa?: boolean
+}
+</script>
+
 <script setup lang="ts" generic="Id extends string">
 import { onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import ItemDeLista from './ItemDeLista.vue'
 import { limitar } from '@/utilitarios/numero'
 
 /** Menu curto preso a um elemento, inteiro dentro da tela. Existe enquanto está aberto: quem usa põe um `v-if`. */
-const { ancora, lado } = defineProps<{
+const { ancora, lado, ponto = null, densidade = 'normal' } = defineProps<{
   nome: string
-  opcoes: { id: Id; titulo: string; icone?: string }[]
+  opcoes: OpcaoDoMenu<Id>[]
   ancora: HTMLElement
   /** De que lado da âncora ele abre. */
   lado: 'cima' | 'direita'
+  /** Onde o ponteiro clicou. Com ele, o menu abre ali. */
+  ponto?: { x: number; y: number } | null
+  densidade?: 'compacta' | 'normal'
 }>()
 const emit = defineEmits<{ escolher: [id: Id]; fechar: [] }>()
 
@@ -22,15 +37,15 @@ function posicionar() {
   if (!caixa.value) return
   const { offsetWidth: largura, offsetHeight: altura } = caixa.value
   const alvo = ancora.getBoundingClientRect()
-  const x = lado === 'direita' ? alvo.right + DISTANCIA : alvo.left + (alvo.width - largura) / 2
-  const y = lado === 'direita' ? alvo.top : alvo.top - altura - DISTANCIA
+  const x = ponto ? ponto.x : lado === 'direita' ? alvo.right + DISTANCIA : alvo.left + (alvo.width - largura) / 2
+  const y = ponto ? ponto.y : lado === 'direita' ? alvo.top : alvo.top - altura - DISTANCIA
   lugar.value = {
     left: `${limitar(x, FOLGA, window.innerWidth - largura - FOLGA)}px`,
     top: `${limitar(y, FOLGA, window.innerHeight - altura - FOLGA)}px`
   }
 }
 
-const itens = () => [...caixa.value?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []]
+const itens = () => [...caixa.value?.querySelectorAll<HTMLElement>('[role="menuitem"]:enabled') ?? []]
 
 /** O foco volta à âncora antes do aviso: a ação escolhida ainda pode levá-lo a outro lugar. */
 function sair(escolhido?: Id) {
@@ -82,17 +97,20 @@ onBeforeUnmount(() => {
       @keydown="aoTeclar"
       @contextmenu.prevent
     >
-      <ItemDeLista
-        v-for="opcao in opcoes"
-        :key="opcao.id"
-        role="menuitem"
-        tabindex="-1"
-        :data-opcao="opcao.id"
-        :icone="opcao.icone"
-        :titulo="opcao.titulo"
-        class="text-pequeno"
-        @click="sair(opcao.id)"
-      />
+      <template v-for="opcao in opcoes" :key="opcao.id">
+        <div v-if="opcao.separa" role="separator" class="mx-1 my-1 h-px bg-hover" />
+        <ItemDeLista
+          role="menuitem"
+          tabindex="-1"
+          :data-opcao="opcao.id"
+          :icone="opcao.icone"
+          :titulo="opcao.titulo"
+          :densidade="densidade"
+          :disabled="opcao.desativada"
+          class="text-pequeno disabled:pointer-events-none disabled:opacity-55"
+          @click="sair(opcao.id)"
+        />
+      </template>
     </div>
   </Teleport>
 </template>

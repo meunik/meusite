@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, useTemplateRef } from 'vue'
 import CodigoColorido from '@/componentes/conteudo/CodigoColorido.vue'
 import type { Aba } from '../tipos'
 import { extensaoDe } from './linguagens'
+import { useCampoVivo } from './useCampoVivo'
 
 /**
  * Texto editável com cor e números. O campo é transparente e fica exatamente por cima do código colorido:
@@ -11,6 +12,7 @@ import { extensaoDe } from './linguagens'
 defineProps<{ aba: Aba }>()
 const texto = defineModel<string>('texto', { required: true })
 
+const { aoEscrever, aoCompor, aoTerminar } = useCampoVivo(useTemplateRef('campo'), texto)
 const numeros = computed(() => texto.value.split('\n').map((_, indice) => indice + 1).join('\n'))
 </script>
 
@@ -29,12 +31,15 @@ const numeros = computed(() => texto.value.split('\n').map((_, indice) => indice
           class="overflow-visible! rounded-none! bg-transparent!"
         />
         <textarea
-          v-model="texto"
+          ref="campo"
           :aria-label="`Conteúdo de ${aba.titulo}`"
           spellcheck="false"
           autocapitalize="off"
           autocomplete="off"
           wrap="off"
+          @input="aoEscrever"
+          @compositionstart="aoCompor"
+          @compositionend="aoTerminar"
           class="absolute inset-0 size-full resize-none overflow-hidden bg-transparent py-3 pr-4 pl-4 whitespace-pre text-transparent caret-texto-titulo -outline-offset-2"
         />
       </div>

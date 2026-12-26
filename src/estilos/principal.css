@@ -22,4 +22,5 @@
 @import "./peles/android.css";
 @import "./peles/ios.css";
 @import "./base.css";
+@import "../abertura/personagem.css";
 @import "./papeis.css";

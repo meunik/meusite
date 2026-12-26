@@ -15,8 +15,8 @@ const aba = computed(() => abaDaExtensao(extensao))
 <template>
   <ItemDeLista :titulo="extensao.nome" :detalhe="extensao.hostname" :ativo="editor.ativa === aba.caminho" :title="extensao.endereco" class="py-1.5" @click="editor.abrir(aba)">
     <template #antes>
-      <img v-if="aba.imagem" :src="aba.icone" alt="" class="size-10 shrink-0 rounded-medio bg-imagem object-contain p-1" />
-      <Icone v-else :nome="aba.icone" :tamanho="40" />
+      <img v-if="aba.imagem" :src="aba.icone" alt="" class="size-10 shrink-0 rounded-medio bg-campo object-contain p-1" />
+      <span v-else class="grid size-10 shrink-0 place-items-center rounded-medio bg-campo"><Icone :nome="aba.icone" :tamanho="28" /></span>
     </template>
   </ItemDeLista>
 </template>

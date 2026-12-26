@@ -46,6 +46,7 @@ Imagem, nome do container, porta e volume vêm do `docker-compose.yml`. O volume
 
 ```
 src/
+  abertura/          o carregamento da página e o minigame, que vão dentro do index.html
   aplicacoes/<id>/   uma pasta por aplicação, com registro.ts
   arranque/          links diretos, ordem de abertura, pré-carga das aplicações
   cerebro/           o que o Marcos Code entende e responde (sem Vue)
@@ -165,7 +166,7 @@ No celular, nada que se move usa `backdrop-filter` nem `filter`: refazer o desfo
 
 ## Atualizar os dados
 
-Currículo (com os projetos), setup e aplicações ficam em `src/dados/json/`. Os meses de início do tempo de profissão, que aparece no bloqueio do celular, ficam em `src/dados/carreira.ts`. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
+Currículo (com os projetos), setup e aplicações ficam em `src/dados/json/`. Os meses de início do tempo de profissão, que aparece no bloqueio e no Currículo, ficam em `src/dados/carreira.ts`. Em `trabalhos.json`, os cinco primeiros projetos de cada empresa são os que o Currículo mostra. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
 
 A tela de Projetos junta os `projetos` do currículo com as aplicações. Aplicação de **mesmo nome** que um projeto não se repete: dá a imagem e o botão que abre a página dela aqui dentro. No projeto, `icone` é opcional (sem ele, uma pasta) e `publicacao` (`{ "onde", "url" }`) cria o botão da loja.
 
@@ -175,17 +176,24 @@ O teste aponta campo obrigatório vazio ou fora do formato e ícone que não exi
 
 ## Os arquivos de 24 horas
 
-Dois cliques na área livre ao lado das abas do VSCode criam um arquivo, que só entra no DIRETÓRIO depois de salvo com `Ctrl+S`. Salvo, ele vai para o servidor, ganha um endereço (`/teste.txt/`; dois abertos, `/teste.txt/teste/`) e qualquer pessoa pode ler, inclusive pelo chat.
+Dois cliques na área livre ao lado das abas do VSCode criam um arquivo, que só entra no DIRETÓRIO depois de salvo com `Ctrl+S`. Salvo, ele vai para o servidor, ganha um endereço (`/teste.txt/`; dois abertos, `/teste.txt/teste/`) e qualquer pessoa pode ler e mudar. O chat lista, lê e abre.
 
-- Dura 24 horas a partir do primeiro salvamento. A barra de baixo mostra quanto falta.
-- Só o navegador que criou pode salvar por cima. Os outros leem e podem salvar uma cópia com outro nome.
+- Dura 24 horas a partir do primeiro salvamento. A barra de baixo mostra quanto falta. Se alguém estiver com ele aberto quando o prazo acabar, ganha mais 24.
+- Arquivo vazio que ninguém tem aberto é apagado depois de 1 minuto.
+- A barra de baixo mostra quantas pessoas estão com ele aberto. Conta quem o tem numa aba do VSCode do site; o mesmo navegador conta uma vez só, mesmo com várias janelas.
+- O botão direito na área livre do DIRETÓRIO cria arquivo ou pasta e recolhe ou expande tudo. Num arquivo, abre ao lado, mostra no chat, compartilha, copia, renomeia e exclui (`src/aplicacoes/vscode/menu/`). Excluir uma pasta apaga todos os arquivos dentro dela. Qualquer visitante pode renomear e excluir; os arquivos da própria página ninguém pode.
+- Mora na pasta `Arquivos` ou, se houver uma criada por visitante selecionada no DIRETÓRIO, nela. O nome não se repete nem em pastas diferentes, porque é ele o endereço. Pasta sem arquivo só existe na página de quem criou, até recarregar.
+- Depois do primeiro `Ctrl+S`, o que se escreve sobe sozinho e aparece na hora em todos os computadores com o arquivo aberto. Não há dono nem senha: quem tem o endereço muda.
+- Duas pessoas escrevendo ao mesmo tempo: em trechos diferentes, ficam as duas mudanças; no mesmo trecho, vale a de quem salvou por último.
 - Abrir um endereço nunca cria arquivo: se não existe, a página avisa.
-- O DIRETÓRIO mostra os que este navegador criou ou abriu; `/arquivos`, no chat, lista todos.
-- Limites: 100 KB por arquivo, 300 arquivos ao mesmo tempo, 20 novos e 600 salvamentos por hora por visitante.
+- O DIRETÓRIO mostra todos, para todos. No chat, `/arquivos` ou perguntar ("tem algum arquivo no VSCode?") lista os mesmos.
+- Limites: 100 KB por arquivo, 300 arquivos ao mesmo tempo, 20 novos por hora e 600 salvamentos por minuto por visitante, 20 páginas com o VSCode aberto por visitante e 300 no total.
 
 Cada um é um `.json` em `/dados`, no container (em `.dados/`, no `npm run dev`). **Para tirar um do ar antes da hora, apague o `.json` dele**; o nome do arquivo está dentro.
 
-As regras do nome ficam em `src/utilitarios/arquivoSalvo.ts`, e valem na página e no servidor. Item novo na raiz do VSCode precisa entrar nos nomes reservados dali; o teste cobra.
+O tempo real é um canal só de ida (`/api/ao-vivo`, Server-Sent Events, em `servidor/aoVivo.ts`): avisa o que mudou, e a página busca o texto. Cada salvamento diz de que versão partiu; se já houver outra, o servidor recusa, e a página junta as duas (`src/utilitarios/fundir.ts`) e tenta de novo. Quem cuida disso no navegador é `src/aplicacoes/vscode/stores/sincronia.ts`. A mesma página conta o que tem aberto por `POST /api/vendo`, e `servidor/presenca.ts` guarda isso só na memória. Um proxy na frente do container não pode juntar as respostas desse endereço em blocos nem cortar conexão calada por menos de 15 s.
+
+As regras do nome e da pasta ficam em `src/utilitarios/arquivoSalvo.ts`, e valem na página e no servidor. Item novo na raiz do VSCode precisa entrar nos nomes reservados dali, e pasta nova, nas pastas do site; o teste cobra.
 
 ## O Marcos Code
 
@@ -199,17 +207,23 @@ Não há LLM hoje: são regras em TypeScript, e a resposta sai na hora, sem rede
 
 A memória vale enquanto a janela está aberta; `/limpar` a apaga.
 
+## Abertura
+
+O `ferramentas/plugin-abertura.ts` põe o conteúdo de `src/abertura/` dentro do `index.html`, com as cores de `estilos/temas/`: o desenho aparece antes de qualquer outro arquivo chegar. O site baixa e se monta por baixo. A abertura fica pelo menos 2,8 s na tela e leva 1,5 s para sair (`MINIMO` e `SAIDA` em `abertura.ts`; a saída também está em `abertura.css`).
+
+Espaço, ou um toque no convite, começa o minigame. Com ele em andamento a página não entra sozinha: espera o Enter ou o botão. A regra do jogo está em `jogo.ts`, sem tela, e o recorde fica no navegador do visitante. Os carregamentos de dentro das janelas (`Carregando.vue`) usam o mesmo `personagem.svg`, sem o jogo.
+
 ## Links diretos
 
 | Parâmetro | Efeito |
 |---|---|
 | `abrir=curriculo,vscode` | Abre aplicações, por id ou apelido |
-| `<app>.<chave>=valor` | `curriculo.secao=formacao`, `impressao.layout=moderno`, `impressao.ocultar=projetos`, `setup.destaque=gpu`, `configuracoes.aba=papel` (`tema`, `fundo`, `papel`, `sistema`, `setup`, `aplicacoes`), `vscode.arquivo=Setup.json` |
+| `<app>.<chave>=valor` | `curriculo.secao=formacao`, `impressao.layout=moderno`, `impressao.ocultar=projetos`, `setup.destaque=gpu`, `configuracoes.aba=papel` (`tema`, `fundo`, `papel`, `sistema`, `setup`, `aplicacoes`), `vscode.arquivo=Setup.json`, `projetos.empresa=B2Fly` |
 | `cmd=quem é o marcos?` | Envia ao chat depois de destravar. Até 10 por link, 600 caracteres cada |
 | `tema=light` `fundo=liquidGlass` `papel=aurora` `so=macos` | Valem só naquela visita |
 | `max=1` | Maximiza a última janela aberta |
 | `semchat=1` | Não abre o Marcos Code (ignorado se houver `cmd`) |
-| `bloqueio=0` `rapido=1` | Pula o bloqueio; sem animação |
+| `bloqueio=0` `rapido=1` | Pula o bloqueio; sem animação nem abertura |
 | `github=falha` | Simula o GitHub fora do ar |
 
 Exemplo: `http://localhost:5180/?abrir=impressao&impressao.layout=moderno&impressao.ocultar=projetos`
@@ -219,6 +233,7 @@ Exemplo: `http://localhost:5180/?abrir=impressao&impressao.layout=moderno&impres
 | Onde | Teclas |
 |---|---|
 | Em qualquer lugar | `Ctrl+L` bloqueia a tela; `Ctrl+P` abre Imprimir currículo e, com ela na frente, imprime a folha |
+| Abertura | Espaço (ou seta para cima) começa o jogo, pula e recomeça; Enter ou Esc entram no site |
 | Bloqueio | Qualquer tecla entra; Tab percorre as redes |
 | Barra de título | Setas movem, Shift+setas redimensionam, Enter maximiza e restaura |
 | Barra, ícones e abas do VSCode | Shift+setas mudam a ordem |
@@ -247,9 +262,12 @@ npm run captura -- "github=falha" .ai/tmp/fim.png 1440 900 --animado --passos=fe
 
 | Roteiro | O que faz |
 |---|---|
+| `abertura` | Entrada e saída aos poucos, o minigame, o recorde e o espaço durante a saída (passe `semchat=1`, `--animado` e `--so`; também em `390 844`) |
 | `janelas`, `abrir` | Abrir, minimizar, maximizar, mover, redimensionar, fechar |
 | `arquivos` | Criar, salvar, endereço, outro visitante, chat, `Ctrl+L` e `Ctrl+P` (passe `--so=windows`). Deixa dois arquivos `roteiro` no servidor por 24 horas |
 | `fotos` | A grade, a foto aberta e a aba do VSCode |
+| `menu-dos-arquivos` | Botão direito nos arquivos: as opções, copiar, compartilhar, ao lado, quantas pessoas, renomear, chat e excluir (passe `--so` e 1440 900). Apaga o que criou |
+| `diretorio-e-curriculo` | Botão direito na área livre do DIRETÓRIO, README na largura toda, tempos no bloqueio e o caminho do Currículo até os projetos de cada empresa (passe `semchat=1`, `1440 900`, `--animado` e `--so`) |
 | `menu-da-barra` | Botão direito na barra: janela, fixar e desafixar (passe `--so`) |
 | `impressao` | Modelo e seções trocados por clique, chat e link; também em `390 844` |
 | `recrutador` | Bloqueio, perguntas, currículo e PDF |
@@ -278,5 +296,5 @@ Repositórios e README do GitHub (60 consultas por hora por visitante, sem login
 - Precisa de navegador de 2024 em diante (usa `light-dark()` no CSS). Conferido só no Chrome.
 - O sistema é adivinhado pelo navegador; quem quiser troca em Configurações.
 - Tema, papel, sistema, ordens e abas do VSCode ficam guardados no navegador do visitante. Posição de janela e conversa, não.
-- No VSCode, o que não foi salvo com `Ctrl+S` se perde ao recarregar. Mexer nos arquivos que já vêm com a página não muda a página: salvar ali cria uma cópia de 24 horas.
+- No VSCode, arquivo novo que não foi salvo com `Ctrl+S` se perde ao recarregar. Mexer nos arquivos que já vêm com a página não muda a página: salvar ali cria uma cópia de 24 horas.
 - O chat entende o que as regras preveem. Fora disso, diz que não sabe ou pergunta de volta.

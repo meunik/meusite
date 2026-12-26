@@ -1,4 +1,5 @@
 import { DADOS } from '@/dados'
+import { PASTA_DOS_ARQUIVOS } from '@/utilitarios/arquivoSalvo'
 import { PASTA_DO_GITHUB, type ItemDaArvore } from '../tipos'
 import { nomeDe, pasta } from './arvore'
 import { CENARIO } from './cenario'
@@ -21,5 +22,5 @@ const ARQUIVOS: ArquivoFixo[] = [
   ...Object.entries(CENARIO).map(([caminho, texto]) => arquivo(caminho, () => texto, { editor: 'texto', editavel: true }))
 ]
 
-export const ITENS_FIXOS: readonly ItemDaArvore[] = [pasta(PASTA_DO_GITHUB), ...ARQUIVOS.map(({ item }) => item)]
+export const ITENS_FIXOS: readonly ItemDaArvore[] = [pasta(PASTA_DO_GITHUB), pasta(PASTA_DOS_ARQUIVOS), ...ARQUIVOS.map(({ item }) => item)]
 export const TEXTOS_FIXOS: ReadonlyMap<string, () => string> = new Map(ARQUIVOS.map(({ item, texto }) => [item.caminho, texto]))

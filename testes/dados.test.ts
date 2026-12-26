@@ -1,10 +1,8 @@
-import { existsSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { iconeDaAplicacao } from '@/icones/aplicacoes'
 import { DADOS } from '@/dados'
 import { nomeDaTecnologia } from '@/dados/tecnologias'
 
-const caminho = (relativo: string) => fileURLToPath(new URL(relativo, import.meta.url))
 
 /** O que a tela e o chat precisam: 'texto', 'texto?' (pode faltar ou ficar vazio); [item] é lista com ao menos um. */
 type Formato = string | [Formato] | { [chave: string]: Formato }
@@ -70,9 +68,9 @@ describe('DADOS', () => {
     expect(DADOS.github.perfil).toBe(DADOS.curriculo.links.find((link) => link.tipo === 'github')?.url)
   })
 
-  it('o modelo padrão existe, e toda aplicação tem a imagem dela', () => {
+  it('o modelo padrão existe, e toda aplicação tem a imagem ou o desenho dela', () => {
     expect(DADOS.layoutsImpressao.map((layout) => layout.id)).toContain(DADOS.layoutPadrao)
-    for (const app of DADOS.aplicacoes) expect(existsSync(caminho(`../src/recursos/aplicacoes/${app.icone}`))).toBe(true)
+    for (const app of DADOS.aplicacoes) expect(iconeDaAplicacao(app).icone, app.nome).not.toBe('app:aplicacao')
   })
 
   it('está congelado até o fundo', () => {

@@ -79,7 +79,7 @@ onErrorCaptured((erro) => {
   <section
     ref="moldura"
     class="janela pointer-events-auto absolute flex flex-col focus-visible:shadow-janela-ativa focus-visible:outline-none"
-    :class="celular ? 'pb-7 shadow-none' : ['bg-janela vidro', maximizada ? 'rounded-none' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
+    :class="celular ? 'pb-7 shadow-none' : ['bg-janela vidro', maximizada ? 'rounded-none shadow-none!' : 'rounded-janela', ativa ? 'shadow-janela-ativa' : 'shadow-janela']"
     :style="[estilo, cartao?.estilo]"
     v-bind="material"
     role="dialog"

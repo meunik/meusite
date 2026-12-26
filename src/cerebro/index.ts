@@ -1,10 +1,11 @@
-import type { Acao, Bloco, Chamada, ContextoDoChat, Resposta } from '@/tipos/cerebro'
+import type { Acao, Bloco, Chamada, ContextoDoChat, Memoria, Resposta } from '@/tipos/cerebro'
 import type { ResultadoDeAcao } from '@/tipos/sistema'
 import { comListaDeArquivos, comTextosDosArquivos } from './arquivos'
 import { CV } from './conhecimento/dados'
 import { lembrar, memoriaVazia } from './conversa/lembrar'
 import { resolver } from './conversa/resolver'
 import { executar } from './executar'
+import { mostrar } from './executores/arquivos'
 import { texto, titulo } from './fala/blocos'
 import { interpretar } from './interpretar'
 import { lerPedidoDeArquivo } from './leitura/arquivos'
@@ -26,7 +27,8 @@ const NAO_ENTENDI: Chamada = { ferramenta: 'nao_entendi', parametros: {} }
 function escolher(mensagem: string, contexto: ContextoDoChat): { pergunta: string; chamadas: Chamada[] } {
   const comando = mensagem.trim().startsWith('/')
   // O nome do arquivo é de um visitante: não pode ser lido como pergunta sobre o Marcos, nem agora nem na conferência.
-  const deArquivo = comando ? null : lerPedidoDeArquivo(mensagem, contexto.arquivos?.itens.map(({ nome }) => nome) ?? [])
+  const salvos = contexto.arquivos?.itens ?? []
+  const deArquivo = comando ? null : lerPedidoDeArquivo(mensagem, salvos.map(({ nome }) => nome), salvos.map(({ pasta }) => pasta))
   if (deArquivo) return { pergunta: '', chamadas: deArquivo }
   const continuacao = comando ? null : resolver(mensagem, contexto.memoria ?? memoriaVazia(), contexto)
   if (continuacao?.tipo === 'sem-antecedente') {
@@ -71,6 +73,10 @@ export function boasVindas(): Resposta {
     memoria: memoriaVazia()
   }
 }
+
+/** O texto de um arquivo que veio pronto do VSCode. Não muda o assunto da conversa. */
+export const mostrarAnexo = ({ nome, texto: conteudo }: { nome: string; texto: string }, memoria: Memoria = memoriaVazia()): Resposta =>
+  ({ fala: mostrar(nome, conteudo, ''), acoes: [], sugestoes: ['Quais arquivos existem?'], chamadas: [], memoria })
 
 /** O que dizer quando `executarAcao` devolveu `ok: false`. */
 export function falaDeFalha(_acao: Acao, resultado: ResultadoDeAcao): Bloco[] {

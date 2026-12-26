@@ -7,6 +7,7 @@ import { iconeDaPasta, iconeDoArquivo } from '@/icones/arquivos'
 import { useGithubStore } from '@/stores/github'
 import { useArquivosStore } from '../../stores/arquivos'
 import { useEditorStore } from '../../stores/editor'
+import { useMenuStore } from '../../stores/menu'
 import { PASTA_DO_GITHUB, type ItemDaArvore } from '../../tipos'
 import GuiasDeRecuo from './GuiasDeRecuo.vue'
 
@@ -15,11 +16,13 @@ const { item, nivel } = defineProps<{ item: ItemDaArvore; nivel: number; noTab: 
 const arquivos = useArquivosStore()
 const editor = useEditorStore()
 const github = useGithubStore()
+const menu = useMenuStore()
 
 const ehPasta = computed(() => item.tipo === 'pasta')
 const aberta = computed(() => ehPasta.value && arquivos.abertas.has(item.caminho))
 const selecionado = computed(() => arquivos.selecionado === item.caminho)
 const naAbaAtiva = computed(() => editor.ativa === item.caminho)
+const comMenu = computed(() => menu.aberto?.caminho === item.caminho)
 const carregando = computed(() => item.caminho === PASTA_DO_GITHUB && github.estado === 'carregando')
 const fork = computed(() => Boolean(item.repo) && github.itens.some((repo) => repo.nome === item.repo && repo.fork))
 
@@ -31,7 +34,7 @@ function acionar() {
 </script>
 
 <template>
-  <div role="none" class="relative" :class="{ 'rounded-pequeno bg-campo': naAbaAtiva && !selecionado }">
+  <div role="none" class="relative" :class="{ 'rounded-pequeno bg-campo': (naAbaAtiva || comMenu) && !selecionado }">
     <GuiasDeRecuo :nivel="nivel" />
     <ItemDeLista
       :titulo="item.nome"
@@ -48,6 +51,7 @@ function acionar() {
       :data-caminho="item.caminho"
       class="gap-1.5! -outline-offset-2!"
       @click="acionar"
+      @contextmenu="menu.abrir(item.caminho, $event)"
     >
       <template #antes>
         <Icone

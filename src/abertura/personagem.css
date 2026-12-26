@@ -1,0 +1,30 @@
+/* O "Pula o bug": laço de 2,4 s em `personagem.svg`, uma grade de 36 x 36 (nítido em 72, 144 e 180 px).
+   Vai com o site e também dentro do index.html, onde se move antes de o resto chegar (`ferramentas/plugin-abertura.ts`). */
+.pb { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+.pb g, .pb path { transform-box: view-box; }
+.pb-c { fill: var(--texto-principal); }
+.pb-pulo { animation: pb-pulo 2.4s infinite; }
+.pb-corre { animation: pb-corre 2.4s steps(1) infinite; }
+.pb-corpo { animation: pb-corpo .4s steps(1) infinite; }
+.pb-a { animation: pb-a .4s steps(1) infinite; }
+.pb-b { opacity: 0; animation: pb-b .4s steps(1) infinite; }
+.pb-ar { opacity: 0; animation: pb-ar 2.4s steps(1) infinite; }
+.pb-olho { animation: pb-olho 2.4s steps(1) infinite; }
+.pb-bug { fill: var(--destaque); transform: translateX(24px); animation: pb-bug 2.4s linear infinite; }
+.pb-chao { fill: var(--texto-principal); animation: pb-chao .6s linear infinite; }
+/* As pontas do chão somem aos poucos. */
+.pb-pequeno { mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent); }
+
+@keyframes pb-pulo {
+  0%, 72%, 100% { transform: none; }
+  26% { transform: none; animation-timing-function: cubic-bezier(.1, .7, .3, 1); }
+  49% { transform: translateY(-6px); animation-timing-function: cubic-bezier(.7, 0, .9, .3); }
+}
+@keyframes pb-corre { 0% { opacity: 1; } 26% { opacity: 0; } 72% { opacity: 1; } }
+@keyframes pb-ar { 0% { opacity: 0; } 26% { opacity: 1; } 72% { opacity: 0; } }
+@keyframes pb-corpo { 0% { transform: none; } 50% { transform: translateY(1px); } }
+@keyframes pb-a { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes pb-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes pb-olho { 0% { opacity: 1; } 84% { opacity: 0; } 89% { opacity: 1; } }
+@keyframes pb-bug { 0% { transform: translateX(44px); } 100% { transform: translateX(-28px); } }
+@keyframes pb-chao { to { transform: translateX(-18px); } }

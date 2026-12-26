@@ -9,6 +9,7 @@ import { dicaDaAba } from '../../editor/abas'
 import IconeDaAba from '../../editor/IconeDaAba.vue'
 import { useArquivosStore } from '../../stores/arquivos'
 import { useEditorStore } from '../../stores/editor'
+import { useMenuStore } from '../../stores/menu'
 import { useSalvamentoStore } from '../../stores/salvamento'
 import SecaoDoPainel from '../comum/SecaoDoPainel.vue'
 
@@ -23,6 +24,7 @@ const CHAVE = 'vscode.alturaEditores'
 const editor = useEditorStore()
 const arquivos = useArquivosStore()
 const salvamento = useSalvamentoStore()
+const menu = useMenuStore()
 
 const lista = useTemplateRef<HTMLElement>('lista')
 
@@ -61,6 +63,7 @@ function ativar(caminho: string) {
         densidade="compacta"
         class="-outline-offset-2!"
         @click="ativar(aba.caminho)"
+        @contextmenu="menu.abrir(aba.caminho, $event)"
         @auxclick.middle.prevent="salvamento.fechar(aba.caminho)"
       >
         <template #antes>

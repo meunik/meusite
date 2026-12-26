@@ -1,12 +1,9 @@
 import { DADOS } from '@/dados'
+import { iconeDaAplicacao } from '@/icones/aplicacoes'
 import { iconeDoArquivo } from '@/icones/arquivos'
 import type { AplicacaoPublicada } from '@/tipos/dominio'
 import type { Aba, ItemDaArvore, TipoDeEditor } from '../tipos'
 import { extensaoDe } from './linguagens'
-
-const IMAGENS = import.meta.glob<string>('@/recursos/aplicacoes/*', { eager: true, query: '?url', import: 'default' })
-const imagemDe = (arquivo?: string | null) =>
-  arquivo ? Object.entries(IMAGENS).find(([caminho]) => caminho.endsWith(`/${arquivo}`))?.[1] : undefined
 
 export const ABA_DE_BOAS_VINDAS: Aba = { caminho: 'boas-vindas', titulo: 'Bem-vindo', icone: 'app:vscode', editor: 'boas-vindas' }
 
@@ -16,9 +13,8 @@ export const ABA_DE_FOTOS: Aba = {
 
 /** O id da aplicação é a primeira parte do `hostname`: 'fileshare', 'yd', 'qr'. */
 export function abaDaAplicacao({ hostname, nome, icone, url }: AplicacaoPublicada): Aba {
-  const imagem = imagemDe(icone)
   return {
-    caminho: `extensao:${hostname.split('.')[0]}`, titulo: nome, icone: imagem ?? 'app:aplicacao', imagem: Boolean(imagem),
+    caminho: `extensao:${hostname.split('.')[0]}`, titulo: nome, ...iconeDaAplicacao({ icone }),
     editor: 'quadro', endereco: url
   }
 }
@@ -48,4 +44,5 @@ export const dicaDaAba = ({ endereco, caminho, titulo }: Aba) =>
 
 /** Ligam a aba ao conteúdo dela, para leitores de tela. */
 export const idDaAba = (caminho: string) => `vscode-aba-${encodeURIComponent(caminho)}`
-export const idDoDocumento = (caminho: string) => `vscode-documento-${encodeURIComponent(caminho)}`
+/** `aoLado`: o mesmo arquivo pode estar também na área principal. */
+export const idDoDocumento = (caminho: string, aoLado = false) => `vscode-documento-${aoLado ? 'ao-lado-' : ''}${encodeURIComponent(caminho)}`

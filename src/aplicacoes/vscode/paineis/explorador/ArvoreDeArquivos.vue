@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { nextTick, onActivated, useTemplateRef, watch } from 'vue'
+import { nextTick, onActivated, shallowRef, useTemplateRef, watch } from 'vue'
 import { useArquivosStore } from '../../stores/arquivos'
 import { useEditorStore } from '../../stores/editor'
 import ItemDaArvore from './ItemDaArvore.vue'
 import { useLinhas } from './linhas'
+import MenuDaAreaVazia from './MenuDaAreaVazia.vue'
 import NovaPasta from './NovaPasta.vue'
 import SituacaoDoGithub from './SituacaoDoGithub.vue'
 import { useTeclasDaArvore } from './useTeclasDaArvore'
@@ -29,10 +30,32 @@ watch(() => arquivos.selecionado, (caminho) => {
 })
 onActivated(() => mostrar(arquivos.selecionado))
 
-async function terminarDeCriar() {
-  criando.value = false
+/** Onde o botão direito abriu o menu da área livre. */
+const menuEm = shallowRef<{ x: number; y: number } | null>(null)
+
+/** Item da árvore e campo de texto têm o menu deles. */
+function abrirMenu(evento: MouseEvent) {
+  if (evento.defaultPrevented || (evento.target as Element).closest('[data-caminho], input, button')) return
+  evento.preventDefault()
+  // O que se cria daqui entra na raiz, como no VSCode, e não na pasta que estava escolhida.
+  arquivos.selecionado = null
+  menuEm.value = { x: evento.clientX, y: evento.clientY }
+}
+
+/** Quem tinha o foco saiu da tela: ele volta para a árvore. */
+async function devolverFoco() {
   await nextTick()
   if (document.activeElement === document.body) focar()
+}
+
+function fecharMenu() {
+  menuEm.value = null
+  void devolverFoco()
+}
+
+function terminarDeCriar() {
+  criando.value = false
+  void devolverFoco()
 }
 </script>
 
@@ -43,6 +66,7 @@ async function terminarDeCriar() {
     aria-label="Arquivos"
     class="min-h-full px-1 pb-6"
     @click.self="arquivos.selecionado = null"
+    @contextmenu="abrirMenu"
     @keydown="aoTeclar"
   >
     <template v-for="linha in linhas" :key="linha.chave">
@@ -56,5 +80,6 @@ async function terminarDeCriar() {
       <NovaPasta v-else-if="linha.tipo === 'novo'" :nivel="linha.nivel" @fim="terminarDeCriar" />
       <SituacaoDoGithub v-else :nivel="linha.nivel" />
     </template>
+    <MenuDaAreaVazia v-if="menuEm && raiz" :ancora="raiz" :ponto="menuEm" @nova-pasta="criando = true" @fechar="fecharMenu" />
   </div>
 </template>

@@ -1,12 +1,17 @@
 <script setup lang="ts">
+import Botao from '@/componentes/base/Botao.vue'
 import Cartao from '@/componentes/base/Cartao.vue'
 import LinkExterno from '@/componentes/base/LinkExterno.vue'
 import TextoMarcado from '@/componentes/conteudo/TextoMarcado.vue'
 import ListaDeTecnologias from '@/componentes/perfil/ListaDeTecnologias.vue'
+import { useJanelasStore } from '@/stores/janelas'
 import type { ItemDoCurriculo } from '../secoes'
+import { emProjetos } from '../trabalhos'
 
 /** Um emprego, um curso ou um projeto. Campo vazio não aparece. */
 defineProps<{ item: ItemDoCurriculo }>()
+
+const janelas = useJanelasStore()
 </script>
 
 <template>
@@ -24,5 +29,11 @@ defineProps<{ item: ItemDoCurriculo }>()
       <TextoMarcado v-for="(realizacao, indice) in item.realizacoes" :key="indice" :texto="realizacao" marca="li" />
     </ul>
     <ListaDeTecnologias v-if="item.tecnologias?.length" :icones="item.tecnologias" aria-label="Tecnologias" />
+    <div v-if="item.projetos" class="flex flex-wrap items-center gap-x-3 gap-y-1">
+      <Botao tamanho="pequeno" icone="lucide:folder-code" class="max-md:min-h-11" @click="janelas.abrir('projetos', { empresa: item.projetos.empresa })">
+        Ver {{ emProjetos(item.projetos.quantos) }}
+      </Botao>
+      <span v-if="item.projetos.somados.length" class="text-mini text-texto-secundario">{{ item.projetos.somados.join(' e ') }} somados</span>
+    </div>
   </Cartao>
 </template>

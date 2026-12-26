@@ -21,7 +21,7 @@ const base = computed(() => {
 
 <template>
   <div class="rolagem min-h-0 flex-1 text-corpo -outline-offset-2" tabindex="0" role="region" :aria-label="aba.titulo">
-    <div class="flex max-w-[80ch] flex-col gap-6 px-6 pt-2 pb-8">
+    <div class="flex flex-col gap-6 px-6 pt-2 pb-8">
       <Markdown :texto="texto" :base="base" />
       <FrasesParaOChat v-if="aba.caminho === 'README.md'" />
     </div>

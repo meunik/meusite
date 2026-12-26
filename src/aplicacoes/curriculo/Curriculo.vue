@@ -62,7 +62,7 @@ watch(() => args, irParaSecao, { flush: 'post' })
     >
       <div class="mx-auto flex max-w-270 flex-col gap-6 p-4 pb-8 @xl:p-6 @xl:pb-12">
         <CabecalhoDoCurriculo />
-        <div class="grid gap-6 @3xl:grid-cols-[minmax(0,1fr)_15.5rem]">
+        <div class="grid gap-6 @3xl:grid-cols-[minmax(0,1fr)_18rem] @5xl:grid-cols-[minmax(0,1fr)_21rem]">
           <div v-for="(secoes, indice) in colunas" :key="indice" class="flex min-w-0 flex-col gap-6">
             <SecaoDoCurriculo v-for="secao in secoes" :key="secao.id" :secao="secao" />
           </div>

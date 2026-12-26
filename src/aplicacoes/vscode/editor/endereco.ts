@@ -14,7 +14,10 @@ export function useEndereco(): void {
   const arquivos = useArquivosStore()
   const sessao = useSessaoStore()
 
-  const caminho = computed(() => enderecoDosNomes(editor.abas.map((aba) => aba.caminho).filter((nome) => arquivos.achar(nome)?.origem === 'salvo')))
+  const caminho = computed(() => enderecoDosNomes(editor.abas.flatMap((aba) => {
+    const item = arquivos.achar(aba.caminho)
+    return item?.origem === 'salvo' ? [item.nome] : []
+  })))
   // Enquanto os do endereço não chegam, ele fica como está: recarregar no meio não pode perdê-los.
   watch([caminho, () => sessao.trazendo], ([novo, trazendo]) => { if (!trazendo) escrever(novo) }, { immediate: true })
   onBeforeUnmount(() => escrever('/'))

@@ -8,6 +8,7 @@ import { DADOS } from '@/dados'
 import { itensDa } from '../secoes'
 import type { SecaoNaTela } from '../secoes'
 import CartaoDoCurriculo from './CartaoDoCurriculo.vue'
+import ProjetosDoCurriculo from './ProjetosDoCurriculo.vue'
 
 const { secao } = defineProps<{ secao: SecaoNaTela }>()
 
@@ -43,6 +44,8 @@ const paresDeIdiomas = idiomas.map(({ idioma, nivel }): [string, string] => [idi
     </Cartao>
 
     <Cartao v-else-if="secao.id === 'idiomas'"><Pares :itens="paresDeIdiomas" /></Cartao>
+
+    <ProjetosDoCurriculo v-else-if="secao.id === 'projetos'" />
 
     <ol v-else class="flex flex-col gap-3">
       <CartaoDoCurriculo v-for="(item, indice) in itensDa(secao.id)" :key="indice" :item="item" />

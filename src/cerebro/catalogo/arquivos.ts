@@ -8,9 +8,9 @@ export const FERRAMENTAS_DE_ARQUIVOS: Ferramenta[] = [
   {
     nome: 'listar_arquivos',
     descricao: 'Lista os arquivos que os visitantes salvaram no VSCode e quanto tempo falta para cada um sair do ar.',
-    parametros: esquema(),
+    parametros: esquema({ pasta: { type: 'string', description: 'Só os desta pasta. Sem ela, todos.' } }),
     comando: '/arquivos',
-    exemplos: [ex('quais arquivos existem?'), ex('lista os arquivos')]
+    exemplos: [ex('quais arquivos existem?'), ex('tem algum arquivo no VSCode?'), ex('o que tem salvo no vscode?')]
   },
   {
     nome: 'abrir_arquivos',

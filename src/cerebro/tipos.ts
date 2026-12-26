@@ -47,6 +47,7 @@ export type Parametros = ParametrosDeConversa &
     pediu_envio?: boolean
     app?: string
     arquivo?: string
+    pasta?: string
     aplicacao?: string
     layout?: string
     modelo_pedido?: string

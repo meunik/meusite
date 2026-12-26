@@ -1,10 +1,10 @@
-import { boasVindas, falaDeFalha, falaEmTexto, responder } from '@/cerebro'
+import { boasVindas, falaDeFalha, falaEmTexto, mostrarAnexo, responder } from '@/cerebro'
 import { useAmbiente } from '@/composables/useAmbiente'
 import { executarAcao } from '@/sistema/acoes'
 import { ocupar } from '@/sistema/diagnostico'
 import { useAvisosStore } from '@/stores/avisos'
 import { useConversaStore } from '@/stores/conversa'
-import type { Turno } from '@/stores/conversa'
+import type { Anexo, Turno } from '@/stores/conversa'
 import type { Resposta } from '@/tipos/cerebro'
 import { montarContexto } from './contexto'
 
@@ -71,7 +71,8 @@ export function useConversa(tela: TelaDaConversa) {
     turno.etapa = 'pensando'
     await tela.acompanhar(turno.id)
 
-    const [resposta] = await Promise.all([responder(turno.texto, montarContexto()), pausa()])
+    const responderAoTurno = async () => (turno.anexo ? mostrarAnexo(turno.anexo, conversa.memoria) : responder(turno.texto, montarContexto()))
+    const [resposta] = await Promise.all([responderAoTurno(), pausa()])
     if (encerrada) return
     conversa.memoria = resposta.memoria
     aplicar(turno, resposta)
@@ -113,6 +114,13 @@ export function useConversa(tela: TelaDaConversa) {
     if (conversa.fila.length) void atenderFila()
   }
 
+  /** Arquivos que o VSCode mandou com "Abrir no Chat". */
+  function receberAnexos(anexos: unknown): void {
+    const validos = (Array.isArray(anexos) ? anexos : []).filter((anexo): anexo is Anexo => typeof anexo?.nome === 'string' && typeof anexo.texto === 'string')
+    validos.forEach((anexo) => conversa.enfileirar(`Mostra o arquivo "${anexo.nome}"`, false, anexo))
+    if (validos.length) void atenderFila()
+  }
+
   /** A janela fechou: a conversa acaba, e a resposta que estiver a caminho é descartada. */
   function encerrar(): void {
     encerrada = true
@@ -120,5 +128,5 @@ export function useConversa(tela: TelaDaConversa) {
     conversa.encerrar()
   }
 
-  return { enviar, receber, encerrar }
+  return { enviar, receber, receberAnexos, encerrar }
 }

@@ -1,4 +1,5 @@
 import { DADOS } from '@/dados'
+import { projetosDoEmprego, type ProjetosDoEmprego } from './trabalhos'
 
 /** Experiência, formação e projeto têm a mesma forma na tela: um cartão só (`CartaoDoCurriculo`). */
 export interface ItemDoCurriculo {
@@ -9,6 +10,8 @@ export interface ItemDoCurriculo {
   descricao?: string
   realizacoes?: string[]
   tecnologias?: string[]
+  /** Só num emprego: quantos projetos ele fez lá. */
+  projetos?: ProjetosDoEmprego
 }
 
 export interface SecaoNaTela {
@@ -31,7 +34,8 @@ const itens = new Map<string, ItemDoCurriculo[]>([
     periodo: emprego.periodo,
     descricao: emprego.descricao,
     realizacoes: emprego.realizacoes,
-    tecnologias: emprego.stacks
+    tecnologias: emprego.stacks,
+    projetos: projetosDoEmprego(emprego.empresa)
   }))],
   ['formacao', formacao.map((curso) => ({
     titulo: curso.curso,
@@ -41,8 +45,7 @@ const itens = new Map<string, ItemDoCurriculo[]>([
   ['projetos', projetos.map((projeto) => ({
     titulo: projeto.nome,
     endereco: projeto.url,
-    descricao: projeto.descricao,
-    tecnologias: projeto.tecnologias
+    descricao: projeto.descricao
   }))]
 ])
 
@@ -66,6 +69,10 @@ function montarColuna(icones: Record<string, string>): SecaoNaTela[] {
 
 /** Na janela estreita as colunas viram uma só, nesta ordem: o que ele fez vem antes das listas curtas. */
 export const colunas = [
-  montarColuna({ resumo: 'lucide:user-round', experiencia: 'lucide:briefcase', projetos: 'lucide:folder-git-2' }),
-  montarColuna({ habilidades: 'lucide:layers', formacao: 'lucide:graduation-cap', idiomas: 'lucide:languages' })
+  montarColuna({ resumo: 'lucide:user-round', experiencia: 'lucide:briefcase' }),
+  // Os projetos são a lista mais longa: no fim, não escondem as curtas.
+  [
+    ...montarColuna({ habilidades: 'lucide:layers', formacao: 'lucide:graduation-cap', idiomas: 'lucide:languages' }),
+    ...montarColuna({ projetos: 'lucide:folder-git-2' })
+  ]
 ]

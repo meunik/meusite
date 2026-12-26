@@ -13,18 +13,19 @@ const janelas = useJanelasStore()
 
 <template>
   <Cartao marca="li">
-    <div class="flex gap-4">
-      <IconeDoAplicativo v-if="projeto.aplicacao" :app="projeto.aplicacao.app" :tamanho="52" />
-      <span v-else class="grid size-13 shrink-0 place-items-center rounded-medio bg-campo">
-        <Icone :nome="projeto.icone ?? 'lucide:folder-code'" :tamanho="30" />
+    <div class="flex flex-1 gap-4">
+      <span class="grid size-13 shrink-0 place-items-center rounded-medio bg-campo">
+        <IconeDoAplicativo v-if="projeto.aplicacao" :app="projeto.aplicacao.app" :tamanho="34" />
+        <Icone v-else :nome="projeto.icone ?? 'lucide:folder-code'" :tamanho="30" />
       </span>
       <div class="flex min-w-0 flex-1 flex-col gap-3">
         <div>
           <h3 class="text-medio">{{ projeto.nome }}</h3>
-          <p class="text-pequeno">{{ projeto.descricao }}</p>
+          <!-- Sem um limite, a largura do cartão seria a do texto numa linha só. -->
+          <p class="max-w-72 text-pequeno">{{ projeto.descricao }}</p>
         </div>
-        <ListaDeTecnologias :icones="projeto.tecnologias" />
-        <div class="flex flex-wrap gap-2">
+        <ListaDeTecnologias class="max-w-72" :icones="projeto.tecnologias" />
+        <div class="mt-auto flex flex-wrap gap-2">
           <Botao
             v-if="projeto.aplicacao"
             variante="primario"

@@ -94,7 +94,7 @@ describe('pesquisa', () => {
 
   it('aplicações: por nome e endereço, e todas sem termo', () => {
     expect(EXTENSOES.map(({ id }) => id)).toEqual(['salemdeck', 'fileshare', 'yd', 'qr'])
-    expect(EXTENSOES.every(({ imagem }) => imagem)).toBe(true)
+    expect(EXTENSOES.map(({ icone }) => icone)).not.toContain('app:aplicacao')
     expect(pesquisarExtensoes('youtube', EXTENSOES).map(({ id }) => id)).toEqual(['yd'])
     expect(pesquisarExtensoes('qr.marcos', EXTENSOES).map(({ id }) => id)).toEqual(['qr'])
     expect(pesquisarExtensoes('', EXTENSOES)).toHaveLength(EXTENSOES.length)

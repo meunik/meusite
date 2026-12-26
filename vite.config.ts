@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
+import { pluginAbertura } from './ferramentas/plugin-abertura'
 import { pluginFatosFixos } from './ferramentas/plugin-fatos-fixos'
 import { pluginIcones } from './ferramentas/plugin-icones'
 import { pluginServidor } from './servidor/noVite'
@@ -10,7 +11,7 @@ import { pluginServidor } from './servidor/noVite'
 const LINGUAGENS = ['bash', 'css', 'javascript', 'json', 'markdown', 'php', 'python', 'sql', 'typescript', 'xml', 'yaml']
 
 export default defineConfig({
-  plugins: [vue(), tailwindcss(), pluginIcones(), pluginServidor()],
+  plugins: [vue(), tailwindcss(), pluginIcones(), pluginAbertura(), pluginServidor()],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   server: { port: 5180, strictPort: true, watch: { ignored: ['**/esboco/**', '**/.ai/**', '**/.dados/**'] } },
   // Sem isto o Vite varre também o esboco/index.html.

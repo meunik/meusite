@@ -236,9 +236,9 @@ function localizarNaPagina(seletor) {
 }
 
 function lerSinais() {
-  const { pronto, soPronto, ocupado, soOcupado, bloqueio } = document.documentElement?.dataset ?? {}
+  const { pronto, soPronto, ocupado, soOcupado, bloqueio, abertura } = document.documentElement?.dataset ?? {}
   // `so*` são os nomes do esboço: assim a mesma ferramenta fotografa os dois, para comparar.
-  return (pronto ?? soPronto) === '1' && (ocupado ?? soOcupado ?? '0') === '0' && bloqueio !== 'destravando'
+  return (pronto ?? soPronto) === '1' && (ocupado ?? soOcupado ?? '0') === '0' && bloqueio !== 'destravando' && (abertura ?? 'fechada') === 'fechada'
 }
 
 const emExpressao = (codigo, argumento) =>

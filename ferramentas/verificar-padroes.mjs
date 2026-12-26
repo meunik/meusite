@@ -15,8 +15,12 @@ const EXCECOES = [
   { regra: 'borda', onde: /^src\/aplicacoes\/vscode\//, motivo: 'copia o visual do VSCode' },
   { regra: 'borda', onde: /^src\/aplicacoes\/marcos-code\//, motivo: 'o interior do terminal segue o Claude Code' },
   { regra: 'borda', onde: /^src\/aplicacoes\/impressao\/folha\//, motivo: 'modelos de currículo impresso usam filetes' },
+  { regra: 'borda', onde: /^src\/componentes\/base\/MenuDeContexto\.vue$/, motivo: 'o traço entre os grupos do menu, como no VSCode' },
   { regra: 'v-html', onde: /^src\/componentes\/base\/Icone\.vue$/, motivo: 'desenho que sai do build, nunca de fora' },
   { regra: 'v-html', onde: /^src\/componentes\/conteudo\/CodigoColorido\.vue$/, motivo: 'o highlight.js escapa o texto' },
+  { regra: 'v-html', onde: /^src\/componentes\/base\/Carregando\.vue$/, motivo: 'desenho do projeto, nunca de fora' },
+  { regra: 'cor', onde: /^src\/abertura\/.*\.css$/, motivo: 'só o preto das máscaras; as cores vêm do tema' },
+  { regra: 'duracao', onde: /^src\/abertura\/.*\.css$/, motivo: 'vai dentro do index.html, antes dos tokens' },
   { regra: 'duracao', onde: /^src\/estilos\/base\.css$/, motivo: 'é onde o movimento reduzido se resolve' },
   // { regra: 'tamanho', onde: /^src\/...\.vue$/, motivo: 'justificativa aceita pelo CTO' },
 ]

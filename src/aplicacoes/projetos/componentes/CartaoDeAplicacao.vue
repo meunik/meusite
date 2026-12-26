@@ -12,9 +12,9 @@ const janelas = useJanelasStore()
 
 <template>
   <li>
-    <Cartao marca="button" type="button" interativo class="w-full" @click="janelas.abrir(app.id)">
+    <Cartao marca="button" type="button" interativo class="size-full justify-center" @click="janelas.abrir(app.id)">
       <span class="flex items-center gap-4">
-        <IconeDoAplicativo :app="app" :tamanho="44" />
+        <span class="grid size-11 shrink-0 place-items-center rounded-medio bg-campo"><IconeDoAplicativo :app="app" :tamanho="28" /></span>
         <span class="min-w-0 flex-1">
           <span class="block text-medio font-semibold text-texto-titulo">{{ app.titulo }}</span>
           <span class="block text-pequeno wrap-anywhere">{{ endereco.replace('https://', '') }}</span>

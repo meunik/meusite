@@ -60,7 +60,6 @@
   --color-campo: var(--bg-campo);
   --color-barra: var(--bg-barra);
   --color-menu: var(--bg-menu);
-  --color-imagem: var(--bg-imagem);
   --color-veu: var(--veu);
 
   /* Textos */
@@ -167,6 +166,7 @@
   --duracao-minimizar: 420ms;
   --duracao-maximizar: 380ms;
   --duracao-bloqueio: 720ms;
+  --duracao-carregando: 700ms; /* entrada e saída do desenho de carregamento */
   --escala-abrir: .94;
   --escala-minimizar: .15;
 }

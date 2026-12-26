@@ -1,6 +1,6 @@
 import type { ContextoCompleto, Executor, Parametros } from '../tipos'
 import type { Bloco } from '@/tipos/cerebro'
-import { chaveDoNome } from '@/utilitarios/arquivoSalvo'
+import { PASTA_DOS_ARQUIVOS, chaveDoNome } from '@/utilitarios/arquivoSalvo'
 import { codigo, lista, texto } from '../fala/blocos'
 import { abrir } from './janelas'
 
@@ -29,15 +29,21 @@ function separar({ nomes = [] }: Parametros, { arquivos }: ContextoCompleto) {
   return { achados, aviso }
 }
 
-const listarArquivos: Executor = (_p, { arquivos }) => {
+/** A pasta de todos não precisa ser dita em cada linha. */
+const naPasta = (pasta: string) => (chaveDoNome(pasta) === chaveDoNome(PASTA_DOS_ARQUIVOS) ? '' : ` na pasta ${emCodigo(pasta)}`)
+
+const listarArquivos: Executor = ({ pasta }, { arquivos }) => {
   if (arquivos.estado !== 'ok') return { fala: [SEM_SERVIDOR], sugestoes: sugerir() }
-  const { itens, agora } = arquivos
-  if (!itens.length) return { fala: [texto(`Nenhum arquivo salvo agora. ${COMO_CRIAR}`)], sugestoes: sugerir() }
-  const quantos = itens.length === 1 ? '**1** arquivo salvo por visitante' : `**${itens.length}** arquivos salvos por visitantes`
+  const { agora } = arquivos
+  const dentro = (outra: string) => pasta === undefined || `${chaveDoNome(outra)}/`.startsWith(`${chaveDoNome(pasta)}/`)
+  const itens = arquivos.itens.filter((item) => dentro(item.pasta))
+  if (!itens.length) return { fala: [texto(`Nenhum arquivo salvo ${pasta === undefined ? '' : 'nesta pasta '}agora. ${COMO_CRIAR}`)], sugestoes: sugerir() }
+  const onde = pasta === undefined ? '' : ` na pasta ${emCodigo(pasta)}`
+  const quantos = (itens.length === 1 ? '**1** arquivo salvo por visitante' : `**${itens.length}** arquivos salvos por visitantes`) + onde
   return {
     fala: [
-      texto(`${quantos}. Cada um sai do ar 24 horas depois de criado:`),
-      lista(itens.slice(0, MAXIMO_NA_LISTA).map(({ nome, expiraEm }) => `${emCodigo(nome)} (expira em ${falta(expiraEm - agora)})`)),
+      texto(`${quantos}. Cada um dura 24 horas, e mais 24 se alguém estiver com ele aberto no fim:`),
+      lista(itens.slice(0, MAXIMO_NA_LISTA).map((item) => `${emCodigo(item.nome)}${naPasta(item.pasta)} (expira em ${falta(item.expiraEm - agora)})`)),
       ...(itens.length > MAXIMO_NA_LISTA ? [texto(`Estes são os ${MAXIMO_NA_LISTA} mais novos.`)] : [])
     ],
     sugestoes: sugerir(itens[0].nome)
@@ -60,12 +66,13 @@ function cortar(inteiro: string): { parte: string; cortou: boolean } {
   return { parte, cortou: parte.length < inteiro.length }
 }
 
-function mostrar(nome: string, conteudo: string | undefined): Bloco[] {
+/** `autor`: de quem é o texto, quando se sabe. */
+export function mostrar(nome: string, conteudo: string | undefined, autor = ', escrito por um visitante'): Bloco[] {
   if (conteudo === undefined) return [texto(`Não consegui ler ${emCodigo(nome)} agora.`)]
   if (!conteudo.trim()) return [texto(`O arquivo ${emCodigo(nome)} está vazio.`)]
   const { parte, cortou } = cortar(conteudo)
   return [
-    texto(`Conteúdo de ${emCodigo(nome)}, escrito por um visitante:`),
+    texto(`Conteúdo de ${emCodigo(nome)}${autor}:`),
     codigo(parte, nome.includes('.') ? nome.split('.').pop()! : ''),
     ...(cortou ? [texto('Mostrei só o começo. O arquivo inteiro abre no VSCode.')] : [])
   ]

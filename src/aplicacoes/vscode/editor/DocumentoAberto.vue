@@ -15,8 +15,8 @@ import { useConteudo } from './useConteudo'
 import VisualizadorDeCodigo from './VisualizadorDeCodigo.vue'
 import VisualizadorDeMarkdown from './VisualizadorDeMarkdown.vue'
 
-/** O conteúdo de uma aba, com o visualizador do tipo dela. Ganha a altura toda. */
-const { aba } = defineProps<{ aba: Aba }>()
+/** O conteúdo de uma aba, com o visualizador do tipo dela. Ganha a altura toda. `aoLado`: está na área ao lado da principal. */
+const { aba, aoLado } = defineProps<{ aba: Aba; aoLado?: boolean }>()
 
 const arquivos = useArquivosStore()
 const github = useGithubStore()
@@ -33,7 +33,7 @@ const visualizador = computed(() => {
 
 <template>
   <section
-    :id="idDoDocumento(aba.caminho)"
+    :id="idDoDocumento(aba.caminho, aoLado)"
     role="tabpanel"
     :aria-labelledby="idDaAba(aba.caminho)"
     :aria-busy="ehArquivo && estado === 'carregando'"
@@ -46,7 +46,7 @@ const visualizador = computed(() => {
       <CaminhoDoArquivo v-if="!aba.endereco" :aba="aba" />
       <QuadroExterno v-if="aba.endereco" :titulo="aba.titulo" :endereco="aba.endereco">
         <template v-if="aba.imagem" #imagem>
-          <img :src="aba.icone" alt="" class="size-5 shrink-0 rounded-pequeno bg-imagem object-contain" />
+          <img :src="aba.icone" alt="" class="size-5 shrink-0 rounded-pequeno object-contain" />
         </template>
       </QuadroExterno>
       <EstadoVazio v-else-if="estado === 'erro'" icone="lucide:file-warning" titulo="Não foi possível carregar este arquivo">

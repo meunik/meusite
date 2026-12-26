@@ -45,13 +45,14 @@ export default async (pagina) => {
   conferir('salvo: aparece no diretório', (await diretorio()).includes(um), await diretorio())
   conferir('salvo: o nome está no endereço', (await caminho()) === `/${um}/`, await caminho())
   conferir('salvo: contagem na barra de baixo', /Expira em (24:00:00|23:59:\d\d)/.test(await rodape()), await rodape())
+  conferir('salvo: mora na pasta Arquivos', (await avaliar((nome) => document.querySelector(`[data-caminho="Arquivos/${nome}"]`) !== null, um)))
   const antes = await rodape(); await esperar(2100)
   conferir('a contagem anda', (await rodape()) !== antes, [antes, await rodape()])
 
-  // 2. Editar e salvar por cima
-  await digitar('mais '); await teclar('Control+s'); await esperar(500)
+  // 2. Editar: sobe sozinho
+  await digitar('mais '); await esperar(900)
   const texto = await avaliar(async (qual) => (await (await fetch(`/api/arquivos/${qual}`)).json()).arquivo.conteudo, um)
-  conferir('Ctrl+S salva por cima sem perguntar', texto.includes('mais ') && texto.includes('<b>x</b>'), texto)
+  conferir('o que se escreve é salvo sozinho', texto.includes('mais ') && texto.includes('<b>x</b>'), texto)
 
   // 3. O segundo arquivo
   await doisCliques(); await esperar(300); await digitar('segundo'); await salvarComo(um)
@@ -64,7 +65,21 @@ export default async (pagina) => {
   await avaliar(() => localStorage.clear()); await r.recarregar(); await r.destravar('Enter'); await esperar(900)
   conferir('outro visitante: abre o VSCode com os dois', (await abas()).join() === [um, dois].join(), await abas())
   conferir('outro visitante: lê o texto', await avaliar(() => [...document.querySelectorAll('[data-app=vscode] [role=tabpanel]')].some((painel) => painel.getClientRects().length && painel.innerText.includes('<b>x</b>'))))
-  conferir('outro visitante: somente leitura', (await rodape()).includes('Somente leitura') && (await rodape()).includes('Expira em'), await rodape())
+  conferir('outro visitante: pode editar', (await rodape()).includes('Editando') && (await rodape()).includes('Expira em'), await rodape())
+  // Um terceiro computador, pelo servidor: o campo aberto muda sozinho e o cursor fica na mesma letra.
+  const CAMPO_ABERTO = '[data-app=vscode] [role=tabpanel]:not([style*="none"]) textarea'
+  await avaliar((onde) => { const campo = document.querySelector(onde); campo.focus(); campo.setSelectionRange(3, 3) }, CAMPO_ABERTO)
+  const mudarDeLonge = (nome, comeco) => avaliar(async ([qual, novo]) => {
+    const { arquivo } = await (await fetch(`/api/arquivos/${qual}`)).json()
+    const corpo = JSON.stringify({ conteudo: novo + arquivo.conteudo, versao: arquivo.versao })
+    return (await fetch(`/api/arquivos/${qual}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: corpo })).status
+  }, [nome, comeco])
+  conferir('de longe: o servidor aceita', (await mudarDeLonge(um, 'LONGE ')) === 200); await esperar(900)
+  const vivo = await avaliar((onde) => { const { value, selectionStart } = document.querySelector(onde); return { value, selectionStart } }, CAMPO_ABERTO)
+  conferir('ao vivo: a mudança de longe aparece, e o cursor acompanha', vivo.value.startsWith('LONGE ') && vivo.selectionStart === 9, vivo)
+  await digitar('AQUI'); await esperar(900)
+  const junto = await avaliar(async (qual) => (await (await fetch(`/api/arquivos/${qual}`)).json()).arquivo.conteudo, um)
+  conferir('outro visitante: o que ele escreve é salvo', junto.startsWith('LONGE ') && junto.includes('AQUI'), junto)
   await capturar('03-outro-visitante.png')
 
   // 5. O endereço não cria
@@ -77,6 +92,8 @@ export default async (pagina) => {
   // 6. Chat
   const lista = await r.mandar('quais arquivos existem?')
   conferir('chat: lista os arquivos', lista.fala.includes(um) && lista.fala.includes(dois), lista.fala)
+  const solta = await r.mandar('tem algum arquivo no vscode?')
+  conferir('chat: entende a pergunta de outro jeito', solta.fala.includes(um), solta.fala)
   const lido = await r.mandar(`lê o arquivo ${um}`)
   conferir('chat: mostra o conteúdo, sem virar HTML', lido.tudo.includes('<b>x</b>'), lido.tudo)
   await capturar('04-chat.png')

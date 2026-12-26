@@ -47,7 +47,8 @@ const aoSoltarOutroBotao = ({ button }: MouseEvent) => { if (button === 1) emit(
       @click="emit('fechar')"
     >
       <span v-if="pendente" class="size-2.5 rounded-full bg-current group-hover:hidden" aria-label="Não salvo" />
-      <Icone nome="lucide:x" :tamanho="14" :class="{ 'hidden group-hover:block': pendente }" />
+      <!-- A classe fica fora do ícone, que tem o próprio `display`. -->
+      <span :class="{ 'hidden group-hover:block': pendente }"><Icone nome="lucide:x" :tamanho="14" /></span>
     </button>
   </div>
 </template>

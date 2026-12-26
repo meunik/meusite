@@ -96,6 +96,7 @@ html[data-movimento="nenhum"] {
   --duracao-minimizar: 0ms;
   --duracao-maximizar: 0ms;
   --duracao-bloqueio: 0ms;
+  --duracao-carregando: 0ms;
   --escala-abrir: 1;
   --escala-minimizar: 1;
 }

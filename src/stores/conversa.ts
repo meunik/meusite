@@ -10,8 +10,11 @@ export interface AcaoFeita { acao: Acao; resultado: ResultadoDeAcao }
 /** `fala` é a que aparece na tela: a da resposta ou, se uma ação falhou, a da falha. */
 export interface Desfecho { resposta: Resposta; feitas: AcaoFeita[]; fala: Bloco[]; emTexto: string }
 
+/** Um arquivo que veio do VSCode já com o texto. */
+export interface Anexo { nome: string; texto: string }
+
 /** Uma mensagem do visitante e o que veio dela. */
-export interface Turno { id: number; texto: string; etapa: EtapaDoTurno; desfecho: Desfecho | null }
+export interface Turno { id: number; texto: string; etapa: EtapaDoTurno; desfecho: Desfecho | null; anexo?: Anexo }
 
 type Historico = NonNullable<ContextoDoChat['historico']>
 
@@ -36,10 +39,11 @@ export const useConversaStore = defineStore('conversa', () => {
   }
 
   /** Põe no fim da fila. `aVista`: quem digitou vê a mensagem na hora, depois das que já esperavam. */
-  function enfileirar(texto: string, aVista: boolean): Turno {
-    const turno = reactive<Turno>({ id: ++ultimoId, texto, etapa: 'esperando', desfecho: null })
+  function enfileirar(texto: string, aVista: boolean, anexo?: Anexo): Turno {
+    const turno = reactive<Turno>({ id: ++ultimoId, texto, etapa: 'esperando', desfecho: null, anexo })
     fila.value.push(turno)
-    if (enviadas.value.at(-1) !== texto) enviadas.value.push(texto)
+    // A mensagem de um anexo não é para reenviar: sem ele, ela pediria outro arquivo.
+    if (!anexo && enviadas.value.at(-1) !== texto) enviadas.value.push(texto)
     if (aVista) fila.value.forEach(mostrar)
     return turno
   }

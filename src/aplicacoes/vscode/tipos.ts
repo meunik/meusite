@@ -15,8 +15,10 @@ export interface ItemDaArvore {
   editavel?: boolean
   /** Nome do repositório no GitHub (`Repo.nome`); o conteúdo é o README dele. */
   repo?: string
-  /** `rascunho`: novo, ainda sem salvar, fora da árvore. `salvo`: está no servidor e dura 24 horas; o caminho é o nome. */
+  /** `rascunho`: novo, ainda sem salvar, fora da árvore. `salvo`: está no servidor, dura 24 horas e é o mesmo para todos. */
   origem?: 'rascunho' | 'salvo'
+  /** Só com `origem`: a pasta em que o arquivo mora ou, no rascunho, para onde ele vai. */
+  pasta?: string
 }
 
 export interface Aba {

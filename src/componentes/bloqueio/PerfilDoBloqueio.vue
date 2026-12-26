@@ -3,10 +3,10 @@ import { computed } from 'vue'
 import FotoDoMarcos from '@/componentes/perfil/FotoDoMarcos.vue'
 import ListaDeRedes from '@/componentes/perfil/ListaDeRedes.vue'
 import ListaDeTecnologias from '@/componentes/perfil/ListaDeTecnologias.vue'
+import TempoDeProfissao from '@/componentes/perfil/TempoDeProfissao.vue'
 import { useAmbiente } from '@/composables/useAmbiente'
 import { usePele } from '@/composables/usePele'
 import { DADOS } from '@/dados'
-import TempoDeProfissao from './TempoDeProfissao.vue'
 
 /** `lado`: foto à esquerda do texto; `centro`: empilhado; `cartao`: empilhado sobre fundo próprio, com a foto saindo por cima. */
 const { disposicao } = defineProps<{ disposicao: 'lado' | 'centro' | 'cartao' }>()
@@ -35,8 +35,8 @@ const centrado = computed(() => ['justify-center', disposicao === 'lado' && 'md:
         <h1 class="text-[2.5rem] leading-tight tracking-tight text-inherit md:text-[4rem]">{{ pessoa.nome }}</h1>
         <p class="text-medio text-destaque-claro md:text-grande claro:text-destaque-escuro">{{ pessoa.cargo }}</p>
       </div>
-      <TempoDeProfissao v-if="pele.celular" />
-      <ListaDeTecnologias v-else :icones="stacks" :so-icones="ehCelular" :tamanho="26" class="mx-auto max-w-80 md:max-w-2xl" :class="centrado" />
+      <TempoDeProfissao :class="[centrado, pele.celular ? 'text-mini opacity-75' : 'text-corpo md:text-medio']" />
+      <ListaDeTecnologias v-if="!pele.celular" :icones="stacks" :so-icones="ehCelular" :tamanho="26" class="mx-auto max-w-80 md:max-w-2xl" :class="centrado" />
       <ListaDeRedes :so-icones="ehCelular" :class="centrado" />
     </div>
   </div>

@@ -69,6 +69,8 @@ const saida = computed(() => {
 
 <style scoped>
 .chegada { animation: chegar var(--duracao-bloqueio) var(--ease-entrada) backwards; }
+/* A abertura ainda cobre tudo: o relógio e o perfil esperam para chegar enquanto ela sai. */
+:global(html[data-abertura="aberta"] .chegada) { animation-play-state: paused; }
 @keyframes chegar {
   from { opacity: 0; transform: translateY(16px); }
 }
