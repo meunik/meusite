@@ -34,7 +34,6 @@
         "icone": "lucide:ambulance",
         "papel": "Reescrita da interface",
         "periodo": "2026",
-        "situacao": "Em desenvolvimento",
         "descricao": "Cuida do pedido de ambulância de urgência de ponta a ponta: solicitação, regulação, liberação e acompanhamento.",
         "atuacao": "Conduzo a reescrita da interface, com conversa entre as equipes, mapa da rota, permissões por perfil e atualização em tempo real.",
         "tecnologias": ["devicon:vuejs", "devicon:tailwindcss"]
@@ -44,7 +43,6 @@
         "icone": "lucide:calendar-clock",
         "papel": "Criação da interface",
         "periodo": "2026",
-        "situacao": "Em desenvolvimento",
         "descricao": "As unidades de saúde pedem o transporte agendado de pacientes, e a regulação autoriza ou nega.",
         "atuacao": "Criei a interface: formulário que muda conforme o tipo de transferência, tela de avaliação, integração com o backend e testes automatizados.",
         "tecnologias": ["devicon:vuejs", "devicon:tailwindcss"]
@@ -99,7 +97,6 @@
         "icone": "lucide:bed",
         "papel": "Manutenção e reescrita",
         "periodo": "2024 a 2026",
-        "situacao": "Nova versão em desenvolvimento",
         "descricao": "As unidades da Atenção Primária pedem a internação de pacientes e trocam mensagens com a regulação até a finalização.",
         "atuacao": "Mantive a primeira versão e reescrevi a interface na nova: listagem com filtros, mensagens em formato de conversa e anexos por arrastar e soltar.",
         "tecnologias": ["devicon:vuejs", "devicon:tailwindcss", "devicon:bootstrap"]
@@ -255,7 +252,6 @@
         "icone": "lucide:stamp",
         "papel": "Criação",
         "periodo": "2026",
-        "situacao": "Em homologação",
         "descricao": "Acompanha cada ato do cartório, da elaboração ao acervo, com anexos, conversa entre a equipe e auditoria.",
         "atuacao": "Desenvolvi o sistema: fluxo dos atos, permissões, atualização em tempo real, criptografia dos anexos e testes automatizados.",
         "tecnologias": ["devicon:laravel", "devicon:vuejs", "devicon:typescript", "devicon:tailwindcss", "devicon:mysql", "devicon:docker"]
