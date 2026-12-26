@@ -209,7 +209,7 @@ A memória vale enquanto a janela está aberta; `/limpar` a apaga.
 
 ## Abertura
 
-O `ferramentas/plugin-abertura.ts` põe o conteúdo de `src/abertura/` dentro do `index.html`, com as cores de `estilos/temas/`: o desenho aparece antes de qualquer outro arquivo chegar. O site baixa e se monta por baixo. A abertura fica pelo menos 2,8 s na tela e leva 1,5 s para sair (`MINIMO` e `SAIDA` em `abertura.ts`; a saída também está em `abertura.css`).
+O `ferramentas/plugin-abertura.ts` põe o conteúdo de `src/abertura/` dentro do `index.html`, com as cores de `estilos/temas/` e os papéis de parede de `estilos/papeis.css`: o desenho aparece antes de qualquer outro arquivo chegar, sobre o papel que o visitante escolheu. O site baixa e se monta por baixo. A abertura fica pelo menos 2,8 s na tela e leva 1,5 s para sair (`MINIMO` e `SAIDA` em `abertura.ts`; a saída também está em `abertura.css`).
 
 Espaço, ou um toque no convite, começa o minigame. Com ele em andamento a página não entra sozinha: espera o Enter ou o botão. A regra do jogo está em `jogo.ts`, sem tela, e o recorde fica no navegador do visitante. Os carregamentos de dentro das janelas (`Carregando.vue`) usam o mesmo `personagem.svg`, sem o jogo.
 

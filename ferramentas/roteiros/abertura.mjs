@@ -23,7 +23,7 @@ export default async (pagina) => {
   const celular = await avaliar(() => matchMedia('(pointer: coarse)').matches)
   const recomecar = async () => {
     await avaliar(() => { document.documentElement.dataset.velha = '1'; location.reload() })
-    await esperar(() => !document.documentElement.dataset.velha && document.querySelector('#abertura[data-pode-jogar]'), { prazo: 15_000 })
+    await esperar(() => document.documentElement?.dataset.abertura && !document.documentElement.dataset.velha && document.querySelector('#abertura[data-pode-jogar]'), { prazo: 15_000 })
   }
 
   // Sozinha: entra, espera e sai devagar.

@@ -21,8 +21,12 @@ html:is([data-abertura="aberta"], [data-abertura="saindo"]) #abertura { display:
 }
 #abertura *, #abertura *::before { box-sizing: border-box; margin: 0; }
 
+/* O papel de parede do visitante, com o mesmo tratamento da tela de bloqueio (`TelaDeBloqueio.vue`): na saída ele não muda. */
+.ab-fundo { position: absolute; inset: 0; overflow: hidden; scale: 1.02; filter: blur(2px); animation: ab-chegar 1600ms var(--ab-suave) backwards; }
+.ab-fundo::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--papel-1) 20%, transparent); }
+
 /* Entra devagar; na saída a cena some primeiro e só depois o fundo se abre. */
-.ab-palco { width: 100%; animation: ab-chegar 1200ms var(--ab-suave) backwards; transition: opacity 700ms var(--ab-suave); }
+.ab-palco { position: relative; width: 100%; color: var(--texto-sobre-papel); text-shadow: 0 1px 3px var(--papel-1), 0 0 8px var(--papel-1); animation: ab-chegar 1200ms var(--ab-suave) backwards; transition: opacity 700ms var(--ab-suave); }
 @keyframes ab-chegar { from { opacity: 0; } }
 html[data-abertura="saindo"] #abertura { opacity: 0; transition-delay: 500ms; pointer-events: none; }
 html[data-abertura="saindo"] .ab-palco { opacity: 0; }
@@ -59,7 +63,7 @@ html[data-abertura="saindo"] .ab-palco { opacity: 0; }
 
 .ab-placar { height: 40px; text-align: center; opacity: 0; transition: opacity 700ms var(--ab-suave); font-variant-numeric: tabular-nums; }
 .ab-placar strong { font-size: 28px; line-height: 40px; font-weight: 600; }
-.ab-placar span { color: var(--texto-secundario); margin-left: 8px !important; }
+.ab-placar span { margin-left: 8px !important; }
 #abertura:is([data-jogo="jogando"], [data-jogo="fim"]) .ab-placar { opacity: 1; }
 
 /* Os três ocupam o mesmo lugar, sem empurrar a cena: um some, e só então o outro aparece. */
@@ -69,7 +73,6 @@ html[data-abertura="saindo"] .ab-palco { opacity: 0; }
 #abertura[data-jogo="jogando"]:not([data-pronta]) .ab-carregando,
 #abertura[data-jogo="jogando"][data-pronta] .ab-fim,
 #abertura:is([data-jogo="fim"], [data-jogo="falha"]) .ab-fim { opacity: 1; visibility: visible; transition: opacity 600ms var(--ab-suave) 300ms, visibility 0s 300ms; }
-.ab-carregando, .ab-convite { color: var(--texto-secundario); }
 .ab-fim { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
 #abertura:not([data-jogo="fim"]) [data-ab="de-novo"],
 #abertura:not([data-pronta]) [data-ab="entrar"],
@@ -80,19 +83,21 @@ html[data-abertura="saindo"] .ab-palco { opacity: 0; }
   padding: 0 16px;
   border: 0;
   border-radius: 8px;
-  background: color-mix(in srgb, var(--texto-principal) 12%, transparent);
-  color: var(--texto-principal);
+  background: color-mix(in srgb, var(--texto-principal) 14%, var(--papel-1));
+  color: var(--texto-sobre-papel);
+  text-shadow: none;
   font: inherit;
   cursor: pointer;
 }
-#abertura button:hover { background: color-mix(in srgb, var(--texto-principal) 20%, transparent); }
-#abertura button.ab-convite { background: none; }
+#abertura button:hover { background: color-mix(in srgb, var(--texto-principal) 22%, var(--papel-1)); }
+#abertura button.ab-convite { background: none; text-shadow: inherit; }
 #abertura button:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
 #abertura kbd {
   margin: 0 4px;
   padding: 2px 8px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--texto-principal) 16%, transparent);
+  background: color-mix(in srgb, var(--texto-principal) 28%, var(--papel-1));
+  text-shadow: none;
   font: 600 12px/1.5 inherit;
   font-family: inherit;
 }
