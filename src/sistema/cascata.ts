@@ -13,6 +13,7 @@ const COLUNA_DE_ICONES = 112
 /** Se poupar os ícones deixar as janelas mais estreitas que isto, melhor cobri-los. */
 const LARGURA_CONFORTAVEL = 640
 const PARTE_DA_LARGURA = 0.78
+const PARTE_DA_LARGURA_LARGA = 0.9
 const PARTE_DA_ALTURA = 0.82
 const PARTE_DA_ALTURA_AMPLA = 0.95
 /** Abaixo disto nenhum canto deixa à mostra um pedaço útil da janela em foco. */
@@ -42,11 +43,12 @@ function medirCascata(area: Area, icones: LadoDosIcones) {
 }
 
 /** O tamanho do registro, até onde a área deixa. */
-function tamanhoInicial(area: Area, app: DefinicaoApp, larguraMaxima: number): Area {
+function tamanhoInicial(area: Area, app: DefinicaoApp, { inicio, fim, larguraMaxima }: ReturnType<typeof medirCascata>): Area {
   const minimo = minimoQueCabe(minimoDe(app), area)
   const parteDaAltura = app.ampla ? PARTE_DA_ALTURA_AMPLA : PARTE_DA_ALTURA
+  const teto = app.larga ? Math.max(larguraMaxima, Math.min(area.largura * PARTE_DA_LARGURA_LARGA, fim - inicio)) : larguraMaxima
   return {
-    largura: Math.round(Math.max(minimo.largura, Math.min(app.largura, larguraMaxima))),
+    largura: Math.round(Math.max(minimo.largura, Math.min(app.largura, teto))),
     altura: Math.round(Math.max(minimo.altura, Math.min(app.altura, area.altura * parteDaAltura)))
   }
 }
@@ -69,8 +71,9 @@ export function posicaoInicial(
   area: Area, app: DefinicaoApp, abertas: number, icones: LadoDosIcones = 'esquerda'
 ): Geometria {
   if (!area.largura || !area.altura) return { x: 0, y: 0, largura: app.largura, altura: app.altura }
-  const { passos, voltas, inicio, fim, larguraMaxima } = medirCascata(area, icones)
-  const tamanho = tamanhoInicial(area, app, larguraMaxima)
+  const medidas = medirCascata(area, icones)
+  const { passos, voltas, inicio, fim } = medidas
+  const tamanho = tamanhoInicial(area, app, medidas)
   if (abertas === 0) {
     const x = limitar((area.largura - tamanho.largura) / 2, inicio, Math.max(inicio, fim - tamanho.largura))
     return porDentro(area, x, (area.altura - tamanho.altura) / 2, tamanho)
@@ -103,8 +106,9 @@ export function escolherCanto(area: Area, app: DefinicaoApp, foco: Geometria, ic
 export function posicaoNoCanto(
   area: Area, app: DefinicaoApp, canto: Canto, presentes: readonly Geometria[], icones: LadoDosIcones
 ): Geometria {
-  const { passos, voltas, inicio, fim, larguraMaxima } = medirCascata(area, icones)
-  const tamanho = tamanhoInicial(area, app, larguraMaxima)
+  const medidas = medirCascata(area, icones)
+  const { passos, voltas, inicio, fim } = medidas
+  const tamanho = tamanhoInicial(area, app, medidas)
   const aDireita = canto.endsWith('direita')
   const descida = (passos - 1) * PASSO
   const topo = canto.startsWith('pe') ? Math.max(MARGEM, area.altura - MARGEM - tamanho.altura - descida) : MARGEM

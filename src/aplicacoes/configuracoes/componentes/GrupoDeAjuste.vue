@@ -26,7 +26,7 @@ const dentro = computed(() => ajustes.value.grupo === 'titulo-dentro')
 
 <template>
   <div class="rolagem relative min-h-0 flex-1 p-4 @min-[640px]:px-6">
-    <div class="mx-auto flex max-w-270 flex-col gap-5">
+    <div class="mx-auto flex max-w-350 flex-col gap-5">
       <TelaAtual v-if="ajustes.comTelaAtual" />
 
       <section :aria-label="titulo" class="flex flex-col gap-2" :class="{ 'gap-4 rounded-medio bg-cartao p-4': dentro }">

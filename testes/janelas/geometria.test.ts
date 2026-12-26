@@ -48,6 +48,13 @@ describe('posição inicial', () => {
     expect(posicaoInicial({ largura: 1920, altura: 1032 }, aplicacoes[2], 0)).toMatchObject({ largura: 1200, altura: 980 })
     expect(posicaoInicial({ largura: 1440, altura: 852 }, aplicacoes[2], 0)).toMatchObject({ altura: 809 })
   })
+  it('a larga (Configurações) passa dos 78%, sem cobrir os ícones', () => {
+    const larga = { ...aplicacoes[2], largura: 1560, larga: true }
+    expect(posicaoInicial({ largura: 2560, altura: 1032 }, larga, 0)).toMatchObject({ largura: 1560, x: 500 })
+    expect(posicaoInicial({ largura: 1920, altura: 1032 }, larga, 0)).toMatchObject({ largura: 1560, x: 180 })
+    expect(posicaoInicial({ largura: 1440, altura: 852 }, larga, 0)).toMatchObject({ largura: 1296, x: 112 })
+    expect(posicaoInicial({ largura: 1366, altura: 720 }, larga, 0).x).toBeGreaterThanOrEqual(112)
+  })
   it('poupa a coluna de ícones, do lado da pele, quando cabe', () => {
     expect(posicaoInicial(area, aplicacoes[3], 1).x).toBe(112)
     expect(posicaoInicial(area, aplicacoes[3], 1, 'direita').x).toBe(16)

@@ -38,7 +38,7 @@ watch(() => args, irParaDestaque, { flush: 'post' })
     data-foco-inicial
     class="rolagem relative min-h-0 flex-1 p-4 focus-visible:-outline-offset-2 @xl:p-6"
   >
-    <div class="mx-auto flex max-w-270 flex-col gap-6">
+    <div class="mx-auto flex max-w-350 flex-col gap-6">
       <Secao v-for="grupo in grupos" :key="grupo.item" :titulo="grupo.titulo" :data-item="grupo.item">
         <ul class="grid grid-cols-1 gap-3" :class="COLUNAS[grupo.colunas]">
           <CartaoDePeca

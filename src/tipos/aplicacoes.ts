@@ -15,6 +15,8 @@ export interface DefinicaoApp {
   alturaMinima: number
   /** Nasce quase da altura da área, em vez de deixar a folga das outras. Padrão false. */
   ampla?: boolean
+  /** Pode nascer com até 90% da largura da área, sem cobrir os ícones, em vez dos 78% das outras. Padrão false. */
+  larga?: boolean
   /** `sobreposto`: a aplicação vai até o alto da janela e a barra de título fica por cima dela, sem fundo. */
   cabecalho?: 'sobreposto'
   /** Precisa de toda a altura (conversa, editor, site): no celular o título é sempre o pequeno. */

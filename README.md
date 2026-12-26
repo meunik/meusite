@@ -150,7 +150,7 @@ defineProps<{ args: ArgsApp }>()
 </template>
 ```
 
-Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `ampla`, `fixoNaBarra`, `naArea`, `noMenu`, `cabecalho`, `dentroDe`. Com `dentroDe: 'configuracoes'` ela vira uma página de Configurações, como Meu Setup e Projetos: mantém ícone, link e nome no chat, mas não tem janela própria nem lugar na barra. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
+Nenhuma lista precisa ser editada: ícone, menu e `?abrir=notas&notas.texto=oi` já funcionam. Opcionais no registro: `apelidos`, `ampla`, `larga`, `fixoNaBarra`, `naArea`, `noMenu`, `cabecalho`, `dentroDe`. Com `dentroDe: 'configuracoes'` ela vira uma página de Configurações, como Meu Setup e Projetos: mantém ícone, link e nome no chat, mas não tem janela própria nem lugar na barra. Para o **chat** abrir pelo nome é preciso ensinar também o vocabulário do cérebro.
 
 ### Um papel de parede
 
