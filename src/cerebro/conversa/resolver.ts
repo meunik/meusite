@@ -17,6 +17,7 @@ import { mais } from './mais'
 import { noTexto } from './noTexto'
 import { ordem } from './ordem'
 import { pedidos } from './pedidos'
+import { pessoal } from './pessoal'
 import { posicao } from './posicao'
 import { memoriaViva } from './reviver'
 import { tecnologia } from './tecnologia'
@@ -26,7 +27,7 @@ import { valor } from './valor'
 export type { Continuacao } from './continuacao'
 
 /** A primeira que reconhecer a frase responde. Cada uma trata um tipo de marca de continuação. */
-const REGRAS: Regra[] = [link, pedidos, mais, formacao, uso, posicao, ordem, lugar, tecnologia, valor, aparelho, elipse, noTexto]
+const REGRAS: Regra[] = [link, pedidos, pessoal, mais, formacao, uso, posicao, ordem, lugar, tecnologia, valor, aparelho, elipse, noTexto]
 /** Dentro da mesma mensagem, o setup, a tecnologia e a folha já se leem juntos em `leitura/`: aqui só o que falta lá. */
 const REGRAS_NA_MENSAGEM: Regra[] = [posicao, ordem, lugar]
 const NENHUMA: Continuacao = { tipo: 'nenhuma' }

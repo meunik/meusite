@@ -9,6 +9,7 @@ import { LIMITE_CHAMADAS, chamada, curriculo, semInfo, verificar } from './chama
 import { empresasCitadas } from './empresas'
 import { SISTEMAS, lugarDeTrabalho, pecasDoSistema } from './lugares'
 import { lerOrdem } from './ordem'
+import { lerPessoal } from './pessoal'
 import { assuntoSemDados } from './semDados'
 import { atributosCitados, categoriasCitadas, itensDoSetup } from './setup/citados'
 import { lerSetup } from './setup/setup'
@@ -42,6 +43,8 @@ export function lerPergunta(c: Clausula): ChamadaInterna[] | null {
   const tecnologias = tecnologiasCitadas(c)
 
   if (tem(c, ['por que', 'porque', 'motivo', 'motivos']) && tem(c, ['contratar', 'contrato', 'contrataria'])) return [curriculo('resumo')]
+  const pessoal = lerPessoal(c)
+  if (pessoal) return pessoal
   const assunto = assuntoSemDados(c)
   if (assunto) return semInfo(assunto)
   if (tem(c, ['loja', 'lojas']) && tem(c, APLICACOES.concat(['publicou', 'publicado', 'publica']))) return verificar(['app store'])

@@ -80,7 +80,8 @@ const SEM_ASSUNTO = [
   'app_inexistente',
   'explicar_site',
   'listar_modelos',
-  'consultar_trabalho'
+  'consultar_trabalho',
+  'consultar_pessoal'
 ]
 
 export function assuntosDe({ ferramenta, parametros: p }: ChamadaInterna, feito: Feito): Assunto[] {

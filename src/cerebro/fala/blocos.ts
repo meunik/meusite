@@ -1,4 +1,4 @@
-import type { Bloco } from '@/tipos/cerebro'
+import type { Bloco, Imagem } from '@/tipos/cerebro'
 
 export const SUGESTOES = ['Quem é o Marcos?', 'Quais tecnologias ele usa?', 'Mostra o currículo', 'Como falo com ele?']
 
@@ -21,6 +21,10 @@ export function pares(itens: [string, string][]): Bloco {
 /** Mostrado como está: serve para texto de fora. */
 export function codigo(t: string, linguagem: string): Bloco {
   return { tipo: 'codigo', texto: t, linguagem }
+}
+
+export function imagem(foto: Omit<Imagem, 'tipo'>): Bloco {
+  return { tipo: 'imagem', ...foto }
 }
 
 export function link(rotulo: string, url: string): string {
@@ -52,6 +56,7 @@ export function falaEmTexto(fala: Bloco[]): string {
       if (bloco.tipo === 'lista') return bloco.itens.map((i) => `- ${textoPuro(i)}`).join('\n')
       if (bloco.tipo === 'pares') return bloco.itens.map((i) => `${textoPuro(i[0])}: ${textoPuro(i[1])}`).join('\n')
       if (bloco.tipo === 'codigo') return bloco.texto
+      if (bloco.tipo === 'imagem') return `Foto: ${bloco.descricao}`
       return textoPuro(bloco.texto)
     })
     .join('\n')

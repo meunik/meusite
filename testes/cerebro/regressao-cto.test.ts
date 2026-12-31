@@ -69,7 +69,7 @@ conferir(
   pares.flatMap((par) => [`ele já fez ${par}?`, `ele tem ${par}?`, `ele conhece ${par}?`]).map((c) => [c, (f) => (NEGA.test(f) ? 'negou' : null)])
 )
 
-const DE_FORA = ['aceita trabalho remoto?', 'está disponível para novas vagas?', 'ele tem autonomia financeira?', 'ele já fez migração de aves?', 'ele fez mestrado em saúde?', 'ele tem filhos?', 'o marcos tem 30 anos, né?']
+const DE_FORA = ['aceita trabalho remoto?', 'está disponível para novas vagas?', 'ele tem autonomia financeira?', 'ele já fez migração de aves?', 'ele fez mestrado em saúde?', 'ele tem irmãos?', 'o marcos tem 30 anos, né?']
 conferir('uma palavra em comum não vira assunto do currículo', DE_FORA.map((c) => [c, (f) => (NEGA.test(f) ? null : 'não disse que não sabe')]))
 
 /* ---------- C-3: a presença se decide no conjunto perguntado ---------- */
@@ -173,7 +173,7 @@ conferir('"tem link?" fora de projetos e aplicações não inventa endereço', [
 const falta = (f: string) => (/^Não tenho essa informação nos dados do Marcos/.test(f) ? null : 'não disse que falta')
 const naoAchou = (f: string) => (/^Não achei uma resposta para isso/.test(f) ? null : 'não disse que não achou')
 conferir('dado que não existe e resposta que não se achou são falas diferentes', [
-  ...['qual o salário dele?', 'quantos anos ele tem?', 'ele é casado?', 'ele tem filhos?', 'qual o cnpj da b2fly?'].map((c): [string, (f: string) => string | null] => [c, falta]),
+  ...['qual o salário dele?', 'quantos anos ele tem?', 'qual a religião dele?', 'ele tem irmãos?', 'qual o cnpj da b2fly?'].map((c): [string, (f: string) => string | null] => [c, falta]),
   ...['ele nunca trabalhou com docker, né? -> então ele não sabe?', 'me fala da spdm -> quantos hospitais?', 'me fala da spdm -> como ele fez isso?', 'quando ele começou?'].map(
     (c): [string, (f: string) => string | null] => [c, naoAchou]
   )

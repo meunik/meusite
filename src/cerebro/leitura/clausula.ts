@@ -7,7 +7,7 @@ import { mesclar } from './juntar'
 import { ehIntervalo, referenciaDuvidosa } from './ordem'
 import { lerPergunta } from './pergunta'
 import { lerPersonalizacao } from './personalizacao'
-import { assuntoSemDados } from './semDados'
+import { ehPessoal } from './pessoal'
 import { aparelhosCitados, atributosCitados, categoriasCitadas, citaPC } from './setup/citados'
 import { herdarDono } from './setup/heranca'
 import { ehTema } from './tema'
@@ -43,7 +43,7 @@ export function lerClausula(c: Clausula, contexto: ContextoCompleto): Resultado 
   if (impressao) return [impressao]
 
   // dado pessoal tem prioridade sobre ação: "me passa o telefone", "mostra a senha dele"
-  if (!tem(util, PEDIDO.imprimir) && !ehTema(util, contexto) && assuntoSemDados(util)) return lerPorPartes(util) || lerPergunta(util)
+  if (!tem(util, PEDIDO.imprimir) && !ehTema(util, contexto) && ehPessoal(util)) return lerPorPartes(util) || lerPergunta(util)
 
   const acao = lerAcao(util, contexto)
   if (acao) return Array.isArray(acao) && !acao.length ? [chamada('nao_entendi')] : acao

@@ -4,6 +4,9 @@ import type { ListaDeRepositorios } from './github'
 
 export interface Chamada { ferramenta: string; parametros: Record<string, unknown> }
 
+/** Só imagem publicada com a página, com o tamanho dela: o lugar fica guardado enquanto carrega. */
+export interface Imagem { tipo: 'imagem'; endereco: string; descricao: string; largura: number; altura: number }
+
 /** Todo texto de bloco é markdown em linha, menos o de `codigo`; nunca HTML. */
 export type Bloco =
   | { tipo: 'texto' | 'titulo'; texto: string }
@@ -11,6 +14,7 @@ export type Bloco =
   | { tipo: 'pares'; itens: [string, string][] }
   /** Texto cru, de fora: aparece como está, sem marcação. `linguagem` só dá a cor. */
   | { tipo: 'codigo'; texto: string; linguagem: string }
+  | Imagem
 
 export type Acao =
   | { tipo: 'abrir'; app: string; args?: ArgsApp; rotulo: string }

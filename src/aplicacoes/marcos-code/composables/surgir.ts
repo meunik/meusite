@@ -23,7 +23,7 @@ export function surgir(fala: HTMLElement, aoAndar: () => void): TextoSurgindo {
     trechos.push({ no, texto: no.data, inicio: total })
     total += no.data.length
   }
-  const itens = [...fala.querySelectorAll<HTMLElement>('h3, p, li, dt, dd')]
+  const itens = [...fala.querySelectorAll<HTMLElement>('h3, p, li, dt, dd, figure')]
   itens.forEach((item) => { item.hidden = true })
   trechos.forEach(({ no }) => { no.data = '' })
 

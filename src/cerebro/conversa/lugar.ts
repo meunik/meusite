@@ -1,5 +1,5 @@
 import type { Frase, Regra } from './continuacao'
-import { assuntoSemDados } from '../leitura/semDados'
+import { ehPessoal } from '../leitura/pessoal'
 import { empresasCitadas } from '../leitura/empresas'
 import { tecnologiasCitadas } from '../leitura/tecnologias'
 import { LIMITE_CHAMADAS, chamada, curriculo } from '../leitura/chamadas'
@@ -80,7 +80,7 @@ const noLugar: Regra = (f) => {
   const topico = aspectoDe(c)
   const dito = EMPREGO_DITO.test(c.frase) || (LA.test(c.frase) && !LA_SOLTO.test(c.frase))
   const pronome = !dito && /(^| )(nel[ea]|nisso)( |$)/.test(c.frase) && memoria.foco === 'emprego'
-  if (topico !== 'chefia' && topico !== 'periodo' && assuntoSemDados(c)) return null
+  if (topico !== 'chefia' && topico !== 'periodo' && ehPessoal(c)) return null
   if (!dito && !pronome) {
     const nomes = semLugar(f, topico)
     return nomes && falarDeEmprego(nomes, topico)

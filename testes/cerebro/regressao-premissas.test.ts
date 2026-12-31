@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { it } from 'vitest'
 import { DADOS } from '@/dados'
 import { PREMISSAS } from './frases'
-import { CONFIRMA, Cerebro, type Pedido, abrir, app, c, cv, falar, hab, janelas, sem, semHtml, semRotulo, setup } from './apoio'
+import { CONFIRMA, Cerebro, type Pedido, abrir, app, c, cv, falar, hab, janelas, pessoal, sem, semHtml, semRotulo, setup } from './apoio'
 
 for (const [frase, contem, naoContem = []] of PREMISSAS) {
   it(`premissa: ${frase}`, async () => {
@@ -25,7 +25,7 @@ for (const [frase, inicio] of [
   ['ele tem experiência com python?', 'Sim, Python'],
   ['você sabe usar git?', 'Sim, Git'],
   ['ele sabe linux?', 'Sim, Linux'],
-  ['ele é casado? ele usa docker?', 'Não tenho'],
+  ['ele é casado? ele usa docker?', 'O Marcos é casado'],
   ['ele usa php na spdm?', 'Sim, PHP'],
   ['ele trabalhou com lumen na b2fly?', 'Sim, Lumen'],
   ['ele usou typescript no 22º ofício?', 'Sim, TypeScript'],
@@ -76,7 +76,7 @@ const MEDIOS: [frase: string, chamadas: Pedido[], contem: string[], naoContem?: 
   ['where does he work?', [cv('emprego_atual')], ['SPDM']],
   ['how old is he?', [sem('idade')], ['Não tenho']],
   ['does he speak english?', [cv('idiomas')], ['Intermediário']],
-  ['is he married?', [sem('estado_civil')], ['Não tenho']]
+  ['is he married?', [pessoal('estado_civil')], ['O Marcos é casado']]
 ]
 
 for (const [frase, chamadas, contem, naoContem = []] of MEDIOS) {

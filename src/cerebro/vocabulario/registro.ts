@@ -24,7 +24,8 @@ const SECOES = [
   'conversa',
   'situacoes',
   'fundos',
-  'projetos'
+  'projetos',
+  'pessoal'
 ] as const
 type Secao = (typeof SECOES)[number]
 

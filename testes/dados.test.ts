@@ -7,7 +7,7 @@ import { nomeDaTecnologia } from '@/dados/tecnologias'
 /** O que a tela e o chat precisam: 'texto', 'texto?' (pode faltar ou ficar vazio); [item] é lista com ao menos um. */
 type Formato = string | [Formato] | { [chave: string]: Formato }
 
-const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes' | 'trabalhos', Formato> = {
+const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes' | 'trabalhos' | 'pessoal', Formato> = {
   curriculo: {
     informacoesPessoais: { nome: 'texto', sobreNome: 'texto', cargo: 'texto', email: 'texto', foto: 'texto', resumo: 'texto' },
     links: [{ tipo: 'texto', titulo: 'texto', url: 'texto?', icone: 'texto?' }],
@@ -30,7 +30,8 @@ const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes' | 'trabalhos', Forma
   trabalhos: [{
     empresa: 'texto',
     projetos: [{ nome: 'texto', icone: 'texto', papel: 'texto', periodo: 'texto', situacao: 'texto?', descricao: 'texto', atuacao: 'texto', tecnologias: ['texto'] }]
-  }]
+  }],
+  pessoal: { estadoCivil: 'texto', filhos: 'texto', pets: 'texto', foto: { endereco: 'texto', descricao: 'texto' } }
 }
 
 /** Lista os campos fora do formato, com o caminho de cada um. */
@@ -48,7 +49,7 @@ function problemas(valor: unknown, formato: Formato, onde: string): string[] {
 }
 
 describe('DADOS', () => {
-  it.each(['curriculo', 'setup', 'aplicacoes', 'trabalhos'] as const)('%s tem o formato que a tela e o chat esperam', (nome) => {
+  it.each(['curriculo', 'setup', 'aplicacoes', 'trabalhos', 'pessoal'] as const)('%s tem o formato que a tela e o chat esperam', (nome) => {
     expect(problemas(DADOS[nome], FORMATOS[nome], nome)).toEqual([])
   })
 

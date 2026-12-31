@@ -80,6 +80,7 @@ export function juntarPremissas(clausulas: Clausula[], resultados: Resultado[]):
     const afirma = r.some(
       (ch) =>
         ch.ferramenta === 'sem_informacao' ||
+        ch.ferramenta === 'consultar_pessoal' ||
         ch.ferramenta === 'sobre_assistente' ||
         ch.ferramenta === 'consultar_curriculo' ||
         ch.ferramenta === 'consultar_setup' ||

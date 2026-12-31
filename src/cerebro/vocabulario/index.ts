@@ -14,6 +14,7 @@ import '../conhecimento/aparelhos'
 import '../conhecimento/atributos'
 import './comuns'
 import './frases'
+import './pessoal'
 import { listarVocabulario } from './registro'
 
 /** Quem corrige digitação importa daqui: é o que garante que todas as seções já foram lidas. */

@@ -5,7 +5,7 @@ import { ATRIBUTOS } from '../conhecimento/atributos'
 import { MARCAS } from '../conhecimento/marcas'
 import { empresasCitadas } from '../leitura/empresas'
 import { pedirSetup } from '../leitura/chamadas'
-import { assuntoSemDados } from '../leitura/semDados'
+import { ehPessoal } from '../leitura/pessoal'
 import { aparelhosCitados, atributosCitados, categoriasCitadas, citaPC } from '../leitura/setup/citados'
 import { tecnologiasCitadas } from '../leitura/tecnologias'
 import { clausula, tem } from '../texto/clausulas'
@@ -35,7 +35,7 @@ function valorConhecido(c: Clausula): boolean {
  * mesmo que a palavra exista no nome de outra peça. */
 export const valor: Regra = ({ c, memoria, texto }) => {
   const lembrada = emFoco(memoria, 'setup')
-  if (!lembrada || empresasCitadas(c).length || tecnologiasCitadas(c).length || citaPC(c) || assuntoSemDados(c)) return null
+  if (!lembrada || empresasCitadas(c).length || tecnologiasCitadas(c).length || citaPC(c) || ehPessoal(c)) return null
   // em "é da samsung?" a marca é um palpite sobre o item, e não o nome de outro aparelho
   const dito = c.frase.match(AFIRMA)
   const semMarca = dito ? clausula(c.palavras.filter((p) => !OUTRAS_MARCAS.includes(p.n))) : c

@@ -172,6 +172,8 @@ A tela de Projetos junta os `projetos` do currículo com as aplicações. Aplica
 
 Os **projetos de trabalho** ficam em `trabalhos.json`, por empresa. São sistemas de clientes e empregadores: só o que cada um faz e onde o Marcos atuou, sem link, imagem, endereço nem nome de pessoas (o teste barra endereço). `papel` diz o tamanho da participação, e `situacao` só marca o que é protótipo. Aparecem na tela de Projetos e no chat, e não no currículo nem na impressão.
 
+A **vida pessoal** (casamento, filhos, gato e a foto) fica em `pessoal.json`, e só o chat usa. Cada fato completa a frase "O Marcos ...". A foto é `src/dados/imagens/esposa-e-gato.webp`; ao trocar, acerte a largura e a altura no JSON.
+
 O teste aponta campo obrigatório vazio ou fora do formato e ícone que não exista nos conjuntos. Ele também pergunta ao chat sobre cada nome que está nos dados. Os testes de `testes/cerebro/` usam uma foto fixa dos dados (`testes/cerebro/fatos/`), que não precisa acompanhar as mudanças.
 
 ## Os arquivos de 24 horas

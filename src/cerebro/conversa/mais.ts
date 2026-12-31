@@ -57,6 +57,7 @@ function semFoco(memoria: MemoriaInterna, doMarcos: boolean): Continuacao {
 export const mais: Regra = ({ c, memoria }) => {
   const pedido = MAIS.test(c.frase) || OUTRAS.test(c.frase)
   if (!pedido) return null
+  if (memoria.ultima?.ferramenta === 'consultar_pessoal') return resolvida('Tem mais detalhes?', chamada('nada_mais', { sobre: 'geral' }))
   // a última resposta não tinha assunto próprio ("quem é ele?"): é dela que se quer mais
   const daUltima = memoria.foco && memoria.porFamilia[memoria.foco]?.turno === memoria.turno
   const apresentacao = memoria.ultima?.ferramenta === 'consultar_curriculo' && !daUltima && ['quem', 'resumo'].includes(String(memoria.ultima.parametros.topico))

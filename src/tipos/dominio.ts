@@ -189,6 +189,16 @@ export interface TrabalhosDaEmpresa {
   projetos: Trabalho[]
 }
 
+/* --------------------------- Vida pessoal ---------------------------- */
+
+/** Só o chat usa. Cada fato completa a frase "O Marcos ...". */
+export interface VidaPessoal {
+  estadoCivil: string
+  filhos: string
+  pets: string
+  foto: { endereco: string; descricao: string; largura: number; altura: number }
+}
+
 /* ------------------------------- DADOS ------------------------------- */
 
 export interface LayoutDeImpressao {
@@ -208,6 +218,7 @@ export interface Dados {
   readonly setup: Setup
   readonly aplicacoes: AplicacaoPublicada[]
   readonly trabalhos: TrabalhosDaEmpresa[]
+  readonly pessoal: VidaPessoal
   readonly layoutsImpressao: LayoutDeImpressao[]
   readonly layoutPadrao: string
   readonly secoesCurriculo: SecaoDoCurriculo[]

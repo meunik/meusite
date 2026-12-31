@@ -3,6 +3,7 @@ import type { Experiencia } from '@/tipos/dominio'
 import type { ListaDeRepositorios } from '@/tipos/github'
 import type { RetratoDeJanela } from '@/tipos/sistema'
 import type { ParametrosDeConversa } from './catalogo/conversa'
+import type { ParametrosPessoais } from './catalogo/pessoal'
 import type { ParametrosDeSituacao } from './catalogo/situacoes'
 
 /** Tipos internos do cérebro. O que sai daqui para fora está em `@/tipos/cerebro`. */
@@ -34,7 +35,8 @@ export type Operacao = 'fechar' | 'minimizar' | 'maximizar' | 'restaurar'
 
 /** Todos os parâmetros do catálogo. Quem diz quais valem em cada ferramenta é o esquema dela. */
 export type Parametros = ParametrosDeConversa &
-  ParametrosDeSituacao & {
+  ParametrosDeSituacao &
+  ParametrosPessoais & {
     topico?: string
     empresa?: string
     ordem?: Ordem

@@ -52,6 +52,13 @@ export function mesclar(lista: ChamadaInterna[]): ChamadaInterna[] {
       setup.parametros = { ...setup.parametros, atributos: unicos(juntas(setup, ch, 'atributos')) }
       return
     }
+    // "é casado e tem filhos?": uma resposta e uma foto só
+    const pessoal = ch.ferramenta === 'consultar_pessoal' && saida.find((s) => s.ferramenta === ch.ferramenta)
+    if (pessoal) {
+      const assuntos = unicos([...(pessoal.parametros.assuntos ?? []), ...(ch.parametros.assuntos ?? [])])
+      pessoal.parametros = pessoal.parametros.detalhe || ch.parametros.detalhe ? { assuntos, detalhe: true } : { assuntos }
+      return
+    }
     const repetida = saida.some((s) => JSON.stringify(s) === JSON.stringify(ch))
     if (!repetida) saida.push(ch)
   })

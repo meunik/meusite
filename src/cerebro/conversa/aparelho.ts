@@ -6,7 +6,7 @@ import { PALAVRAS_ATRIBUTO } from '../conhecimento/atributos'
 import { empresasCitadas } from '../leitura/empresas'
 import { tecnologiasCitadas } from '../leitura/tecnologias'
 import { chamada, pedirSetup } from '../leitura/chamadas'
-import { assuntoSemDados } from '../leitura/semDados'
+import { ehPessoal } from '../leitura/pessoal'
 import { aparelhosCitados, atributosCitados, categoriasCitadas, citaPC, registrosCitados } from '../leitura/setup/citados'
 import { clausula, semVazias, tem } from '../texto/clausulas'
 import { juntarLista, unicos } from '../texto/listas'
@@ -61,7 +61,7 @@ export const aparelho: Regra = ({ c, memoria, texto }) => {
   if (!lembrada || empresasCitadas(c).length) return null
   if (tecnologiasCitadas(c).some((t) => t !== 'macos' || !aparelhosCitados(c).length)) return null
   if (aparelhosCitados(c).length || citaPC(c)) return noutroAparelho(c, lembrada)
-  if (assuntoSemDados(c)) return null
+  if (ehPessoal(c)) return null
   const categorias = categoriasCitadas(c)
   const [unico, ...outros] = registrosDe(lembrada.entidades)
   const doAparelho = unico && !outros.length && unico.item === 'outros'

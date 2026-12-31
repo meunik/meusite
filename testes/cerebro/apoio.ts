@@ -31,6 +31,7 @@ export const cv = (topico: string, empresa?: string) => c('consultar_curriculo',
 export const hab = (termo: string) => c('verificar_habilidade', { termo })
 export const setup = (...itens: string[]) => c('consultar_setup', { itens })
 export const sem = (assunto: string) => c('sem_informacao', { assunto })
+export const pessoal = (...assuntos: string[]) => c('consultar_pessoal', { assuntos })
 export const app = (id: string, arquivo?: string) => c('abrir_app', arquivo ? { app: id, arquivo } : { app: id })
 export const ordem = (qual: Ordem, empresa?: string) =>
   c('consultar_curriculo', empresa ? { topico: 'experiencia', ordem: qual, empresa } : { topico: 'experiencia', ordem: qual })

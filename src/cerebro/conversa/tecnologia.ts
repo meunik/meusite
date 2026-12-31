@@ -2,7 +2,7 @@ import type { Ressalva } from '../tipos'
 import type { Continuacao, Regra } from './continuacao'
 import { nomeNaTela } from '../conhecimento/familias'
 import { LIMITE_CHAMADAS, chamada } from '../leitura/chamadas'
-import { assuntoSemDados } from '../leitura/semDados'
+import { ehPessoal } from '../leitura/pessoal'
 import { juntarLista } from '../texto/listas'
 import { empresasCitadas } from '../leitura/empresas'
 import { tecnologiasCitadas } from '../leitura/tecnologias'
@@ -45,7 +45,7 @@ export const tecnologia: Regra = ({ c, memoria, texto }) => {
   const termos = memoria.porFamilia.tecnologia?.entidades ?? []
   if (!termos.length) return pedido || (pronome && USO.test(c.frase)) ? semAntecedente('tecnologia') : null
   if (pedido && !empresasCitadas(c).length) return falarDeTecnologia(termos, pedido)
-  if (!pronome || assuntoSemDados(c)) return null
+  if (!pronome || ehPessoal(c)) return null
   const nomes = juntarLista(termos.map((t) => nomeNaTela('tecnologia', t)))
   const porExtenso = texto.replace(
     /(^|[^\p{L}])(com |n|d)?(isso|el[ea]|ess[ae] (?:tecnologia|linguagem|ferramenta|framework|banco))(?![\p{L}])/giu,

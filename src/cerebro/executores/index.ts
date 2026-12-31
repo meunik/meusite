@@ -9,6 +9,7 @@ import { consultarCurriculo, mostrarCurriculo, verificarHabilidade } from './cur
 import { imprimirCurriculo } from './impressao'
 import { controlarJanela } from './janelas'
 import { listarAplicacoes, listarRepositorios } from './listas'
+import { consultarPessoal } from './pessoal'
 import { consultarSetup, mostrarSetup } from './setup'
 import { EXECUTORES_DE_SITUACOES } from './situacoes'
 
@@ -33,6 +34,7 @@ export const EXECUTORES = tabela<Executor>({
   nao_entendi: naoEntendi,
   comando_desconhecido: comandoDesconhecido,
   trocar_fundo: trocarFundo,
+  consultar_pessoal: consultarPessoal,
   ...EXECUTORES_DE_CONVERSA,
   ...EXECUTORES_DE_SITUACOES,
   ...EXECUTORES_DE_ARQUIVOS

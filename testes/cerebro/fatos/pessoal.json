@@ -1,0 +1,10 @@
+{
+  "estadoCivil": "é casado",
+  "filhos": "não tem filhos",
+  "pets": "tem um gato gordo",
+  "foto": {
+    "descricao": "A esposa do Marcos com o gato",
+    "largura": 720,
+    "altura": 961
+  }
+}

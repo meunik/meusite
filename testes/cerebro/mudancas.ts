@@ -111,5 +111,29 @@ export const MUDANCAS: { frase: string; motivo: string }[] = [
   {
     frase: 'o primeiro emprego foi no cartório, né?',
     motivo: '"Cartório" passou a ser reconhecido como o ofício de notas, e a premissa é conferida; a fala é a mesma (T-216, rodada 2).'
+  },
+  {
+    frase: 'ele é casado?',
+    motivo: 'Dizia que não tinha a informação. Agora os dados trazem: responde e mostra a foto da esposa com o gato.'
+  },
+  {
+    frase: 'ele tem filhos?',
+    motivo: 'Dizia que não tinha a informação. Agora os dados trazem: responde e mostra a foto da esposa com o gato.'
+  },
+  {
+    frase: 'abre as fotos da esposa dele',
+    motivo: 'Dizia que não tinha a informação. Agora os dados trazem: responde e mostra a foto da esposa com o gato.'
+  },
+  {
+    frase: 'ele é casado? ele usa docker?',
+    motivo: 'Dizia que não tinha a informação. Agora os dados trazem: responde e mostra a foto da esposa com o gato.'
+  },
+  {
+    frase: 'is he married?',
+    motivo: 'Dizia que não tinha a informação. Agora os dados trazem: responde e mostra a foto da esposa com o gato.'
+  },
+  {
+    frase: 'ele sabe php? é casado com uma médica, né?',
+    motivo: 'Dizia que não tinha a informação. Agora os dados trazem: responde e mostra a foto da esposa com o gato.'
   }
 ]

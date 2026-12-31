@@ -7,6 +7,7 @@ import { FERRAMENTAS_DE_CONSULTA } from './consultas'
 import { FERRAMENTAS_DE_CONVERSA } from './conversa'
 import { FERRAMENTAS_DE_IMPRESSAO } from './impressao'
 import { FERRAMENTAS_DA_PAGINA } from './pagina'
+import { FERRAMENTAS_PESSOAIS } from './pessoal'
 import { FERRAMENTAS_DE_SETUP } from './setup'
 import { FERRAMENTAS_DE_SITUACOES } from './situacoes'
 
@@ -24,5 +25,6 @@ export const FERRAMENTAS: Ferramenta[] = [
   ...FERRAMENTAS_DE_CONVERSA,
   ...FERRAMENTAS_DE_SITUACOES,
   ...FERRAMENTAS_DE_APARENCIA,
-  ...FERRAMENTAS_DE_ARQUIVOS
+  ...FERRAMENTAS_DE_ARQUIVOS,
+  ...FERRAMENTAS_PESSOAIS
 ]

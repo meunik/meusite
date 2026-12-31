@@ -1,9 +1,11 @@
-import type { AplicacaoPublicada, Curriculo, Dados, Setup, TrabalhosDaEmpresa } from '@/tipos/dominio'
+import type { AplicacaoPublicada, Curriculo, Dados, Setup, TrabalhosDaEmpresa, VidaPessoal } from '@/tipos/dominio'
 import { FOTOS } from './fotos'
 import curriculo from './json/curriculo.json'
 import setup from './json/setup.json'
 import aplicacoes from './json/aplicacoes.json'
 import trabalhos from './json/trabalhos.json'
+import pessoal from './json/pessoal.json'
+import fotoDaFamilia from './imagens/esposa-e-gato.webp'
 
 /**
  * A única fonte de fatos sobre o Marcos. Para mudar um fato, edite o JSON dele em `json/`
@@ -24,6 +26,7 @@ export const DADOS: Dados = congelar({
   setup: setup satisfies Setup,
   aplicacoes: aplicacoes satisfies AplicacaoPublicada[],
   trabalhos: trabalhos satisfies TrabalhosDaEmpresa[],
+  pessoal: { ...pessoal, foto: { ...pessoal.foto, endereco: fotoDaFamilia } } satisfies VidaPessoal,
 
   layoutsImpressao: [
     { id: 'classico', nome: 'Clássico', descricao: 'Uma coluna, tipografia sóbria, compatível com ATS.' },
