@@ -31,7 +31,7 @@ const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes' | 'trabalhos' | 'pes
     empresa: 'texto',
     projetos: [{ nome: 'texto', icone: 'texto', papel: 'texto', periodo: 'texto', situacao: 'texto?', descricao: 'texto', atuacao: 'texto', tecnologias: ['texto'] }]
   }],
-  pessoal: { estadoCivil: 'texto', filhos: 'texto', pets: 'texto', foto: { endereco: 'texto', descricao: 'texto' } }
+  pessoal: { esposa: 'texto', gato: 'texto', casamento: 'texto', pets: 'texto', filhos: 'texto', familia: 'texto', foto: { endereco: 'texto', descricao: 'texto' } }
 }
 
 /** Lista os campos fora do formato, com o caminho de cada um. */

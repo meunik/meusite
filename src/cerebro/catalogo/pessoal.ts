@@ -10,7 +10,7 @@ export type ParametrosPessoais = { assuntos?: AssuntoPessoal[]; detalhe?: boolea
 export const FERRAMENTAS_PESSOAIS: Ferramenta[] = [
   {
     nome: 'consultar_pessoal',
-    descricao: 'Diz se o Marcos é casado, se tem filhos e se tem animal de estimação, e mostra a foto da esposa com o gato.',
+    descricao: 'Diz com quem o Marcos é casado, se tem filhos e que animal de estimação tem, com os nomes, e mostra a foto da esposa com o gato.',
     parametros: esquema(
       {
         assuntos: {
@@ -18,7 +18,7 @@ export const FERRAMENTAS_PESSOAIS: Ferramenta[] = [
           items: { type: 'string', enum: [...ASSUNTOS_PESSOAIS] },
           description: 'estado_civil: casamento, namoro, esposa; pets: animais, e se ele gosta deles.'
         },
-        detalhe: { type: 'boolean', description: 'O visitante quer saber algo além disso (nome, idade, raça, profissão), que não está nos dados.' }
+        detalhe: { type: 'boolean', description: 'O visitante quer saber algo além disso (idade, raça, profissão), que não está nos dados.' }
       },
       ['assuntos']
     ),
@@ -26,7 +26,8 @@ export const FERRAMENTAS_PESSOAIS: Ferramenta[] = [
       ex('ele é casado?', { assuntos: ['estado_civil'] }),
       ex('ele tem filhos?', { assuntos: ['filhos'] }),
       ex('ele gosta de animais?', { assuntos: ['pets'] }),
-      ex('qual o nome da esposa dele?', { assuntos: ['estado_civil'], detalhe: true })
+      ex('qual o nome da esposa dele?', { assuntos: ['estado_civil'] }),
+      ex('qual a raça do gato dele?', { assuntos: ['pets'], detalhe: true })
     ]
   }
 ]

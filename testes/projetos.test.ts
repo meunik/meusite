@@ -66,6 +66,11 @@ describe('o chat e os projetos', () => {
     expect(await falaDe('abre os projetos dele no github')).toContain('github.com/meunik')
   })
 
+  it('Salem é o projeto; "quem é o Salem?" é o gato', async () => {
+    for (const frase of ['o que é o salem?', 'abre o salem', 'me fala do salem']) expect(await falaDe(frase), frase).not.toContain('gato')
+    for (const frase of ['quem é o Salem?', 'quantos anos tem o Salem?']) expect(await falaDe(frase), frase).toContain(DADOS.pessoal.pets)
+  })
+
   it.each(['me fala do salem', 'qual o link do salem?', 'em que o salem foi feito?'])('%s fala só do Salem', async (frase) => {
     const fala = await falaDe(frase)
     for (const parte of ['Go, C#', 'salemdeck.com', 'Microsoft Store']) expect(fala).toContain(parte)

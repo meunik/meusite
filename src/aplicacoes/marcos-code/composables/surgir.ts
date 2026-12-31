@@ -33,8 +33,10 @@ export function surgir(fala: HTMLElement, aoAndar: () => void): TextoSurgindo {
       const { no, texto, inicio } = trechos[proximo]
       const item = no.parentElement?.closest<HTMLElement>('[hidden]')
       if (item && fala.contains(item)) item.hidden = false
-      no.data = texto.slice(0, ate - inicio)
-      if (no.data.length < texto.length) break
+      const parte = texto.slice(0, ate - inicio)
+      // meio emoji viraria um quadradinho
+      no.data = parte.replace(/[\uD800-\uDBFF]$/, '')
+      if (parte.length < texto.length) break
       proximo += 1
     }
     aoAndar()

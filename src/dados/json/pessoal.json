@@ -1,9 +1,12 @@
 {
-  "estadoCivil": "é casado",
-  "filhos": "não tem filhos",
-  "pets": "tem um gato gordo",
+  "esposa": "Luiza",
+  "gato": "Salem",
+  "casamento": "O Marcos é casado com a Luiza, o amor da vida dele. ❤️",
+  "pets": "O Marcos tem o Salem, um gato gordo e muito amado. 🐈‍⬛",
+  "filhos": "O Marcos não tem filhos, só o Salem, um gato gordo que é tratado como um. 🐈‍⬛",
+  "familia": "O Marcos é casado com a Luiza e não tem filhos, só o Salem, um gato gordo e muito amado. ❤️",
   "foto": {
-    "descricao": "A esposa do Marcos com o gato",
+    "descricao": "Luiza e Salem",
     "largura": 720,
     "altura": 961
   }

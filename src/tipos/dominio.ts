@@ -191,11 +191,15 @@ export interface TrabalhosDaEmpresa {
 
 /* --------------------------- Vida pessoal ---------------------------- */
 
-/** Só o chat usa. Cada fato completa a frase "O Marcos ...". */
+/** Só o chat usa. Os nomes servem para reconhecer a pergunta; os textos vão para a tela como estão. */
 export interface VidaPessoal {
-  estadoCivil: string
-  filhos: string
+  esposa: string
+  gato: string
+  casamento: string
   pets: string
+  filhos: string
+  /** Casamento e filhos na mesma pergunta. */
+  familia: string
   foto: { endereco: string; descricao: string; largura: number; altura: number }
 }
 
