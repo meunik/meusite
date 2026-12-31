@@ -77,6 +77,17 @@ describe('o chat e os projetos', () => {
     expect(fala).not.toContain('SeilaColor')
   })
 
+  it.each(['me fala do mptools', 'o que é o MP Tools?'])('%s diz que está em desenvolvimento', async (frase) => {
+    const fala = await falaDe(frase)
+    for (const parte of ['MpTools (em desenvolvimento)', 'mptools.marcospaulo.dev']) expect(fala).toContain(parte)
+  })
+
+  it('o projeto sozinho também diz a situação', async () => {
+    const fala = await falaDe('que projetos ele tem?', 'me fala do segundo')
+    for (const parte of ['Em desenvolvimento.', 'Electron', 'mptools.marcospaulo.dev']) expect(fala).toContain(parte)
+    expect(fala).not.toContain('SeilaColor')
+  })
+
   it('tecnologia e loja que só aparecem em projeto contam como dado', async () => {
     for (const frase of ['ele sabe c#?', 'ele usa go?', 'ele usa sqlite?', 'ele tem algo na microsoft store?']) expect(await falaDe(frase), frase).toContain('Salem')
     expect(await falaDe('ele usa c++?')).toContain('Não encontrei')

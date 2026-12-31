@@ -65,5 +65,5 @@ export function falaDoProjeto(p: Projeto, pediuLink: boolean): Bloco[] {
   const endereco = link(semProtocolo(p.url), p.url)
   if (pediuLink) return [texto(`**${p.nome}** fica fora desta página. Clique para abrir em outra aba: ${endereco}`), ...naLoja(p)]
   const tecnologias = p.tecnologias?.length ? [texto(`Tecnologias: ${p.tecnologias.map(nomeDaTecnologia).join(', ')}.`)] : []
-  return [titulo(p.nome), texto(`${p.descricao}.`), ...tecnologias, texto(endereco), ...naLoja(p)]
+  return [titulo(p.nome), texto(`${p.descricao}.${p.situacao ? ` ${p.situacao}.` : ''}`), ...tecnologias, texto(endereco), ...naLoja(p)]
 }

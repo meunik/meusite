@@ -14,7 +14,7 @@ const FORMATOS: Record<'curriculo' | 'setup' | 'aplicacoes' | 'trabalhos' | 'pes
     habilidades: [{ categoria: 'texto' }],
     experiencia: [{ cargo: 'texto', empresa: 'texto', periodo: 'texto', descricao: 'texto' }],
     formacao: [{ curso: 'texto', instituicao: 'texto', periodo: 'texto?', status: 'texto?' }],
-    projetos: [{ nome: 'texto', descricao: 'texto', url: 'texto?' }],
+    projetos: [{ nome: 'texto', descricao: 'texto', url: 'texto?', situacao: 'texto?' }],
     idiomas: [{ idioma: 'texto', nivel: 'texto' }]
   },
   setup: {

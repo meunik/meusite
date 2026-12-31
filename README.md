@@ -168,7 +168,7 @@ No celular, nada que se move usa `backdrop-filter` nem `filter`: refazer o desfo
 
 Currículo (com os projetos), setup e aplicações ficam em `src/dados/json/`. Os meses de início do tempo de profissão, que aparece no bloqueio e no Currículo, ficam em `src/dados/carreira.ts`. Em `trabalhos.json`, os cinco primeiros projetos de cada empresa são os que o Currículo mostra. Edite o arquivo, rode `npm run test` e publique de novo: o currículo da página, o da impressão, o do VSCode e as respostas do chat saem todos daqui.
 
-A tela de Projetos junta os `projetos` do currículo com as aplicações. Aplicação de **mesmo nome** que um projeto não se repete: dá a imagem e o botão que abre a página dela aqui dentro. No projeto, `icone` é opcional (sem ele, uma pasta) e `publicacao` (`{ "onde", "url" }`) cria o botão da loja.
+A tela de Projetos junta os `projetos` do currículo com as aplicações. Aplicação de **mesmo nome** que um projeto não se repete: dá a imagem e o botão que abre a página dela aqui dentro. No projeto, `icone` é opcional (sem ele, uma pasta), `situacao` é a etiqueta do que ainda não está pronto ("Em desenvolvimento") e `publicacao` (`{ "onde", "url" }`) cria o botão da loja.
 
 Os **projetos de trabalho** ficam em `trabalhos.json`, por empresa. São sistemas de clientes e empregadores: só o que cada um faz e onde o Marcos atuou, sem link, imagem, endereço nem nome de pessoas (o teste barra endereço). `papel` diz o tamanho da participação, e `situacao` só marca o que é protótipo. Aparecem na tela de Projetos e no chat, e não no currículo nem na impressão.
 

@@ -260,6 +260,19 @@
       }
     },
     {
+      "nome": "MpTools",
+      "icone": "app:mptools",
+      "situacao": "Em desenvolvimento",
+      "descricao": "Aplicativo para Windows que junta e-mail, agenda, tarefas, FTP, SSH, Git, bancos de dados e outras ferramentas numa janela só",
+      "tecnologias": [
+        "devicon:electron",
+        "devicon:nodejs",
+        "devicon:javascript",
+        "devicon:html5"
+      ],
+      "url": "https://mptools.marcospaulo.dev"
+    },
+    {
       "nome": "SeilaColor",
       "icone": "devicon:vscode",
       "descricao": "Tema dark com acentos rosa para VS Code",

@@ -28,6 +28,7 @@ const JUNTAR = [
   ['mac os', 'macos'],
   ['mac book', 'macbook'],
   ['file share', 'fileshare'],
+  ['mp tools', 'mptools'],
   ['whats app', 'whatsapp'],
   ['lap top', 'laptop'],
   ['placa mae', 'placamae'],

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Botao from '@/componentes/base/Botao.vue'
 import Cartao from '@/componentes/base/Cartao.vue'
+import Etiqueta from '@/componentes/base/Etiqueta.vue'
 import Icone from '@/componentes/base/Icone.vue'
 import ListaDeTecnologias from '@/componentes/perfil/ListaDeTecnologias.vue'
 import IconeDoAplicativo from '@/componentes/sistema/IconeDoAplicativo.vue'
@@ -20,7 +21,10 @@ const janelas = useJanelasStore()
       </span>
       <div class="flex min-w-0 flex-1 flex-col gap-3">
         <div>
-          <h3 class="text-medio">{{ projeto.nome }}</h3>
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <h3 class="text-medio">{{ projeto.nome }}</h3>
+            <Etiqueta v-if="projeto.situacao" tom="aviso" icone="lucide:construction">{{ projeto.situacao }}</Etiqueta>
+          </div>
           <!-- Sem um limite, a largura do cartão seria a do texto numa linha só. -->
           <p class="max-w-72 text-pequeno">{{ projeto.descricao }}</p>
         </div>

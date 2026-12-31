@@ -57,7 +57,7 @@ export const FALAS_CURRICULO = tabela<(p: Parametros) => Bloco[]>({
   idiomas: () => [texto('Os idiomas que constam no currículo:'), pares(CV.idiomas.map((i) => [i.idioma, i.nivel]))],
   projetos: () => [
     texto('Os projetos que constam no currículo:'),
-    lista(CV.projetos.map((p) => `**${p.nome}**: ${p.descricao}. ${link(semProtocolo(p.url), p.url)}`)),
+    lista(CV.projetos.map((p) => `**${p.nome}**${p.situacao ? ` (${p.situacao.toLowerCase()})` : ''}: ${p.descricao}. ${link(semProtocolo(p.url), p.url)}`)),
     ...chamadaDosTrabalhos()
   ],
   contato: () => [
